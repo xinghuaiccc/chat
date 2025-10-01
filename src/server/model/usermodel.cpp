@@ -1,23 +1,25 @@
 #include "usermodel.hpp"
-#include "db.h"
+// #include "db.h"
+#include "commconnectpool.h"
+#include "connection.h"
 
 #include <iostream>
 using namespace std;
 
 //user表的 增加方法
-bool UserModel::insert(User &user)
+bool UserModel::insert(User& user)
 {
     //1. 组装 sql语句
-    char sql[1024]={0};
+    char sql[1024] = { 0 };
     sprintf(sql, "insert into user(name, password, state) values('%s', '%s', '%s')", user.getName().c_str(), user.getPwd().c_str(), user.getState().c_str());  // 注意 %s, 每个要单独''起来, 整个''是连起来的一个字符串
 
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        if(mysql.update(sql))
+        if (mysql->update(sql))   // 数据库api
         {
-            //获取插入成功的 用户数据生成的 主键id
-            user.setId(mysql_insert_id(mysql.getConnection()));
+            // 获取插入成功的用户数据生成的主键id
+            user.setId(mysql_insert_id(mysql->getConnection()));
             return true;
         }
     }
@@ -27,25 +29,25 @@ bool UserModel::insert(User &user)
 User UserModel::query(int id)
 {
     //1. 组装 sql语句
-    char sql[1024]={0};
+    char sql[1024] = { 0 };
     sprintf(sql, "select * from user where id=%d", id);
 
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if (mysql)
     {
-        MYSQL_RES *res = mysql.query(sql);   // 数据库api
-        if(res!=nullptr)
+        MYSQL_RES* res = mysql->query(sql);   // 数据库api
+
+        if (res != nullptr)
         {
             MYSQL_ROW row = mysql_fetch_row(res);
-            if(row != nullptr)
+            if (row != nullptr)
             {
                 User user;
                 user.setId(atoi(row[0]));
                 user.setName(row[1]);
                 user.setPwd(row[2]);
                 user.setState(row[3]);
-
-                mysql_free_result(res); // 释放一下资源, 否则内存不断泄露
+                mysql_free_result(res);
                 return user;
             }
         }
@@ -58,17 +60,18 @@ User UserModel::query(int id)
 bool UserModel::updateState(User user)
 {
     //1. 组装 sql语句
-    char sql[1024]={0};
-    sprintf(sql, "update user set state='%s' where id=%d",user.getState().c_str(), user.getId());
+    char sql[1024] = { 0 };
+    sprintf(sql, "update user set state='%s' where id=%d", user.getState().c_str(), user.getId());
 
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if (mysql)
     {
-        if(mysql.update(sql))
+        if (mysql->update(sql))
         {
             return true;
         }
     }
+
     return false;
 }
 
@@ -76,12 +79,14 @@ bool UserModel::updateState(User user)
 void UserModel::resetState()
 {
     //1. 组装 sql语句
-    char sql[1024]={0};
+    char sql[1024] = { 0 };
     sprintf(sql, "update user set state='offline' where state='online'");
 
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+
+    if (mysql)
     {
-        mysql.update(sql);
+        mysql->update(sql);
     }
+
 }

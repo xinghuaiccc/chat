@@ -1,5 +1,7 @@
 #include "groupmodel.hpp"
-#include <db.h>
+// #include <db.h>
+#include "commconnectpool.h"
+#include "connection.h"
 
 bool GroupModel::createGroup(Group &group) // 创建群组
 {
@@ -9,13 +11,13 @@ bool GroupModel::createGroup(Group &group) // 创建群组
             group.getName().c_str(), group.getDesc().c_str());
 
     // 连接数据库
-    MySQL mysql;
-    if (mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        if (mysql.update(sql))
+        if (mysql->update(sql))
         {
             // 获取插入的id
-            group.setId(mysql_insert_id(mysql.getConnection()));
+            group.setId(mysql_insert_id(mysql->getConnection()));
             return true;
         }
     }
@@ -30,10 +32,10 @@ bool GroupModel::addGroup(int groupid, int userid, string role)
     sprintf(sql, "insert into groupuser(groupid, userid, grouprole) values(%d, %d, '%s')", groupid, userid, role.c_str());
 
     // 连接数据库
-    MySQL mysql;
-    if (mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        if (mysql.update(sql))
+        if (mysql->update(sql))
         {
             return true;
         }
@@ -51,11 +53,11 @@ vector<Group> GroupModel::queryGroups(int userid)
     sprintf(sql, "select a.id, a.groupname, a.groupdesc from allgroup a inner join groupuser b on a.id = b.groupid where b.userid = %d", userid);
 
     // 连接数据库
-    MySQL mysql;
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
     vector<Group> groupVec; // 存储群组信息以及群组用户信息
-    if (mysql.connect())
+    if (mysql)
     {
-        MYSQL_RES *res = mysql.query(sql);
+        MYSQL_RES *res = mysql->query(sql);
         if (res != nullptr)
         {
 
@@ -73,7 +75,7 @@ vector<Group> GroupModel::queryGroups(int userid)
         for (auto &group : groupVec) // 注意这里是引用, 不能用auto group : groupVec
         {
             sprintf(sql, "select a.id,a.name, a.state,b.grouprole from user a inner join groupuser b on a.id = b.userid where b.groupid = %d", group.getId());
-            MYSQL_RES *res = mysql.query(sql);
+            MYSQL_RES *res = mysql->query(sql);
             if (res != nullptr)
             {
                 while (MYSQL_ROW row = mysql_fetch_row(res))
@@ -106,11 +108,11 @@ vector<int> GroupModel::queryGroupUsers(int userid, int groupid)
     sprintf(sql, "select userid from groupuser where groupid = %d and userid != %d", groupid, userid);
 
     // 连接数据库
-    MySQL mysql;
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
     vector<int> userVec; // 存储群组用户id列表
-    if (mysql.connect())
+    if (mysql)
     {
-        MYSQL_RES *res = mysql.query(sql);
+        MYSQL_RES *res = mysql->query(sql);
         if (res != nullptr)
         {
             while (MYSQL_ROW row = mysql_fetch_row(res))

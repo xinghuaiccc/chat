@@ -1,5 +1,6 @@
 #include "redis.hpp"
 #include <iostream>
+
 using namespace std;
 
 Redis::Redis()
@@ -49,6 +50,8 @@ bool Redis::connect()
 // 向redis指定的频道channel发布消息
 bool Redis::publish(const int channel, const string message)
 {
+    // 在使用 _publish_context 之前加锁
+    std::lock_guard<std::mutex> lock(_publish_mutex);
     redisReply *reply = (redisReply *)redisCommand(_publish_context, "PUBLISH %d %s", channel, message.c_str());
     if (reply == nullptr)
     {
@@ -62,6 +65,8 @@ bool Redis::publish(const int channel, const string message)
 // 向redis指定的频道channel订阅消息
 bool Redis::subscribe(const int channel)
 {
+    // 在使用 _subscribe_context 之前加锁
+    std::lock_guard<std::mutex> lock(_subscribe_mutex);
     // SUBSCRIBE命令本身会造成线程阻塞等待通道里面发生消息,这里只做订阅通道,不接收通道消息
     //  通道消息的接收专门在observer_channel_message函数中的独立线程中进行----这就是接收函数存在的意义
     // 只负责发送命令,不阻塞接收redis server响应消息,否则和notifyMsg线程抢占响应资源
@@ -94,6 +99,8 @@ bool Redis::subscribe(const int channel)
 // 向redis指定的频道channel取消订阅
 bool Redis::unsubscribe(const int channel)
 {
+    // 在使用 _subscribe_context 之前加锁
+    std::lock_guard<std::mutex> lock(_subscribe_mutex);
     if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "UNSUBSCRIBE %d", channel))
     {
         cerr << "unsubscribe command failed!" << endl;

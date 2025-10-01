@@ -4,6 +4,7 @@
 #include <hiredis/hiredis.h>
 #include <thread>
 #include <functional>
+#include <mutex>
 using namespace std;
 
 class Redis
@@ -46,6 +47,12 @@ private:
     2) "13"
     3) "hello"
     */
+
+
+    // 为每个 context 添加一把锁
+    // hzh
+    std::mutex _publish_mutex;
+    std::mutex _subscribe_mutex;
 };
 
 #endif

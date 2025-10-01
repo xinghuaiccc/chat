@@ -1,5 +1,7 @@
 #include "offlinemessagemodel.hpp"
-#include "db.h"
+// #include "db.h"
+#include "commconnectpool.h"
+#include "connection.h"
 #include <iostream>
 
 // 添加离线消息
@@ -12,10 +14,10 @@ void OfflineMessageModel::insert(int userid, const string &msg)
     char sql[1024] = {0};
     sprintf(sql, "insert into offlinemessage (userid, message) values (%d, '%s')", userid, msg.c_str());
 
-    MySQL mysql;
-    if (mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        mysql.update(sql);
+        mysql->update(sql);
     }
 
 }
@@ -30,10 +32,10 @@ void OfflineMessageModel::remove(int userid)
     char sql[1024] = {0};
     sprintf(sql, "delete from offlinemessage where userid = %d", userid);
 
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        mysql.update(sql);
+        mysql->update(sql);
     }
 
 }
@@ -49,10 +51,10 @@ vector<string> OfflineMessageModel::query(int userid)
     sprintf(sql, "select message from offlinemessage where userid = %d", userid);
 
     vector<string> vec;
-    MySQL mysql;
-    if(mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        MYSQL_RES *res = mysql.query(sql);   // 数据库api
+        MYSQL_RES *res = mysql->query(sql);   // 数据库api
         if(res!=nullptr)
         {
             MYSQL_ROW row;

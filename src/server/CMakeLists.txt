@@ -1,7 +1,7 @@
 # 所有源文件
 aux_source_directory(. SRC_LIST)
 # 数据库层步骤 需要添加
-aux_source_directory(./db DB_LIST)
+aux_source_directory(./dbpool DB_LIST)
 #数据层源文件
 aux_source_directory(./model MODEL_LIST)
 # redis服务源文件

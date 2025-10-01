@@ -1,5 +1,7 @@
 #include "friendmodel.hpp"
-#include "db.h"
+// #include "db.h"
+#include "commconnectpool.h"
+#include "connection.h"
 
 // 添加好友
 void FriendModel::insert(int userid, int friendid)
@@ -9,10 +11,10 @@ void FriendModel::insert(int userid, int friendid)
     sprintf(sql, "insert into friend (userid, friendid) values (%d, %d)", userid, friendid);
 
     // 2. 执行sql语句
-    MySQL mysql;
-    if (mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        mysql.update(sql);
+        mysql->update(sql);
     }
 }
 
@@ -25,10 +27,10 @@ vector<User> FriendModel::query(int userid)
     sprintf(sql, "select a.id, a.name, a.state from user a inner join friend b on b.friendid = a.id where b.userid = %d", userid); 
 
     // 2. 执行sql语句
-    MySQL mysql;
-    if (mysql.connect())
+    auto mysql = ConnectionPool::getConnectionPool()->getConnection();
+    if(mysql)
     {
-        MYSQL_RES *res = mysql.query(sql);
+        MYSQL_RES *res = mysql->query(sql);
         if (res != nullptr)
         {
             // 3. 解析结果
