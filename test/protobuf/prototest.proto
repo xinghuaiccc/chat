@@ -1,0 +1,19 @@
+syntax = "proto3"; //声明protobuf的版本
+
+package hzhpro; // 声明代码所在的包(例如c++就是namespace)
+
+// 定义登录请求消息类型 name pwd
+message LoginRequest
+{
+    string name = 1;
+    string pwd = 2;
+}
+
+// 定义登录响应消息类型
+message LoginResponse
+{
+    int32 errcode = 1;
+    string errmsg = 2;
+    bool success = 3;
+}
+

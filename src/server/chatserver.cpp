@@ -2,14 +2,16 @@
 #include "chatservice.hpp"
 #include "commconnectpool.h"
 #include "connection.h"
+#include <muduo/base/Logging.h>
 
 #include <functional>
 using namespace std;
 using namespace placeholders;
 
 #include <string>
-#include "json.hpp"
-using namespace nlohmann;  // 别忘记这个 json作者
+// #include "json.hpp"
+#include "public.hpp"
+// using namespace nlohmann;  // 别忘记这个 json作者
 
 // 类外 定义成员函数
 ChatServer::ChatServer(EventLoop* loop,
@@ -55,17 +57,37 @@ void ChatServer::onMessage(const TcpConnectionPtr& conn,
 {
     string buf = buffer->retrieveAllAsString();
     // 数据反序列化
-    json js = json::parse(buf);
+//     json js = json::parse(buf);
+
+//     //达到的目的: 完全解耦网络模块的代码 和 业务模块的 代码
+//     //通过js["msgid"]获取=>业务handler=>传 conn, js, time等信息
+//    /*
+//        这样, 业务仅有 两行代码, 没有任何业务层的方法(login,reg等)调用
+//        仅需在 服务层内部, 做一个 业务相应的 回调
+//    */
+//    //获取msgid 对应的处理器
+//     auto msgHandler = ChatService::instance()->getHandler(js["msgid"].get<int>());  //json键是字符串, 要换成整型----get方法, 会用就行---这个表述不对, 笔记有正确的
+//     // 回调消息绑定好的 事件处理器, 来执行相应的业务处理
+//     msgHandler(conn, js, time);
+
+    chatprotocol::Envelope envelope;
+    if (!envelope.ParseFromString(buf))
+    {
+        // Protobuf 解析失败，可以记录日志
+        LOG_ERROR << "protobuf parse error!";
+        return;
+    }
+    
+    // 从封套消息中获取 msgid
+    int msgid = envelope.msgid();
 
     //达到的目的: 完全解耦网络模块的代码 和 业务模块的 代码
-    //通过js["msgid"]获取=>业务handler=>传 conn, js, time等信息
-   /*
-       这样, 业务仅有 两行代码, 没有任何业务层的方法(login,reg等)调用
-       仅需在 服务层内部, 做一个 业务相应的 回调
-   */
-   //获取msgid 对应的处理器
-    auto msgHandler = ChatService::instance()->getHandler(js["msgid"].get<int>());  //json键是字符串, 要换成整型----get方法, 会用就行---这个表述不对, 笔记有正确的
+    //通过 msgid 获取=>业务handler=>传 conn, 原始数据buf, time等信息
+   
+    //获取msgid 对应的处理器
+    auto msgHandler = ChatService::instance()->getHandler(msgid);
     // 回调消息绑定好的 事件处理器, 来执行相应的业务处理
-    msgHandler(conn, js, time);
+    // 注意：这里传递的是原始的序列化字符串 buf，而不是解析后的对象
+    msgHandler(conn, buf, time);
 
 }

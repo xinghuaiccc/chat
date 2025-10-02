@@ -11,8 +11,8 @@ using namespace std;
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#include "json.hpp"
-using json = nlohmann::json;
+// #include "json.hpp"
+// using json = nlohmann::json;
 
 #include "user.hpp"
 #include "public.hpp"
@@ -47,7 +47,7 @@ atomic_bool g_isLogin_Success(false);
 
 // 聊天客户端程序实现, main线程用作发送线程, 子线程用作接受线程
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     if (argc < 3)
     {
@@ -56,7 +56,7 @@ int main(int argc, char **argv)
     }
 
     // 解析通过命令行参数传递的ip和port
-    char *ip = argv[1];
+    char* ip = argv[1];
     uint16_t port = atoi(argv[2]);
 
     // 创建socket
@@ -78,7 +78,7 @@ int main(int argc, char **argv)
     server.sin_addr.s_addr = inet_addr(ip);
 
     // 连接服务器
-    if (connect(clientfd, (struct sockaddr *)&server, sizeof(server)) < 0)
+    if (connect(clientfd, (struct sockaddr*)&server, sizeof(server)) < 0)
     {
         cerr << "connect error" << endl;
         close(clientfd);
@@ -115,11 +115,11 @@ int main(int argc, char **argv)
         switch (choice)
         {
 
-        // # 3
+            // # 3
         case 1: // 登录  根据业务, 需要id与密码
         {
             int id = 0;
-            char password[50] = {0};
+            char password[50] = { 0 };
             cout << "please input your id: ";
             cin >> id;
             cin.get(); // 清空输入缓冲区
@@ -127,17 +127,28 @@ int main(int argc, char **argv)
             cin.getline(password, 50); // 读取一行, 包括空格 cin和scanf不能读空格
 
             // 组装json数据
-            json js;
-            js["msgid"] = LOGIN_MSG; // 登录消息
-            js["id"] = id;
-            js["password"] = password;
-            // 发送登录请求
-            string request = js.dump(); // json转字符串  序列化
+            // json js;
+            // js["msgid"] = LOGIN_MSG; // 登录消息
+            // js["id"] = id;
+            // js["password"] = password;
+            // // 发送登录请求
+            // string request = js.dump(); // json转字符串  序列化
+
+            chatprotocol::Envelope envelope;
+            envelope.set_msgid(chatprotocol::Envelope::LOGIN_MSG);
+            chatprotocol::LoginRequest* req = envelope.mutable_login_request();
+            req->set_id(id);
+            req->set_password(password);
+
+            // 序列化
+            string request;
+            envelope.SerializeToString(&request);
 
             // 重置登录状态
             g_isLogin_Success = false;
 
-            int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+            // 注意: Protobuf 是二进制安全的，可以直接发送 size()
+            int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
             if (len <= 0)
             {
                 cerr << "send login msg error: " << request << endl;
@@ -166,17 +177,27 @@ int main(int argc, char **argv)
             cin.getline(password, 50);
 
             // 组装json数据
-            json js;
-            js["msgid"] = REG_MSG; // 注册消息
-            js["name"] = name;
-            js["password"] = password;
+            // json js;
+            // js["msgid"] = REG_MSG; // 注册消息
+            // js["name"] = name;
+            // js["password"] = password;
 
             // 发送注册请求
-            string request = js.dump(); // json转字符串  序列化
+            // string request = js.dump(); // json转字符串  序列化
+
+            chatprotocol::Envelope envelope;
+            envelope.set_msgid(chatprotocol::Envelope::REG_MSG);
+            chatprotocol::RegisterRequest* req = envelope.mutable_reg_request();
+            req->set_name(name);
+            req->set_password(password);
+
+            string request;
+            envelope.SerializeToString(&request);
+
 
             // int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
             // 第二个参数必须这么写, 因为规定是const void*类型, 不能直接传入string类型
-            int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据 这样的+1, 是加了 \0, strlen不算这个
+            int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据 这样的+1, 是加了 \0, strlen不算这个
             if (len <= 0)
             {
                 cerr << "send error" << request << endl;
@@ -210,7 +231,7 @@ void showCurrentUserInfo()
     if (!g_currentUserFriendsList.empty())
     {
         cout << "--------------------friends list--------------------" << endl;
-        for (auto &friendUser : g_currentUserFriendsList)
+        for (auto& friendUser : g_currentUserFriendsList)
         {
             cout << "id: " << friendUser.getId() << " name: " << friendUser.getName() << " state: " << friendUser.getState() << endl;
         }
@@ -222,10 +243,10 @@ void showCurrentUserInfo()
     cout << "--------------------group list--------------------" << endl;
     if (!g_currentUserGroupsList.empty())
     {
-        for (auto &group : g_currentUserGroupsList)
+        for (auto& group : g_currentUserGroupsList)
         {
             cout << "id: " << group.getId() << " name: " << group.getName() << " desc: " << group.getDesc() << endl;
-            for (auto &groupUser : group.getUsers())
+            for (auto& groupUser : group.getUsers())
             {
                 cout << "id: " << groupUser.getId() << " name: " << groupUser.getName() << " state: " << groupUser.getState() << " role: " << groupUser.getRole() << endl;
             }
@@ -238,12 +259,14 @@ void showCurrentUserInfo()
     cout << "=====================================================" << endl;
 }
 
-void doRegResponse(json &js)
+void doRegResponse(const chatprotocol::Envelope& envelope)
 {
-    json response = js;
-    if (response["errno"] == 0)
+    // json response = js;
+    const chatprotocol::RegisterResponse& res = envelope.reg_response();
+
+    if (res.response().errnochat() == 0)
     { // 根据业务代码处理
-        cout << "register success, userid: " << response["id"] << " do not forget it!" << endl;
+        cout << "register success, userid: " << res.id() << " do not forget it!" << endl;
     }
     else
     {
@@ -252,10 +275,11 @@ void doRegResponse(json &js)
     }
 }
 
-void doLoginResponse(json &js)
+void doLoginResponse(const chatprotocol::Envelope& envelope)
 {
-    json response = js;
-    if (response["errno"] == 0)
+    // json response = js;
+    const chatprotocol::LoginResponse& res = envelope.login_response();
+    if (res.response().errnochat() == 0)
     {
         // 设置登录状态
         g_isLogin_Success = true;
@@ -264,26 +288,25 @@ void doLoginResponse(json &js)
         cout << "login success" << endl;
 
         // 客户端记录登录用户信息
-        g_currentUser.setId(response["id"]);
-        g_currentUser.setName(response["name"]);
+        g_currentUser.setId(res.id());
+        g_currentUser.setName(res.name());
 
         // if(response["friends"].is_null())
         // 处理好友列表
         // if (response["friends"].contains("friends")) // 判断是否包含字段, 跟好点,  而不是看 是不是空
-        if (response.contains("friends"))
+        if (res.friends_size() > 0)
         {
-            vector<string> friends = response["friends"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
+            // vector<string> friends = response["friends"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
             g_currentUserFriendsList.clear();
-            for (auto &friendUser : friends)
+            for (const auto& friend_info : res.friends())
             {
-                json js = json::parse(friendUser); // 反序列化
                 User user;
-                user.setId(js["id"]);
-                user.setName(js["name"]);
-                user.setState(js["state"]);
+                user.setId(friend_info.id());
+                user.setName(friend_info.name());
+                user.setState(friend_info.state());
                 g_currentUserFriendsList.push_back(user);
             }
-            for (auto &friendUser : g_currentUserFriendsList)
+            for (auto& friendUser : g_currentUserFriendsList)
             {
                 cout << "friendid: " << friendUser.getId() << " name: " << friendUser.getName() << " state: " << friendUser.getState() << endl;
             }
@@ -294,37 +317,31 @@ void doLoginResponse(json &js)
         }
 
         // 处理群组列表
-        if (response.contains("groups")) // 判断是否包含字段, 跟好点,  而不是看 是不是空
+        if (res.groups_size() > 0) // 判断是否包含字段, 跟好点,  而不是看 是不是空
         {
-            vector<string> groups = response["groups"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
+            // vector<string> groups = response["groups"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
             g_currentUserGroupsList.clear();
-            for (auto &groupl : groups)
+            for (const auto& group_info : res.groups())
             {
-                json js = json::parse(groupl); // 反序列化
-                string tmp = js.dump();
                 Group group;
-                group.setId(js["id"]);
-                group.setName(js["groupname"]);
-                group.setDesc(js["groupdesc"]);
-
-                // 处理群组成员列表
-                vector<string> users = js["users"];
-                for (auto &userl : users)
+                group.setId(group_info.id());
+                group.setName(group_info.groupname());
+                group.setDesc(group_info.groupdesc());
+                for (const auto& user_info : group_info.users())
                 {
-                    json js = json::parse(userl); // 反序列化
                     GroupUser user;
-                    user.setId(js["id"]);
-                    user.setName(js["name"]);
-                    user.setState(js["state"]);
-                    user.setRole(js["role"]);
+                    user.setId(user_info.id());
+                    user.setName(user_info.name());
+                    user.setState(user_info.state());
+                    user.setRole(user_info.role());
                     group.getUsers().push_back(user);
                 }
                 g_currentUserGroupsList.push_back(group);
             }
-            for (auto &group : g_currentUserGroupsList)
+            for (auto& group : g_currentUserGroupsList)
             {
                 cout << "groupid: " << group.getId() << " name: " << group.getName() << " desc: " << group.getDesc() << endl;
-                for (auto &groupUser : group.getUsers())
+                for (auto& groupUser : group.getUsers())
                 {
                     cout << "group user id: " << groupUser.getId() << " name: " << groupUser.getName() << " state: " << groupUser.getState() << " role: " << groupUser.getRole() << endl;
                 }
@@ -339,22 +356,24 @@ void doLoginResponse(json &js)
         showCurrentUserInfo();
 
         // 处理离线消息
-        if (response.contains("offlinemsg")) // 判断是否包含字段, 跟好点,  而不是看 是不是空
+        if (res.offlinemsg_size() > 0) // 判断是否包含字段, 跟好点,  而不是看 是不是空
         {
-            vector<string> offlinemsg = response["offlinemsg"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
-            for (auto &msg : offlinemsg)
+            // vector<string> offlinemsg = response["offlinemsg"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
+            for (const string& msg_str : res.offlinemsg())
             {
-                json js = json::parse(msg); // 反序列化
-                // 时间+fromid+fromname+msg-----详看笔记 一对一聊天发送的格式
-
-                // 分一下 个人离线和群组离线
-                if (js["msgid"] == ONE_CHAT_MSG)
+                chatprotocol::Envelope off_env;
+                if (off_env.ParseFromString(msg_str))
                 {
-                    cout << js["time"].get<string>() << "[" << js["id"].get<int>() << "] " << js["name"].get<string>() << " said: " << js["msg"].get<string>() << endl;
-                }
-                if (js["msgid"] == GROUP_CHAT_MSG) // 群组聊天消息
-                {
-                    cout << "群消息-->[" << js["groupid"] << "] " << js["time"].get<string>() << "[" << js["id"] << "] " << js["name"].get<string>() << " said: " << js["msg"].get<string>() << endl;
+                    if (off_env.msgid() == chatprotocol::Envelope::ONE_CHAT_MSG)
+                    {
+                        const auto& msg = off_env.one_chat_message();
+                        cout << msg.time() << "[" << msg.fromid() << "] " << msg.name() << " said: " << msg.msg() << endl;
+                    }
+                    if (off_env.msgid() == chatprotocol::Envelope::GROUP_CHAT_MSG)
+                    {
+                        const auto& msg = off_env.group_chat_message();
+                        cout << "群消息-->[" << msg.groupid() << "] " << msg.time() << "[" << msg.userid() << "] " << msg.name() << " said: " << msg.msg() << endl;
+                    }
                 }
             }
         }
@@ -368,7 +387,7 @@ void doLoginResponse(json &js)
         g_isLogin_Success = false; // 登录失败
 
         // 登录失败
-        cout << "login failed, error: " << response["errmsg"] << endl;
+        cout << "login failed, error: " << res.response().errmsg() << endl;
     }
 }
 
@@ -377,7 +396,7 @@ void readTaskHandler(int clientfd)
 {
     for (;;)
     {
-        char buffer[1024] = {0};                   // 接收服务器返回的数据
+        char buffer[1024] = { 0 };                   // 接收服务器返回的数据
         int len = recv(clientfd, buffer, 1024, 0); // 接收数据
         if (len < 0)                               // ==-1
         {
@@ -393,30 +412,68 @@ void readTaskHandler(int clientfd)
         }
 
         // 解析json数据
-        json response = json::parse(buffer);   // 反序列化 字符串转json
-        if (response["msgid"] == ONE_CHAT_MSG) // 一对一聊天消息
+        // json response = json::parse(buffer);   // 反序列化 字符串转json
+        // if (response["msgid"] == ONE_CHAT_MSG) // 一对一聊天消息
+        // {
+        //     cout << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
+        //     continue;
+        // }
+
+        // if (response["msgid"] == GROUP_CHAT_MSG) // 群组聊天消息
+        // {
+        //     cout << "群消息-->[" << response["groupid"] << "] " << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
+        // }
+
+
+
+        // // 登录成功
+        // if (response["msgid"] == LOGIN_MSG_ACK)
+        // {
+        //     doLoginResponse(response); // 处理登陆成功的 业务逻辑
+        //     sem_post(&rwsem);          // 通知主线程, 登录结果是什么
+        //     continue;
+        // }
+
+        // // 注册
+        // if (response["msgid"] == REG_MSG_ACK)
+        // {
+        //     doRegResponse(response);
+        //     sem_post(&rwsem);
+        //     continue;
+        // }
+
+        chatprotocol::Envelope envelope;
+        if (!envelope.ParseFromArray(buffer, len))
         {
-            cout << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
+            cerr << "protobuf parse error!" << endl;
             continue;
         }
 
-        if (response["msgid"] == GROUP_CHAT_MSG) // 群组聊天消息
+        int msgid = envelope.msgid();
+        if (msgid == chatprotocol::Envelope::ONE_CHAT_MSG)
         {
-            cout << "群消息-->[" << response["groupid"] << "] " << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
-        }
-
-        // 登录成功
-        if (response["msgid"] == LOGIN_MSG_ACK)
-        {
-            doLoginResponse(response); // 处理登陆成功的 业务逻辑
-            sem_post(&rwsem);          // 通知主线程, 登录结果是什么
+            const auto& msg = envelope.one_chat_message();
+            cout << msg.time() << "[" << msg.fromid() << "] " << msg.name() << " said: " << msg.msg() << endl;
             continue;
         }
 
-        // 注册
-        if (response["msgid"] == REG_MSG_ACK)
+        if (msgid == chatprotocol::Envelope::GROUP_CHAT_MSG)
         {
-            doRegResponse(response);
+            const auto& msg = envelope.group_chat_message();
+            cout << "群消息-->[" << msg.groupid() << "] " << msg.time() << "[" << msg.userid() << "] " << msg.name() << " said: " << msg.msg() << endl;
+            continue; // 注意这里加 continue，因为群聊消息不需要 sem_post
+        }
+
+        if (msgid == chatprotocol::Envelope::LOGIN_MSG_ACK)
+        {
+            doLoginResponse(envelope); // 传入整个 envelope
+            sem_post(&rwsem);
+            continue;
+        }
+
+        if (msgid == chatprotocol::Envelope::REG_MSG_ACK)
+        {
+            doRegResponse(envelope);
             sem_post(&rwsem);
             continue;
         }
@@ -452,7 +509,7 @@ unordered_map<string, string> commandList = {
     {"creategroup", "创建群组, 格式creategroup:groupname:groupdesc"},
     {"addgroup", "添加群组, 格式addgroup:groupid"},
     {"groupchat", "群组聊天, 格式groupchat:groupid:msg"},
-    {"loginout/quit", "退出系统/注销, 格式quit"}};
+    {"loginout/quit", "退出系统/注销, 格式quit"} };
 
 // 注册系统支持的客户端命令处理
 unordered_map<string, function<void(int, string)>> commandHandlerMap = {
@@ -474,7 +531,7 @@ void mainMenu(int clientfd)
     while (isMainMenuRunning)
     {
         // 截取输入的 格式
-        char buffer[1024] = {0};        // 用户输入的命令
+        char buffer[1024] = { 0 };        // 用户输入的命令
         cin.getline(buffer, 1024);      // 读取一行, 包括空格 cin和scanf不能读空格
         string commandbuf(buffer);      // 转成string类型
         string command;                 // 存储实际命令
@@ -507,7 +564,7 @@ void mainMenu(int clientfd)
 void help(int clientfd, string msg)
 {
     cout << "====================command list====================" << endl;
-    for (auto &command : commandList)
+    for (auto& command : commandList)
     {
         cout << command.first << " : " << command.second << endl;
     }
@@ -518,14 +575,21 @@ void help(int clientfd, string msg)
 void addfriend(int clientfd, string msg)
 {
     int friendid = atoi(msg.c_str()); // 转成整型
-    json js;
-    js["msgid"] = ADD_FRIEND_MSG;     // 添加好友消息
-    js["id"] = g_currentUser.getId(); // 当前登录用户id
-    js["friendid"] = friendid;
+    // json js;
+    // js["msgid"] = ADD_FRIEND_MSG;     // 添加好友消息
+    // js["id"] = g_currentUser.getId(); // 当前登录用户id
+    // js["friendid"] = friendid;
 
-    // 发送添加好友请求
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // // 发送添加好友请求
+    // string request = js.dump();   
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::ADD_FRIEND_MSG);
+    auto* req = env.mutable_add_friend_request();
+    req->set_userid(g_currentUser.getId());
+    req->set_friendid(friendid);
+    string request;
+    env.SerializeToString(&request);                                             // json转字符串  序列化
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send friendid is error  ===>  " << request << endl;
@@ -544,17 +608,30 @@ void chat(int clientfd, string msg)
     int friendid = atoi(msg.substr(0, idx).c_str());            // 截取好友id
     string message = msg.substr(idx + 1, msg.size() - idx - 1); // 截取聊天信息
 
-    json js;
-    js["msgid"] = ONE_CHAT_MSG;           // 一对一聊天消息
-    js["id"] = g_currentUser.getId();     // 当前登录用户id
-    js["name"] = g_currentUser.getName(); // 当前登录用户姓名
-    js["to"] = friendid;                  // 好友id  -- 字段要对应服务器那边的
-    js["msg"] = message;                  // 聊天信息
-    js["time"] = getCurrentTime();        // 时间
+    // json js;
+    // js["msgid"] = ONE_CHAT_MSG;           // 一对一聊天消息
+    // js["id"] = g_currentUser.getId();     // 当前登录用户id
+    // js["name"] = g_currentUser.getName(); // 当前登录用户姓名
+    // js["to"] = friendid;                  // 好友id  -- 字段要对应服务器那边的
+    // js["msg"] = message;                  // 聊天信息
+    // js["time"] = getCurrentTime();        // 时间
 
     // 发送聊天请求
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // string request = js.dump();    
+
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::ONE_CHAT_MSG);
+    auto* req = env.mutable_one_chat_message();
+    req->set_fromid(g_currentUser.getId());
+    req->set_name(g_currentUser.getName());
+    req->set_toid(friendid);
+    req->set_msg(message);
+    req->set_time(getCurrentTime());
+    string request;
+    env.SerializeToString(&request);
+
+    // json转字符串  序列化
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send chat msg error: " << request << endl;
@@ -573,14 +650,24 @@ void creategroup(int clientfd, string msg)
     string groupname = msg.substr(0, idx);                        // 截取群组名称
     string groupdesc = msg.substr(idx + 1, msg.size() - idx - 1); // 截取群组描述
 
-    json js;
-    js["msgid"] = CREATE_GROUP_MSG;   // 创建群组消息
-    js["id"] = g_currentUser.getId(); // 当前登录用户id
-    js["groupname"] = groupname;      // 群组名称
-    js["groupdesc"] = groupdesc;      // 群组描述
+    // json js;
+    // js["msgid"] = CREATE_GROUP_MSG;   // 创建群组消息
+    // js["id"] = g_currentUser.getId(); // 当前登录用户id
+    // js["groupname"] = groupname;      // 群组名称
+    // js["groupdesc"] = groupdesc;      // 群组描述
 
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // string request = js.dump();                   
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::CREATE_GROUP_MSG);
+    auto* req = env.mutable_create_group_request();
+    req->set_userid(g_currentUser.getId());
+    req->set_groupname(groupname);
+    req->set_groupdesc(groupdesc);
+    string request;
+    env.SerializeToString(&request);
+
+    // json转字符串  序列化
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send creategroup msg error: " << request << endl;
@@ -592,13 +679,22 @@ void addgroup(int clientfd, string msg)
 {
     int groupid = atoi(msg.c_str()); // 转成整型
 
-    json js;
-    js["msgid"] = ADD_GROUP_MSG;      // 添加群组消息
-    js["id"] = g_currentUser.getId(); // 当前登录用户id
-    js["groupid"] = groupid;          // 群组id
+    // json js;
+    // js["msgid"] = ADD_GROUP_MSG;      // 添加群组消息
+    // js["id"] = g_currentUser.getId(); // 当前登录用户id
+    // js["groupid"] = groupid;          // 群组id
 
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // string request = js.dump();   
+
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::ADD_GROUP_MSG);
+    auto* req = env.mutable_add_group_request();
+    req->set_userid(g_currentUser.getId());
+    req->set_groupid(groupid);
+    string request;
+    env.SerializeToString(&request);
+
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send addgroup msg error: " << request << endl;
@@ -617,17 +713,30 @@ void groupchat(int clientfd, string msg)
     int groupid = atoi(msg.substr(0, idx).c_str());             // 截取群组id
     string message = msg.substr(idx + 1, msg.size() - idx - 1); // 截取聊天信息
 
-    json js;
-    js["msgid"] = GROUP_CHAT_MSG;         // 群组聊天消息
-    js["id"] = g_currentUser.getId();     // 当前登录用户id
-    js["name"] = g_currentUser.getName(); // 当前登录用户姓名
-    js["groupid"] = groupid;              // 群组id  -- 字段要对应服务器那边的
-    js["msg"] = message;                  // 聊天信息
-    js["time"] = getCurrentTime();        // 时间
+    // json js;
+    // js["msgid"] = GROUP_CHAT_MSG;         // 群组聊天消息
+    // js["id"] = g_currentUser.getId();     // 当前登录用户id
+    // js["name"] = g_currentUser.getName(); // 当前登录用户姓名
+    // js["groupid"] = groupid;              // 群组id  -- 字段要对应服务器那边的
+    // js["msg"] = message;                  // 聊天信息
+    // js["time"] = getCurrentTime();        // 时间
 
     // 发送聊天请求
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // string request = js.dump();
+
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::GROUP_CHAT_MSG);
+    auto* req = env.mutable_group_chat_message();
+    req->set_userid(g_currentUser.getId());
+    req->set_name(g_currentUser.getName());
+    req->set_groupid(groupid);
+    req->set_msg(message);
+    req->set_time(getCurrentTime());
+    string request;
+    env.SerializeToString(&request);
+
+
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send groupchat msg error: " << request << endl;
@@ -638,12 +747,20 @@ void groupchat(int clientfd, string msg)
 void quit(int clientfd, string msg)
 {
 
-    json js;
-    js["msgid"] = LOGINOUT_MSG;       // 注销消息
-    js["id"] = g_currentUser.getId(); // 当前登录用户id
+    // json js;
+    // js["msgid"] = LOGINOUT_MSG;       // 注销消息
+    // js["id"] = g_currentUser.getId(); // 当前登录用户id
 
-    string request = js.dump();                                                // json转字符串  序列化
-    int len = send(clientfd, request.c_str(), strlen(request.c_str()) + 1, 0); // 发送数据
+    // string request = js.dump();                
+
+    chatprotocol::Envelope env;
+    env.set_msgid(chatprotocol::Envelope::LOGINOUT_MSG);
+    auto* req = env.mutable_logout_request();
+    req->set_id(g_currentUser.getId());
+    string request;
+    env.SerializeToString(&request);
+
+    int len = send(clientfd, request.c_str(), request.size(), 0); // 发送数据
     if (len < 0)
     {
         cerr << "send quit msg error: " << request << endl;
@@ -658,7 +775,7 @@ string getCurrentTime()
 {
     // 获取当前时间
     time_t now = time(0);                                       // 获取当前时间
-    tm *ltm = localtime(&now);                                  // 转换为本地时间
+    tm* ltm = localtime(&now);                                  // 转换为本地时间
     char buffer[80];                                            // 存储时间字符串
     strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", ltm); // 格式化时间
     string timeStr(buffer);                                     // 转成string类型
