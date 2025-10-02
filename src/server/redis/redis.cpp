@@ -1,7 +1,6 @@
 #include "redis.hpp"
 #include <iostream>
-
-using namespace std;
+#include <cstring>
 
 Redis::Redis()
     : _publish_context(nullptr), _subscribe_context(nullptr)
@@ -10,142 +9,102 @@ Redis::Redis()
 
 Redis::~Redis()
 {
-    if (_publish_context != nullptr)
-    {
-        redisFree(_publish_context);
+    _is_running = false;
+    // 唤醒可能阻塞的线程，让它们能退出循环
+    _publish_queue.push({-1, ""}); // 哨兵值
+    _sub_unsub_queue.push({"", -1}); // 哨兵值
+
+    if (_publisher_thread.joinable()) {
+        _publisher_thread.join();
     }
-    if (_subscribe_context != nullptr)
-    {
-        redisFree(_subscribe_context);
+    if (_subscriber_thread.joinable()) {
+        _subscriber_thread.join();
     }
+    // ... free contexts ...
+}
+
+// --- 异步接口 (完全不变) ---
+void Redis::publish(int channel, string message) {
+    _publish_queue.push({channel, message});
+}
+void Redis::subscribe(int channel) {
+    _sub_unsub_queue.push({"SUBSCRIBE", channel});
+}
+void Redis::unsubscribe(int channel) {
+    _sub_unsub_queue.push({"UNSUBSCRIBE", channel});
+}
+void Redis::init_notify_message_handler(function<void(int, string)> fn) {
+    this->_notify_message_handler = fn;
+}
+
+// --- 发布线程的实现 ---
+void Redis::publisher_thread_proc() {
+    _publish_context = redisConnect("127.0.0.1", 6379);
+    if (_publish_context == nullptr || _publish_context->err) {
+        cerr << "Publisher thread connect error!" << endl;
+        return;
+    }
+
+    cout << "Publisher thread started." << endl;
+    while (_is_running) {
+        // pop() 会阻塞，直到队列中有任务
+        pair<int, string> task = _publish_queue.pop();
+        if (task.first == -1) break; // 退出信号
+
+        redisReply *reply = (redisReply *)redisCommand(_publish_context, "PUBLISH %d %s", task.first, task.second.c_str());
+        if (reply != nullptr) {
+            freeReplyObject(reply);
+        }
+    }
+    redisFree(_publish_context);
+    cout << "Publisher thread stopped." << endl;
+}
+
+// --- 订阅线程的实现 ---
+void Redis::subscriber_thread_proc() {
+    _subscribe_context = redisConnect("127.0.0.1", 6379);
+    if (_subscribe_context == nullptr || _subscribe_context->err) {
+        cerr << "Subscriber thread connect error!" << endl;
+        return;
+    }
+
+    cout << "Subscriber thread started." << endl;
+    while (_is_running) {
+        // 先处理所有待处理的 subscribe/unsubscribe 命令
+        // 这里需要一个非阻塞的 pop (try_pop)
+        pair<string, int> task;
+        while (_sub_unsub_queue.try_pop(task)) {
+             if (task.second == -1) { // 退出信号
+                 _is_running = false;
+                 break;
+             }
+             redisAppendCommand(_subscribe_context, "%s %d", task.first.c_str(), task.second);
+             int done = 0;
+             while(!done) {
+                 redisBufferWrite(_subscribe_context, &done);
+             }
+        }
+        if (!_is_running) break;
+
+        // 然后阻塞等待接收消息
+        redisReply *reply = nullptr;
+        if (redisGetReply(_subscribe_context, (void **)&reply) == REDIS_OK && reply != nullptr) {
+            if (reply->type == REDIS_REPLY_ARRAY && reply->elements == 3 && strcmp(reply->element[0]->str, "message") == 0) {
+                if (_notify_message_handler) {
+                    _notify_message_handler(atoi(reply->element[1]->str), reply->element[2]->str);
+                }
+            }
+            freeReplyObject(reply);
+        }
+    }
+    redisFree(_subscribe_context);
+    cout << "Subscriber thread stopped." << endl;
 }
 
 bool Redis::connect()
 {
-    // publish连接redis服务器
-    _publish_context = redisConnect("127.0.0.1", 6379);
-    if (_publish_context == nullptr || _publish_context->err)
-    {
-        cout << "connect redis server failed" << endl;
-        return false;
-    }
-
-    // subscibe连接redis服务器
-    _subscribe_context = redisConnect("127.0.0.1", 6379);
-    if (_subscribe_context == nullptr || _subscribe_context->err)
-    {
-        cout << "connect redis server failed" << endl;
-        return false;
-    }
-
-    // 在独立线程(是线程)中, 监听通道上的事件, 有消息给业务层进行上报
-    thread t([&]()
-             { oberver_channel_message(); });
-    t.detach();
-
-    cout << "connect redis server success" << endl;
+    _is_running = true;
+    _publisher_thread = std::thread(&Redis::publisher_thread_proc, this);
+    _subscriber_thread = std::thread(&Redis::subscriber_thread_proc, this);
     return true;
-}
-
-// 向redis指定的频道channel发布消息
-bool Redis::publish(const int channel, const string message)
-{
-    // 在使用 _publish_context 之前加锁
-    std::lock_guard<std::mutex> lock(_publish_mutex);
-    redisReply *reply = (redisReply *)redisCommand(_publish_context, "PUBLISH %d %s", channel, message.c_str());
-    if (reply == nullptr)
-    {
-        cout << "publish message failed" << endl;
-        return false;
-    }
-    freeReplyObject(reply);
-    return true;
-}
-
-// 向redis指定的频道channel订阅消息
-bool Redis::subscribe(const int channel)
-{
-    // 在使用 _subscribe_context 之前加锁
-    std::lock_guard<std::mutex> lock(_subscribe_mutex);
-    // SUBSCRIBE命令本身会造成线程阻塞等待通道里面发生消息,这里只做订阅通道,不接收通道消息
-    //  通道消息的接收专门在observer_channel_message函数中的独立线程中进行----这就是接收函数存在的意义
-    // 只负责发送命令,不阻塞接收redis server响应消息,否则和notifyMsg线程抢占响应资源
-    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "SUBSCRIBE %d", channel))
-    {
-        cerr << "subscribe command failed!" << endl;
-        return false;
-    }
-
-    //  redisBufferWrite 可以循环发送缓冲区, 直到缓冲区数据发送完毕
-    int done = 0;
-    while (!done)
-    {
-        if (REDIS_ERR == redisBufferWrite(this->_subscribe_context, &done))
-        {
-            cerr << "subscribe command failed!" << endl;
-            return false;
-        }
-    }
-    // redisGetReply
-    /*
-    redisCommand 包含的 3个 函数:
-    redisAppendCommand  （命令格式化 + 缓存到本地）
-    redisBufferWrite    （把命令发出去）
-    redisGetReply       （阻塞等待服务器返回结果）-- 在单独的一个接收线程上!!!
-    */
-    return true;
-}
-
-// 向redis指定的频道channel取消订阅
-bool Redis::unsubscribe(const int channel)
-{
-    // 在使用 _subscribe_context 之前加锁
-    std::lock_guard<std::mutex> lock(_subscribe_mutex);
-    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "UNSUBSCRIBE %d", channel))
-    {
-        cerr << "unsubscribe command failed!" << endl;
-        return false;
-    }
-    //  redisBufferWrite 可以循环发送缓冲区, 直到缓冲区数据发送完毕
-    int done = 0;
-    while (!done)
-    {
-        if (REDIS_ERR == redisBufferWrite(this->_subscribe_context, &done))
-        {
-            cerr << "subscribe command failed!" << endl;
-            return false;
-        }
-    }
-    return true;
-}
-
-// 在独立线程中接受订阅频道的消息--存在的意义 看订阅那里
-void Redis::oberver_channel_message()
-{
-    redisReply *reply = nullptr;
-    while (REDIS_OK == redisGetReply(this->_subscribe_context, (void **)&reply))
-    {
-        // 订阅收到的消息 是一个带三个元素的数组
-        if (reply != nullptr && reply->element[2] != nullptr && reply->element[2]->str != nullptr)
-        {
-            // 给业务层上报通道上发生的消息
-            _notify_message_handler(atoi(reply->element[1]->str), reply->element[2]->str);
-            /*
-            数组的下标1, 2
-            对应 redis 回应的 (2)(3)
-            1) "message"
-            2) "13"
-            3) "hello"
-            */
-        }
-        freeReplyObject(reply);
-    }
-
-    cerr << ">>>>>>>>>>>>>>>>>observer_channel_message quit<<<<<<<<<<<<<<<<<<<<" << endl;
-}
-
-// 初始化向业务层上报消息的回调函数
-void Redis::init_notify_message_handler(function<void(int, string)> fn)
-{
-    this->_notify_message_handler = fn;
 }
