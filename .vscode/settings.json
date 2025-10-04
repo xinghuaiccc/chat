@@ -90,7 +90,12 @@
         "typeindex": "cpp",
         "typeinfo": "cpp",
         "valarray": "cpp",
-        "variant": "cpp"
+        "variant": "cpp",
+        "stacktrace": "cpp",
+        "barrier": "cpp",
+        "latch": "cpp",
+        "spanstream": "cpp"
     },
-    "C_Cpp.default.compilerPath": "/usr/bin/g++"
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
 }

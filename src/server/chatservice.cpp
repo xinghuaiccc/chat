@@ -261,6 +261,7 @@ void ChatService::reg(const TcpConnectionPtr& conn, const string& msg, Timestamp
     user.setPwd(req.password());
     bool state = _usermodel.insert(user);
 
+    // 回复
     chatprotocol::Envelope res_env;
     res_env.set_msgid(chatprotocol::Envelope::REG_MSG_ACK);
     chatprotocol::RegisterResponse* response = res_env.mutable_reg_response();
