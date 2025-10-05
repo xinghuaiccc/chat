@@ -29,7 +29,8 @@ using namespace chatprotocol;
 
 // 关于rpc双向流的部分
 using UserStream = ServerReaderWriter<ChatStreamMessage, ChatStreamMessage>;
-struct UserSession {
+struct UserSession
+{
     UserStream* stream;
     ServerContext* context;
 };
@@ -37,8 +38,9 @@ struct UserSession {
 
 // 3. 定义服务实现类
 // 必须 'public' 继承自 gRPC 生成的 Chatservice::Service
-class ChatServiceImpl final : public Chatservice::Service
+class ChatServiceImpl final : public chatprotocol::Chatservice::Service
 {
+public:
     // 构造函数，可以在这里初始化 model 对象
     ChatServiceImpl();
 
@@ -49,13 +51,13 @@ class ChatServiceImpl final : public Chatservice::Service
     Status login(ServerContext* context, const LoginRequest* request, LoginResponse* response) override;
     Status reg(ServerContext* context, const RegisterRequest* request, RegisterResponse* response) override;
     Status Logout(ServerContext* context, const LogoutRequest* request, google::protobuf::Empty* response) override;
-    
-    Status AddFriend(ServerContext* context, const AddFriendRequest* request, google::protobuf::Empty* response) override;
-    Status CreateGroup(ServerContext* context, const CreateGroupRequest* request, google::protobuf::Empty* response) override;
-    Status AddGroup(ServerContext* context, const AddGroupRequest* request, google::protobuf::Empty* response) override;
-    
-    // 实现核心的双向流 RPC
-    Status ChatStream(ServerContext* context, UserStream* stream) override;
+
+    // Status AddFriend(ServerContext* context, const AddFriendRequest* request, google::protobuf::Empty* response) override;
+    // Status CreateGroup(ServerContext* context, const CreateGroupRequest* request, google::protobuf::Empty* response) override;
+    // Status AddGroup(ServerContext* context, const AddGroupRequest* request, google::protobuf::Empty* response) override;
+
+    // // 实现核心的双向流 RPC
+    // Status ChatStream(ServerContext* context, UserStream* stream) override;
 
 private:
     // 5. 将旧 ChatService 中的业务 model 作为成员变量
@@ -96,7 +98,7 @@ private:
     void removeUserSession(int user_id);
     void sendMessageToUser(int user_id, const ChatStreamMessage& msg);
     // (可选) 增加一个专门用于取消会话的方法
-    void cancelUserSession(int user_id); 
+    void cancelUserSession(int user_id);
 };
 
 

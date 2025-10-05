@@ -2,13 +2,17 @@
 #include <string>
 #include <memory>
 #include <grpcpp/grpcpp.h>
+#include "commconnectpool.h"
+#include "connection.h"
 
-// 包含我们刚刚编写的服务实现类
 #include "chatservice_impl.hpp"
 
-void RunServer() {
+void RunServer(string &ip, uint16_t &port) {
     // 1. 定义服务器监听的地址和端口
-    std::string server_address("0.0.0.0:6000");
+    // char *ipport = new char[32];
+    // sprintf(ipport, "%s:%d", ip.c_str(), port);
+    string ipport = ip + ":" + std::to_string(port);
+    std::string server_address(ipport);
     
     // 2. 创建我们的服务实现类的实例
     ChatServiceImpl service;
@@ -32,11 +36,21 @@ void RunServer() {
     server->Wait();
 }
 
-int main(int argc, char** argv) {
-    // (可选) 在这里可以初始化数据库连接池等全局资源
-    // ConnectionPool::getConnectionPool();
+int main(int argc, char** argv) 
+{
+    if(argc < 3)
+    {
+        cerr << "command invalid example ./bin/chatserver"<<endl;
+        exit(-1);
+    }
+    // 解析通过命令行参数传递的ip和port
+    std::string ip = argv[1];
+    uint16_t port = atoi(argv[2]);
 
-    RunServer();
+    ConnectionPool::getConnectionPool();
+    std::cout << "数据库连接池初始化完成!" << std::endl;
+
+    RunServer(ip, port);
     
     return 0;
 }
