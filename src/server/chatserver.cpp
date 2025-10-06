@@ -37,7 +37,10 @@ ChatServer::ChatServer(EventLoop* loop,
 
 void ChatServer::start()
 {
+    // muduo库的 TcpServer 的 start方法
     _server.start();
+
+
 }
 
 void ChatServer::onConnect(const TcpConnectionPtr& conn)

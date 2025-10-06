@@ -226,6 +226,7 @@ int main(int argc, char** argv)
 
 void showCurrentUserInfo()
 {
+    // 下面的User, Group, GroupUser 都是自己定义的类, 是封装好的方法
     cout << "====================login user====================" << endl;
     cout << "current login user => id: " << g_currentUser.getId() << " name: " << g_currentUser.getName() << endl;
     if (!g_currentUserFriendsList.empty())
