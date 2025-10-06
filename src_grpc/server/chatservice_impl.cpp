@@ -1,4 +1,6 @@
 #include "chatservice_impl.hpp"
+#include "commconnectpool.h"
+#include "connection.h"
 
 ChatServiceImpl::ChatServiceImpl()
 {
@@ -283,8 +285,14 @@ Status ChatServiceImpl::Logout(ServerContext* context, const LogoutRequest* requ
 }
 
 
+void ChatServiceImpl::reset()
+// 服务器异常退出处理, 重置用户状态函数
+{
+    // std::cout << "重置用户状态开始..." << std::endl;
+    // 更新所有用户的状态----把在线用户都设置为离线
+    _usermodel.resetState();
 
-
-
-
-
+    // std::cout << "重置用户状态结束!" << std::endl;
+    // 关闭数据库连接池
+    ConnectionPool::getConnectionPool()->Close();
+}

@@ -6,6 +6,9 @@
 #include <memory>
 // 包含 gRPC 生成的文件
 #include "chatproto.grpc.pb.h" 
+#include "user.hpp"
+#include "group.hpp"
+#include "groupuser.hpp"
 
 // 使用 gRPC 和 protobuf 的命名空间
 using grpc::Channel;
@@ -13,7 +16,8 @@ using grpc::ClientContext;
 using grpc::Status;
 using namespace chatprotocol;
 
-class ChatClient {
+class ChatClient
+{
 public:
     // 构造函数，传入服务器地址
     ChatClient(const std::string& target_address);
@@ -32,6 +36,13 @@ public:
     // 可以在这里存储登录后的用户信息
     UserInfo GetCurrentUser() const { return current_user_; }
 
+    // 获取响应消息response
+    std::string GetResponseMessage(const Status& status);
+
+    // 显示当前用户信息
+    void showCurrentUserInfo();
+
+
 private:
     // 负责接收服务器推送的聊天消息
     void ReadMessagesThread();
@@ -44,10 +55,14 @@ private:
     std::unique_ptr<grpc::ClientReaderWriter<ChatStreamMessage, ChatStreamMessage>> stream_;
     ClientContext stream_context_;
     std::thread reader_thread_;
-    std::atomic<bool> is_stream_active_{false};
+    std::atomic<bool> is_stream_active_{ false };
 
     // 存储当前登录用户的信息
     UserInfo current_user_;
+
+    // 存储好友列表和群组列表 ---  上面那个懒得改, 先用protobuf的吧
+    std::vector<User> g_currentUserFriendsList; // 存储好友列表
+    std::vector<Group> g_currentUserGroupsList; // 存储群组列表
 };
 
 #endif // CHAT_CLIENT_HPP

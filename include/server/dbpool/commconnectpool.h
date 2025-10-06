@@ -55,7 +55,6 @@ private:
 	condition_variable cv; // 设置条件变量，用于连接生产线程和连接消费线程的通信
 
 	std::atomic<bool> _is_running;          // 连接池是否仍在运行的标志
-	condition_variable cv_run;           // 用于通知生产线程检查是否需要继续运行
     std::thread _produceThread;             // 生产者线程
     std::thread _scannerThread;             // 回收/扫描线程
 };

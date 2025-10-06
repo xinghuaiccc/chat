@@ -59,6 +59,10 @@ public:
     // // 实现核心的双向流 RPC
     // Status ChatStream(ServerContext* context, UserStream* stream) override;
 
+
+    // 服务器异常退出处理, 重置用户状态函数
+    void reset();
+
 private:
     // 5. 将旧 ChatService 中的业务 model 作为成员变量
     //    这样 gRPC 方法就可以调用它们来处理业务

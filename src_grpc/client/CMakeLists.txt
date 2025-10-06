@@ -16,6 +16,8 @@ add_executable(Chatclient ${CLIENT_SOURCES})
 target_include_directories(Chatclient PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/../server/protobuf
     ${PROJECT_SOURCE_DIR}/include_grpc/client
+    ${PROJECT_SOURCE_DIR}/include_grpc/server/model
+    ${PROJECT_SOURCE_DIR}/include_grpc/server/redis
 )
 
 # Link all the necessary libraries to the Chatclient executable.
