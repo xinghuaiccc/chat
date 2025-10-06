@@ -28,6 +28,10 @@ public:
     bool reg(const std::string& name, const std::string& password, int* new_user_id); // 通过指针返回新ID
     bool Logout(int user_id);
 
+    bool AddFriend(int user_id, int friend_id); // 添加好友
+    bool CreateGroup(int user_id, const std::string& group_name, const std::string& group_desc); // 创建群组
+    bool AddGroup(int user_id, int group_id); // 加入群组
+
     // --- 聊天相关方法 ---
     void StartChatStream(int user_id); // 登录成功后调用，启动聊天流
     void SendChatMessage(const ChatStreamMessage& msg);

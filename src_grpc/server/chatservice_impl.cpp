@@ -42,8 +42,15 @@ Status ChatServiceImpl::login(ServerContext* context, const LoginRequest* reques
             // // id用户登陆成功, 向redis订阅id channel
             // _redis.subscribe(id);
 
-            user.setState("online");      // 登录成功, 更新状态
-            _usermodel.updateState(user); // 刷新状态
+            // // 存储用户状态信息---------在流里存储
+            // this->addUserSession(id, UserSession{context, nullptr}); // 先不存stream，等ChatStream再存
+
+            // 以流式登录成功, 更新用户状态信息
+            // user.setState("online");      // 登录成功, 更新状态
+            // _usermodel.updateState(user); // 刷新状态
+
+
+
             // json response;
             // response["msgid"] = LOGIN_MSG_ACK;
             // response["errno"] = 0;
@@ -198,50 +205,90 @@ Status ChatServiceImpl::reg(ServerContext* context, const RegisterRequest* reque
     return Status::OK;
 }
 
-void ChatServiceImpl::addUserSession(int user_id, const UserSession& session) {
+void ChatServiceImpl::addUserSession(int user_id, const UserSession& session)
+{
     std::lock_guard<std::mutex> lock(_sessions_mutex);
     _user_sessions[user_id] = session;
 }
 
-void ChatServiceImpl::removeUserSession(int user_id) {
+void ChatServiceImpl::removeUserSession(int user_id)
+{
     std::lock_guard<std::mutex> lock(_sessions_mutex);
     _user_sessions.erase(user_id);
 }
 
-void ChatServiceImpl::sendMessageToUser(int user_id, const ChatStreamMessage& msg) {
+// void ChatServiceImpl::sendMessageToUser(int user_id, const ChatStreamMessage& msg) {
+//     UserStream* target_stream = nullptr;
+
+//     {
+//         std::lock_guard<std::mutex> lock(_sessions_mutex);
+//         auto it = _user_sessions.find(user_id);
+//         if (it != _user_sessions.end()) {
+//             target_stream = it->second.stream;
+//         }
+//     }
+
+//     if (target_stream) {
+//         target_stream->Write(msg);
+//     } else {
+//         // TODO: Redis / 离线消息逻辑
+//     }
+// }
+
+// 新的sendMessageToUser实现
+// sendMessageToUser 方法保持不变，它负责查找并写入 stream
+void ChatServiceImpl::sendMessageToUser(int user_id, const ChatStreamMessage& msg)
+{
     UserStream* target_stream = nullptr;
-    
+
     {
         std::lock_guard<std::mutex> lock(_sessions_mutex);
         auto it = _user_sessions.find(user_id);
-        if (it != _user_sessions.end()) {
+        if (it != _user_sessions.end())
+        {
             target_stream = it->second.stream;
         }
     }
 
-    if (target_stream) {
-        target_stream->Write(msg);
-    } else {
-        // TODO: Redis / 离线消息逻辑
+    if (target_stream)
+    {
+        // gRPC 的 Write 操作是线程安全的
+        bool success = target_stream->Write(msg);
+        if (!success)
+        {
+            std::cerr << " 向用户 " << user_id << " 写入流失败，可能连接已断开。" << std::endl;
+        }
+    }
+    else
+    {
+        std::cout << "  -  用户 " << user_id << " 不在本机或已离线，消息将存为离线消息。" << std::endl;
+        std::string msg_str;
+        if (msg.SerializeToString(&msg_str))
+        {
+            _offlineMsg.insert(user_id, msg_str);
+        }
     }
 }
 
 
-void ChatServiceImpl::cancelUserSession(int user_id) {
+void ChatServiceImpl::cancelUserSession(int user_id)
+{
     ServerContext* stream_context = nullptr;
     {
         std::lock_guard<std::mutex> lock(_sessions_mutex);
         auto it = _user_sessions.find(user_id);
-        if (it != _user_sessions.end()) {
+        if (it != _user_sessions.end())
+        {
             stream_context = it->second.context;
         }
         // 无论是否找到，都从 map 中移除，因为业务上他已经注销了
         _user_sessions.erase(user_id);
     }
 
-    if (stream_context) {
+    if (stream_context)
+    {
         std::cout << "Found active session for user " << user_id << ". Cancelling it." << std::endl;
-        stream_context->TryCancel();
+        stream_context->TryCancel(); // 主动取消流
     }
 }
 
@@ -296,3 +343,117 @@ void ChatServiceImpl::reset()
     // 关闭数据库连接池
     ConnectionPool::getConnectionPool()->Close();
 }
+
+
+// ChatStream 的核心实现
+Status ChatServiceImpl::ChatStream(ServerContext* context, UserStream* stream)
+{
+
+    int user_id = -1;
+
+    // --- 1. 会话建立与认证 ---
+    // 阻塞等待客户端的第一条认证消息
+    ChatStreamMessage initial_msg;
+    if (stream->Read(&initial_msg) && initial_msg.has_one_chat() && initial_msg.one_chat().fromid() > 0)
+    {
+        user_id = initial_msg.one_chat().fromid();
+        std::cout << "[上线] 用户 " << user_id << " 已连接到 ChatStream。" << std::endl;
+
+        // 将会话信息存入我们的在线用户路由表
+        UserSession session = { stream, context };
+        this->addUserSession(user_id, session);
+
+        // 更新数据库状态
+        _usermodel.updateState(User(user_id, "", "", "online"));
+    }
+    else
+    {
+        std::cerr << "[错误] ChatStream 认证失败或客户端过早断开。" << std::endl;
+        return Status(grpc::StatusCode::UNAUTHENTICATED, "Authentication failed.");
+    }
+
+    // --- 2. 循环处理客户端的上行消息 (读取循环) ---
+    // 这个 while 循环会一直阻塞在这里，代表了整个会话的持续时间
+    ChatStreamMessage received_msg;
+    while (stream->Read(&received_msg))
+    {
+
+        // a. 处理私聊消息
+        if (received_msg.has_one_chat())
+        {
+            const auto& chat = received_msg.one_chat();
+            std::cout << " 收到来自 " << chat.fromid() << " 的私聊消息，转发给 " << chat.toid() << std::endl;
+            // 调用我们封装好的推送方法
+            this->sendMessageToUser(chat.toid(), received_msg);
+        }
+        // b. 处理群聊消息
+        else if (received_msg.has_group_chat())
+        {
+            const auto& group_chat = received_msg.group_chat();
+            std::cout << " 收到来自 " << group_chat.userid() << " 的群聊消息 (群ID: " << group_chat.groupid() << ")" << std::endl;
+
+            std::vector<int> member_ids = _groupModel.queryGroupUsers(group_chat.userid(), group_chat.groupid());
+            for (int member_id : member_ids)
+            {
+                if (member_id != group_chat.userid())
+                { // 不转发给自己
+                    this->sendMessageToUser(member_id, received_msg);
+                }
+            }
+        }
+        // c. (未来) 处理心跳等其他消息
+        // else if (received_msg.has_heartbeat()) { ... }
+    }
+
+    // --- 3. 会话结束与清理 ---
+    // 能执行到这里，说明上面的 stream->Read() 返回了 false，即连接已断开
+    if (user_id != -1)
+    {
+        std::cout << "[下线] 用户 " << user_id << " 的连接已断开。正在清理..." << std::endl;
+
+        // 执行下线业务逻辑
+        this->removeUserSession(user_id);
+        _usermodel.updateState(User(user_id, "", "", "offline"));
+    }
+
+    return Status::OK;
+}
+
+Status ChatServiceImpl::AddFriend(ServerContext* context, const AddFriendRequest* request, google::protobuf::Empty* response)
+{
+    _friendModel.insert(request->userid(), request->friendid());
+
+    // 可以考虑给双方都发送一条好友添加成功的消息
+
+
+    return Status::OK;
+}
+
+
+Status ChatServiceImpl::CreateGroup(ServerContext* context, const CreateGroupRequest* request, google::protobuf::Empty* response)
+{
+    // 存储新创建的群组信息-----此时还未添加到 数据库, 群id还未知
+    Group group(-1, request->groupname(), request->groupdesc());
+
+    if (_groupModel.createGroup(group))
+    {
+        // 创建群后, 存储群组创建人 信息
+        _groupModel.addGroup(group.getId(), request->userid(), "creator");
+        // 服务器响应 可以自行添加
+    }
+
+
+    return Status::OK;
+}
+
+
+Status ChatServiceImpl::AddGroup(ServerContext* context, const AddGroupRequest* request, google::protobuf::Empty* response)
+{
+    // 添加群组
+    _groupModel.addGroup(request->groupid(), request->userid(), "normal");
+
+    // 服务器响应 可以自行添加
+
+    return Status::OK;
+}
+

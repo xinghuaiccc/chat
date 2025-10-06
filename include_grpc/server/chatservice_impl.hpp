@@ -52,12 +52,12 @@ public:
     Status reg(ServerContext* context, const RegisterRequest* request, RegisterResponse* response) override;
     Status Logout(ServerContext* context, const LogoutRequest* request, google::protobuf::Empty* response) override;
 
-    // Status AddFriend(ServerContext* context, const AddFriendRequest* request, google::protobuf::Empty* response) override;
-    // Status CreateGroup(ServerContext* context, const CreateGroupRequest* request, google::protobuf::Empty* response) override;
-    // Status AddGroup(ServerContext* context, const AddGroupRequest* request, google::protobuf::Empty* response) override;
+    Status AddFriend(ServerContext* context, const AddFriendRequest* request, google::protobuf::Empty* response) override;
+    Status CreateGroup(ServerContext* context, const CreateGroupRequest* request, google::protobuf::Empty* response) override;
+    Status AddGroup(ServerContext* context, const AddGroupRequest* request, google::protobuf::Empty* response) override;
 
-    // // 实现核心的双向流 RPC
-    // Status ChatStream(ServerContext* context, UserStream* stream) override;
+    // 实现核心的双向流 RPC
+    Status ChatStream(ServerContext* context, UserStream* stream) override;
 
 
     // 服务器异常退出处理, 重置用户状态函数
@@ -98,10 +98,11 @@ private:
     std::unordered_map<int, UserSession> _user_sessions;
 
     // --- 3. 辅助方法的声明 ---
+    // 根据用户id 获取用户的 gRPC stream 指针
     void addUserSession(int user_id, const UserSession& session);
     void removeUserSession(int user_id);
     void sendMessageToUser(int user_id, const ChatStreamMessage& msg);
-    // (可选) 增加一个专门用于取消会话的方法
+    // 增加一个专门用于取消会话的方法----客户端正常注销时调用
     void cancelUserSession(int user_id);
 };
 

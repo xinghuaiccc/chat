@@ -247,29 +247,192 @@ bool ChatClient::Logout(int user_id)
 }
 
 
-// --- 聊天流的实现 (暂时为空框架) ---
+
+
+// --- 聊天流的实现 ---
+
 void ChatClient::StartChatStream(int user_id)
 {
-    // TODO: 实现启动聊天流的逻辑
-    std::cout << "Starting chat stream for user " << user_id << "..." << std::endl;
+    if (is_stream_active_.load())
+    {
+        std::cout << "聊天流已经启动。" << std::endl;
+        return;
+    }
+    std::cout << "正在启动聊天流..." << std::endl;
+
+    // 1. 创建流对象
+    //    ClientContext 的生命周期必须比 stream 本身长，所以我们把它作为成员变量
+    stream_ = stub_->ChatStream(&stream_context_);
+
+    if (!stream_)
+    {
+        std::cerr << "启动聊天流失败。" << std::endl;
+        return;
+    }
+
+    is_stream_active_.store(true);
+
+    // 2. 启动一个独立的“读取线程”，专门负责接收服务器推送的消息
+    reader_thread_ = std::thread(&ChatClient::ReadMessagesThread, this);
+    // reader_thread_.detach(); // 分离线程，允许它独立运行
+
+    // 3. 发送第一条认证消息
+    ChatStreamMessage auth_msg;
+    OneChatMessage* one_chat = auth_msg.mutable_one_chat();
+    one_chat->set_fromid(user_id);
+    // 第一次发送时，其他字段可以为空，服务器只关心 fromid
+    stream_->Write(auth_msg);
+
+    std::cout << "聊天流已成功建立。可以开始聊天了。" << std::endl;
 }
 
+// 发送聊天消息（由主线程调用）
 void ChatClient::SendChatMessage(const ChatStreamMessage& msg)
 {
-    // TODO: 实现发送消息的逻辑
+    if (!is_stream_active_.load())
+    {
+        std::cerr << "聊天流未连接，无法发送消息。" << std::endl;
+        return;
+    }
+    bool success = stream_->Write(msg);
+    if (!success)
+    {
+        std::cerr << "发送消息失败，可能已与服务器断开连接。" << std::endl;
+        // 在这里可以触发重连逻辑
+        this->StopChatStream();
+    }
 }
 
+// 停止聊天流（由主线程调用，例如注销时）
 void ChatClient::StopChatStream()
 {
-    // TODO: 实现停止聊天流的逻辑
-    std::cout << "Stopping chat stream..." << std::endl;
+    if (!is_stream_active_.exchange(false))
+    {
+        return; // 如果已经停止，则直接返回
+    }
+    std::cout << "正在关闭聊天流..." << std::endl;
+
+    // 1. 客户端通过 TryCancel 来通知服务器“我要断开”
+    stream_context_.TryCancel();
+
+    // 2. （可选）向服务器发送一个写完成的信号
+    // stream_->WritesDone(); 
+
+    // 3. 等待读取线程自然结束
+    if (reader_thread_.joinable())
+    {
+        reader_thread_.join();
+    }
+
+    // 4. (可选) 等待流的最终状态
+    // Status status = stream_->Finish();
+
+    stream_.reset(); // 释放资源
+    std::cout << "聊天流已关闭。" << std::endl;
 }
 
+
+// 后台读取线程的入口函数
 void ChatClient::ReadMessagesThread()
 {
-    // TODO: 实现接收线程的逻辑
+    ChatStreamMessage received_msg;
+
+    // 阻塞等待服务器推送消息
+    while (is_stream_active_.load() && stream_->Read(&received_msg))
+    {
+        if (received_msg.has_one_chat())
+        {
+            const auto& chat = received_msg.one_chat();
+            std::cout << "\n[私聊] " << chat.name() << " (" << chat.fromid() << ") 说: " << chat.msg() << std::endl;
+        }
+        else if (received_msg.has_group_chat())
+        {
+            const auto& group_chat = received_msg.group_chat();
+            std::cout << "\n[群聊 " << group_chat.groupid() << "] " << group_chat.name() << " 说: " << group_chat.msg() << std::endl;
+        }
+        std::cout << "> " << std::flush; // 打印提示符，改善交互体验
+    }
+
+    // Read() 返回 false，说明流已结束
+    std::cout << "\n与服务器的连接已断开。" << std::endl;
+    is_stream_active_.store(false);
 }
 
 
+bool ChatClient::AddFriend(int user_id, int friend_id)
+{
+    AddFriendRequest request;
+    request.set_userid(user_id);
+    request.set_friendid(friend_id);
 
+    google::protobuf::Empty response; // 接收一个空响应
+    ClientContext context;
+
+    std::cout << "Sending AddFriend request for user " << user_id << " to add friend " << friend_id << "..." << std::endl;
+    Status status = stub_->AddFriend(&context, request, &response);
+
+    if (status.ok())
+    {
+        std::cout << "AddFriend successful." << std::endl;
+        return true;
+    }
+    else
+    {
+        std::cerr << "gRPC call failed: " << status.error_message() << std::endl;
+        return false;
+    }
+}
+
+
+bool ChatClient::CreateGroup(int user_id, const std::string& group_name, const std::string& group_desc)
+{
+    CreateGroupRequest request;
+    request.set_userid(user_id);
+    request.set_groupname(group_name);
+    request.set_groupdesc(group_desc);
+
+    google::protobuf::Empty response; // 接收一个空响应
+    ClientContext context;
+
+    std::cout << "Sending CreateGroup request for user " << user_id << " to create group " << group_name << "..." << std::endl;
+    Status status = stub_->CreateGroup(&context, request, &response);
+
+    if (status.ok())
+    {
+        std::cout << "CreateGroup successful." << std::endl;
+        return true;
+    }
+    else
+    {
+        std::cerr << "gRPC call failed: " << status.error_message() << std::endl;
+        return false;
+    }
+
+
+
+}
+
+bool ChatClient::AddGroup(int user_id, int group_id)
+{
+    AddGroupRequest request;
+    request.set_userid(user_id);
+    request.set_groupid(group_id);
+
+    google::protobuf::Empty response; // 接收一个空响应
+    ClientContext context;
+
+    std::cout << "Sending AddGroup request for user " << user_id << " to join group " << group_id << "..." << std::endl;
+    Status status = stub_->AddGroup(&context, request, &response);
+
+    if (status.ok())
+    {
+        std::cout << "AddGroup successful." << std::endl;
+        return true;
+    }
+    else
+    {
+        std::cerr << "gRPC call failed: " << status.error_message() << std::endl;
+        return false;
+    }
+}
 
