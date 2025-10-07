@@ -11,6 +11,9 @@ using namespace placeholders;
 #include "json.hpp"
 using namespace nlohmann;  // 别忘记这个 json作者
 
+#include <muduo/net/Endian.h>
+#include <muduo/base/Logging.h>
+
 // 类外 定义成员函数
 ChatServer::ChatServer(EventLoop* loop,
     const InetAddress& listenAddr,

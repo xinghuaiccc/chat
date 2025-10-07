@@ -92,7 +92,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
             response["msgid"] = LOGIN_MSG_ACK;
             response["errno"] = 2;
             response["errmsg"] = "this count is using, input another!----用户已经登录, 不允许重复登录!";
-            conn->send(response.dump());
+            conn->send(response.dump()+"\n");
         }
         else
         {
@@ -127,7 +127,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
                     js["id"] = user.getId();
                     js["name"] = user.getName();
                     js["state"] = user.getState();
-                    vec.push_back(js.dump());
+                    vec.push_back(js.dump()+"\n");
                 }
                 response["friends"] = vec; // 好友列表
             }
@@ -152,10 +152,10 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
                         jsu["name"]=user.getName();
                         jsu["state"]=user.getState();
                         jsu["role"] = user.getRole();
-                        usersvec.push_back(jsu.dump());
+                        usersvec.push_back(jsu.dump()+"\n");
                     }
                     js["users"] = usersvec;
-                    vec.push_back(js.dump());
+                    vec.push_back(js.dump()+"\n");
                 }
                 response["groups"] = vec; // 群组列表
             }
@@ -170,7 +170,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
                 // cout<<"离线消息删除成功!"<<endl;
             }
 
-            conn->send(response.dump());
+            conn->send(response.dump()+"\n");
         }
     }
     else
@@ -182,7 +182,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
             response["msgid"] = LOGIN_MSG_ACK;
             response["errno"] = 1;
             response["errmsg"] = "id or account is invalid!-----用户名不存在!";
-            conn->send(response.dump());
+            conn->send(response.dump()+"\n");
         }
         else if (user.getPwd() != pwd)
         {
@@ -190,7 +190,7 @@ void ChatService::login(const TcpConnectionPtr &conn, json &js, Timestamp time)
             response["msgid"] = LOGIN_MSG_ACK;
             response["errno"] = 3;
             response["errmsg"] = "password is error!-----密码错误!";
-            conn->send(response.dump());
+            conn->send(response.dump()+"\n");
         }
     }
 }
@@ -216,7 +216,7 @@ void ChatService::reg(const TcpConnectionPtr &conn, json &js, Timestamp time)
         response["errno"] = 0;
         response["id"] = user.getId();
 
-        conn->send(response.dump());
+        conn->send(response.dump()+"\n");
     }
     else
     {
@@ -224,7 +224,7 @@ void ChatService::reg(const TcpConnectionPtr &conn, json &js, Timestamp time)
         json response;
         response["msgid"] = REG_MSG_ACK;
         response["errno"] = 1;
-        conn->send(response.dump());
+        conn->send(response.dump()+"\n");
     }
 }
 
@@ -265,7 +265,7 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json &js, Timestamp time
         if (it != _userConnMap.end())
         {
             // 在线, 转发消息
-            it->second->send(js.dump());
+            it->second->send(js.dump()+"\n");
             return;
         }
     }
@@ -274,12 +274,12 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json &js, Timestamp time
     User user=_usermodel.query(toid);
     if(user.getState()=="online") //在另一个服务器上
     {
-        _redis.publish(toid, js.dump());
+        _redis.publish(toid, js.dump()+"\n");
         return;
     }
 
     // 不在线, 存储离线消息
-    _offlineMsg.insert(toid, js.dump());
+    _offlineMsg.insert(toid, js.dump()+"\n");
 }
 
 // 处理添加好友业务 带msgid
@@ -335,7 +335,7 @@ void ChatService::groupChat(const TcpConnectionPtr &conn, json &js, Timestamp ti
         if (it != _userConnMap.end())
         {
             // 在线, 转发消息
-            it->second->send(js.dump());
+            it->second->send(js.dump()+"\n");
         }
         else
         {
@@ -343,11 +343,11 @@ void ChatService::groupChat(const TcpConnectionPtr &conn, json &js, Timestamp ti
             User user = _usermodel.query(id);
             if(user.getState()=="online")
             {
-                _redis.publish(id, js.dump());
+                _redis.publish(id, js.dump()+"\n");
             }
             else{
                 // 不在线, 存储离线消息
-            _offlineMsg.insert(id, js.dump());
+            _offlineMsg.insert(id, js.dump()+"\n");
             }
         }
     }

@@ -47,7 +47,7 @@ atomic_bool g_isLogin_Success(false);
 
 // 聊天客户端程序实现, main线程用作发送线程, 子线程用作接受线程
 
-int main(int argc, char **argv)
+int main(int argc, char** argv)
 {
     if (argc < 3)
     {
@@ -56,7 +56,7 @@ int main(int argc, char **argv)
     }
 
     // 解析通过命令行参数传递的ip和port
-    char *ip = argv[1];
+    char* ip = argv[1];
     uint16_t port = atoi(argv[2]);
 
     // 创建socket
@@ -78,7 +78,7 @@ int main(int argc, char **argv)
     server.sin_addr.s_addr = inet_addr(ip);
 
     // 连接服务器
-    if (connect(clientfd, (struct sockaddr *)&server, sizeof(server)) < 0)
+    if (connect(clientfd, (struct sockaddr*)&server, sizeof(server)) < 0)
     {
         cerr << "connect error" << endl;
         close(clientfd);
@@ -115,11 +115,11 @@ int main(int argc, char **argv)
         switch (choice)
         {
 
-        // # 3
+            // # 3
         case 1: // 登录  根据业务, 需要id与密码
         {
             int id = 0;
-            char password[50] = {0};
+            char password[50] = { 0 };
             cout << "please input your id: ";
             cin >> id;
             cin.get(); // 清空输入缓冲区
@@ -144,7 +144,7 @@ int main(int argc, char **argv)
                 cerr << "connect error" << endl;
             }
             // else // 登陆成功, 就不在这里接收了
-
+            std::cout << "send login msg success: " << request << endl;
             // 等待信号量
             sem_wait(&rwsem);
             if (g_isLogin_Success == true)
@@ -210,7 +210,7 @@ void showCurrentUserInfo()
     if (!g_currentUserFriendsList.empty())
     {
         cout << "--------------------friends list--------------------" << endl;
-        for (auto &friendUser : g_currentUserFriendsList)
+        for (auto& friendUser : g_currentUserFriendsList)
         {
             cout << "id: " << friendUser.getId() << " name: " << friendUser.getName() << " state: " << friendUser.getState() << endl;
         }
@@ -222,10 +222,10 @@ void showCurrentUserInfo()
     cout << "--------------------group list--------------------" << endl;
     if (!g_currentUserGroupsList.empty())
     {
-        for (auto &group : g_currentUserGroupsList)
+        for (auto& group : g_currentUserGroupsList)
         {
             cout << "id: " << group.getId() << " name: " << group.getName() << " desc: " << group.getDesc() << endl;
-            for (auto &groupUser : group.getUsers())
+            for (auto& groupUser : group.getUsers())
             {
                 cout << "id: " << groupUser.getId() << " name: " << groupUser.getName() << " state: " << groupUser.getState() << " role: " << groupUser.getRole() << endl;
             }
@@ -238,7 +238,7 @@ void showCurrentUserInfo()
     cout << "=====================================================" << endl;
 }
 
-void doRegResponse(json &js)
+void doRegResponse(json& js)
 {
     json response = js;
     if (response["errno"] == 0)
@@ -252,7 +252,7 @@ void doRegResponse(json &js)
     }
 }
 
-void doLoginResponse(json &js)
+void doLoginResponse(json& js)
 {
     json response = js;
     if (response["errno"] == 0)
@@ -274,7 +274,7 @@ void doLoginResponse(json &js)
         {
             vector<string> friends = response["friends"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
             g_currentUserFriendsList.clear();
-            for (auto &friendUser : friends)
+            for (auto& friendUser : friends)
             {
                 json js = json::parse(friendUser); // 反序列化
                 User user;
@@ -283,7 +283,7 @@ void doLoginResponse(json &js)
                 user.setState(js["state"]);
                 g_currentUserFriendsList.push_back(user);
             }
-            for (auto &friendUser : g_currentUserFriendsList)
+            for (auto& friendUser : g_currentUserFriendsList)
             {
                 cout << "friendid: " << friendUser.getId() << " name: " << friendUser.getName() << " state: " << friendUser.getState() << endl;
             }
@@ -298,7 +298,7 @@ void doLoginResponse(json &js)
         {
             vector<string> groups = response["groups"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
             g_currentUserGroupsList.clear();
-            for (auto &groupl : groups)
+            for (auto& groupl : groups)
             {
                 json js = json::parse(groupl); // 反序列化
                 string tmp = js.dump();
@@ -309,7 +309,7 @@ void doLoginResponse(json &js)
 
                 // 处理群组成员列表
                 vector<string> users = js["users"];
-                for (auto &userl : users)
+                for (auto& userl : users)
                 {
                     json js = json::parse(userl); // 反序列化
                     GroupUser user;
@@ -321,10 +321,10 @@ void doLoginResponse(json &js)
                 }
                 g_currentUserGroupsList.push_back(group);
             }
-            for (auto &group : g_currentUserGroupsList)
+            for (auto& group : g_currentUserGroupsList)
             {
                 cout << "groupid: " << group.getId() << " name: " << group.getName() << " desc: " << group.getDesc() << endl;
-                for (auto &groupUser : group.getUsers())
+                for (auto& groupUser : group.getUsers())
                 {
                     cout << "group user id: " << groupUser.getId() << " name: " << groupUser.getName() << " state: " << groupUser.getState() << " role: " << groupUser.getRole() << endl;
                 }
@@ -342,7 +342,7 @@ void doLoginResponse(json &js)
         if (response.contains("offlinemsg")) // 判断是否包含字段, 跟好点,  而不是看 是不是空
         {
             vector<string> offlinemsg = response["offlinemsg"]; // 类型是vector<string>, 不是vector<User>,  根据服务器业务,存的是js.dump() 字符串
-            for (auto &msg : offlinemsg)
+            for (auto& msg : offlinemsg)
             {
                 json js = json::parse(msg); // 反序列化
                 // 时间+fromid+fromname+msg-----详看笔记 一对一聊天发送的格式
@@ -374,10 +374,11 @@ void doLoginResponse(json &js)
 
 // 接收线程---实时就收 服务器返回的数据--包括别人发来的聊天消息
 void readTaskHandler(int clientfd)
-{
+{ // 应用层接收缓冲区
+    std::string recv_buf;
     for (;;)
     {
-        char buffer[1024] = {0};                   // 接收服务器返回的数据
+        char buffer[1024] = { 0 };                   // 接收服务器返回的数据
         int len = recv(clientfd, buffer, 1024, 0); // 接收数据
         if (len < 0)                               // ==-1
         {
@@ -391,34 +392,50 @@ void readTaskHandler(int clientfd)
             close(clientfd);
             exit(-1);
         }
+        // 将新接收到的数据追加到我们的应用层缓冲区
+        recv_buf.append(buffer, len);
 
-        // 解析json数据
-        json response = json::parse(buffer);   // 反序列化 字符串转json
-        if (response["msgid"] == ONE_CHAT_MSG) // 一对一聊天消息
+        // --- 核心逻辑：在缓冲区中循环查找 '\n' ---
+        size_t pos;
+        // 只要能找到换行符，就说明可能有一个或多个完整的消息
+        while ((pos = recv_buf.find('\n')) != std::string::npos)
         {
-            cout << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
-            continue;
-        }
+            // 1. 提取一个完整的消息行
+            std::string msg_line = recv_buf.substr(0, pos);
 
-        if (response["msgid"] == GROUP_CHAT_MSG) // 群组聊天消息
-        {
-            cout << "群消息-->[" << response["groupid"] << "] " << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
-        }
+            // 2. 从缓冲区中移除已经提取的消息行和换行符
+            recv_buf.erase(0, pos + 1);
 
-        // 登录成功
-        if (response["msgid"] == LOGIN_MSG_ACK)
-        {
-            doLoginResponse(response); // 处理登陆成功的 业务逻辑
-            sem_post(&rwsem);          // 通知主线程, 登录结果是什么
-            continue;
-        }
+            // 解析json数据
+            std::cout << "开始反序列化!" << std::endl;
+            json response = json::parse(msg_line);   // 反序列化 字符串转json
+            std::cout << "反序列化完成!" << std::endl;
+            if (response["msgid"] == ONE_CHAT_MSG) // 一对一聊天消息
+            {
+                cout << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
+                continue;
+            }
 
-        // 注册
-        if (response["msgid"] == REG_MSG_ACK)
-        {
-            doRegResponse(response);
-            sem_post(&rwsem);
-            continue;
+            if (response["msgid"] == GROUP_CHAT_MSG) // 群组聊天消息
+            {
+                cout << "群消息-->[" << response["groupid"] << "] " << response["time"].get<string>() << "[" << response["id"] << "] " << response["name"].get<string>() << " said: " << response["msg"].get<string>() << endl;
+            }
+
+            // 登录成功
+            if (response["msgid"] == LOGIN_MSG_ACK)
+            {
+                doLoginResponse(response); // 处理登陆成功的 业务逻辑
+                sem_post(&rwsem);          // 通知主线程, 登录结果是什么
+                continue;
+            }
+
+            // 注册
+            if (response["msgid"] == REG_MSG_ACK)
+            {
+                doRegResponse(response);
+                sem_post(&rwsem);
+                continue;
+            }
         }
     }
 }
@@ -452,7 +469,7 @@ unordered_map<string, string> commandList = {
     {"creategroup", "创建群组, 格式creategroup:groupname:groupdesc"},
     {"addgroup", "添加群组, 格式addgroup:groupid"},
     {"groupchat", "群组聊天, 格式groupchat:groupid:msg"},
-    {"loginout/quit", "退出系统/注销, 格式quit"}};
+    {"loginout/quit", "退出系统/注销, 格式quit"} };
 
 // 注册系统支持的客户端命令处理
 unordered_map<string, function<void(int, string)>> commandHandlerMap = {
@@ -474,7 +491,7 @@ void mainMenu(int clientfd)
     while (isMainMenuRunning)
     {
         // 截取输入的 格式
-        char buffer[1024] = {0};        // 用户输入的命令
+        char buffer[1024] = { 0 };        // 用户输入的命令
         cin.getline(buffer, 1024);      // 读取一行, 包括空格 cin和scanf不能读空格
         string commandbuf(buffer);      // 转成string类型
         string command;                 // 存储实际命令
@@ -507,7 +524,7 @@ void mainMenu(int clientfd)
 void help(int clientfd, string msg)
 {
     cout << "====================command list====================" << endl;
-    for (auto &command : commandList)
+    for (auto& command : commandList)
     {
         cout << command.first << " : " << command.second << endl;
     }
@@ -658,7 +675,7 @@ string getCurrentTime()
 {
     // 获取当前时间
     time_t now = time(0);                                       // 获取当前时间
-    tm *ltm = localtime(&now);                                  // 转换为本地时间
+    tm* ltm = localtime(&now);                                  // 转换为本地时间
     char buffer[80];                                            // 存储时间字符串
     strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M:%S", ltm); // 格式化时间
     string timeStr(buffer);                                     // 转成string类型
