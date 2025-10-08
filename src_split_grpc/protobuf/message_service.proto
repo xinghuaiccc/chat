@@ -1,0 +1,20 @@
+syntax = "proto3"; // 声明protobuf的版本
+
+package chatprotocol; // 声明代码所在的包(例如c++就是namespace)
+
+import "common.proto";
+
+
+// rpc核心, 服务定义
+service Messageservice
+{
+
+  
+  // 使用双向流 (推荐的最佳实践)  一对一聊天与群聊
+  // 这个 RPC 方法一旦建立，就会形成一个持久的双向通信管道。
+  // 客户端和服务端都可以随时向这个管道写入 ChatMessage，实现真正的实时收发。
+  // 它能同时处理私聊和群聊消息。
+  rpc ChatStream(stream ChatStreamMessage) returns (stream ChatStreamMessage);
+
+}
+

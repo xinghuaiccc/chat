@@ -1,0 +1,21 @@
+syntax = "proto3"; // 声明protobuf的版本
+
+package chatprotocol; // 声明代码所在的包(例如c++就是namespace)
+import "common.proto";
+
+import "google/protobuf/empty.proto";
+
+// rpc核心, 服务定义
+service Relationservice
+{
+
+  // 添加好友
+  rpc AddFriend(AddFriendRequest) returns (google.protobuf.Empty);
+
+  // 创建群组
+  rpc CreateGroup(CreateGroupRequest) returns (google.protobuf.Empty);
+
+  // 加入群组
+  rpc AddGroup(AddGroupRequest) returns (google.protobuf.Empty);
+
+}

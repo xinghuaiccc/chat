@@ -1,0 +1,21 @@
+syntax = "proto3"; // 声明protobuf的版本
+
+package chatprotocol; // 声明代码所在的包(例如c++就是namespace)
+
+import "common.proto";
+
+import "google/protobuf/empty.proto";
+
+// rpc核心, 服务定义
+service Userservice
+{
+  // 登录
+  rpc login(LoginRequest) returns (LoginResponse);
+
+  // 注册
+  rpc reg(RegisterRequest) returns (RegisterResponse);
+
+  // 注销/退出登录
+  rpc Logout(LogoutRequest) returns (google.protobuf.Empty);
+
+}

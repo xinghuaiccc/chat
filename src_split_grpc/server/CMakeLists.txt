@@ -1,0 +1,3 @@
+add_subdirectory(userservice)
+add_subdirectory(relationservice)
+add_subdirectory(messageservice)

@@ -1,0 +1,172 @@
+syntax = "proto3"; // 声明protobuf的版本
+
+package chatprotocol; // 声明代码所在的包(例如c++就是namespace)
+
+
+
+// --- 1. 新增一个专门用于 ChatStream 的顶层消息 ---
+// 为什么需要这个新消息？
+// 因为 stream 中需要传递多种类型的信息，而不仅仅是聊天内容。
+// 例如：客户端上线后需要告诉服务器“我是谁，准备好接收消息了”。
+// 未来还可以用它来传递“对方正在输入...”或已读回执等信令。
+message ChatStreamMessage {
+  oneof payload {
+    OneChatMessage one_chat = 1;      // 用来传递一对一聊天消息
+    GroupChatMessage group_chat = 2;  // 用来传递群组聊天消息
+    // Heartbeat heartbeat = 3;       // (可选) 未来可用于心跳保活
+    // AuthRequest auth_request = 4;  // (可选) 用于在流建立后进行身份验证
+  }
+}
+
+
+// 用户信息
+message UserInfo {
+  int32 id = 1;
+  string name = 2;
+  string state = 3;
+}
+
+// 群组用户信息 (包含角色)
+message GroupUserInfo {
+  int32 id = 1;
+  string name = 2;
+  string state = 3;
+  string role = 4;
+}
+
+// 群组信息
+message GroupInfo {
+  int32 id = 1;
+  string groupname = 2;
+  string groupdesc = 3;
+  repeated GroupUserInfo users = 4;  // 群组用户列表
+}
+
+// === 客户端 => 服务器 的请求消息 ========================================
+// 登录请求
+message LoginRequest {
+  int32 id = 1;
+  string password = 2;
+}
+
+// 注册请求
+message RegisterRequest {
+  string name = 1;
+  string password = 2;
+}
+
+// 一对一聊天消息--- ChatStreamMessage 里用不到它
+message OneChatMessage {
+  int32 fromid = 1;
+  string name = 2;
+  int32 toid = 3;
+  string msg = 4;
+  string time = 5;
+}
+
+// 添加好友请求
+message AddFriendRequest {
+  int32 userid = 1;
+  int32 friendid = 2;
+}
+
+// 创建群组请求
+message CreateGroupRequest {
+  int32 userid = 1;
+  string groupname = 2;
+  string groupdesc = 3;
+}
+
+// 添加群组请求
+message AddGroupRequest {
+  int32 userid = 1;
+  int32 groupid = 2;
+}
+
+// 群组聊天消息   -- ChatStreamMessage 里用不到它
+message GroupChatMessage {
+  int32 userid = 1;
+  string name = 2;
+  int32 groupid = 3;
+  string msg = 4;
+  string time = 5;
+}
+
+// 注销请求
+message LogoutRequest {
+    int32 id = 1;
+}
+
+
+// === 服务器 => 客户端 的响应消息 ========================================
+// 通用响应 (用于在响应消息中携带错误信息)
+message Response {
+  int32 errnochat = 1;
+  string errmsg = 2;
+}
+
+
+
+// 登录响应
+message LoginResponse {
+  Response response = 1;
+  int32 id = 2;
+  string name = 3;
+  repeated UserInfo friends = 4;
+  repeated GroupInfo groups = 5;
+  // 每个离线消息是序列化后的 Envelope 字符串
+  // 因为离线消息可能是 OneChatMessage 或 GroupChatMessage，类型不同
+  repeated ChatStreamMessage offlinemsg = 6;
+}
+
+// 注册响应
+message RegisterResponse {
+  Response response = 1;
+  int32 id = 2;
+}
+
+
+
+// 保留它，因为 LoginResponse 中的 offlinemsg 字段依赖它,  这是一种兼容性设计
+
+// 使用一个统一的 "封套" 消息。
+// 这样做的好处是，服务器收到任何消息，都可以先解析出这个 Envelope，
+// 读取 msgid，就知道这是什么类型的消息，然后再根据 msgid 去解析具体的消息负载 (payload)。
+message Envelope {
+  // 消息ID枚举，替代 public.hpp 中的宏定义
+  enum MsgId {
+    UNKNOWN = 0;
+    LOGIN_MSG = 1;
+    LOGIN_MSG_ACK = 2;
+    REG_MSG = 3;
+    REG_MSG_ACK = 4;
+    ONE_CHAT_MSG = 5;
+    ADD_FRIEND_MSG = 6;
+    CREATE_GROUP_MSG = 7;
+    ADD_GROUP_MSG = 8;
+    GROUP_CHAT_MSG = 9;
+    LOGINOUT_MSG = 10;
+  }
+  MsgId msgid = 1;  
+
+  // oneof 关键字确保一个 Envelope 消息中只有一个负载
+  oneof payload {
+    // 客户端发往服务器的请求
+    LoginRequest login_request = 2;
+    RegisterRequest reg_request = 3;
+    OneChatMessage one_chat_message = 4;
+    AddFriendRequest add_friend_request = 5;
+    CreateGroupRequest create_group_request = 6;
+    AddGroupRequest add_group_request = 7;
+    GroupChatMessage group_chat_message = 8;
+    LogoutRequest logout_request = 9;
+    
+    // 服务器发往客户端的响应
+    LoginResponse login_response = 10;
+    RegisterResponse reg_response = 11;
+  }
+}
+
+
+
+
