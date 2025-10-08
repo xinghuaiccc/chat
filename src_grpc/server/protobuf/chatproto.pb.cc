@@ -485,54 +485,55 @@ const char descriptor_table_protodef_chatproto_2eproto[] PROTOBUF_SECTION_VARIAB
   "e\030\002 \001(\t\022\017\n\007groupid\030\003 \001(\005\022\013\n\003msg\030\004 \001(\t\022\014\n"
   "\004time\030\005 \001(\t\"\033\n\rLogoutRequest\022\n\n\002id\030\001 \001(\005"
   "\"-\n\010Response\022\021\n\terrnochat\030\001 \001(\005\022\016\n\006errms"
-  "g\030\002 \001(\t\"\271\001\n\rLoginResponse\022(\n\010response\030\001 "
+  "g\030\002 \001(\t\"\332\001\n\rLoginResponse\022(\n\010response\030\001 "
   "\001(\0132\026.chatprotocol.Response\022\n\n\002id\030\002 \001(\005\022"
   "\014\n\004name\030\003 \001(\t\022\'\n\007friends\030\004 \003(\0132\026.chatpro"
   "tocol.UserInfo\022\'\n\006groups\030\005 \003(\0132\027.chatpro"
-  "tocol.GroupInfo\022\022\n\nofflinemsg\030\006 \003(\t\"H\n\020R"
-  "egisterResponse\022(\n\010response\030\001 \001(\0132\026.chat"
-  "protocol.Response\022\n\n\002id\030\002 \001(\005\"\323\006\n\010Envelo"
-  "pe\022+\n\005msgid\030\001 \001(\0162\034.chatprotocol.Envelop"
-  "e.MsgId\0223\n\rlogin_request\030\002 \001(\0132\032.chatpro"
-  "tocol.LoginRequestH\000\0224\n\013reg_request\030\003 \001("
-  "\0132\035.chatprotocol.RegisterRequestH\000\0228\n\020on"
-  "e_chat_message\030\004 \001(\0132\034.chatprotocol.OneC"
-  "hatMessageH\000\022<\n\022add_friend_request\030\005 \001(\013"
-  "2\036.chatprotocol.AddFriendRequestH\000\022@\n\024cr"
-  "eate_group_request\030\006 \001(\0132 .chatprotocol."
-  "CreateGroupRequestH\000\022:\n\021add_group_reques"
-  "t\030\007 \001(\0132\035.chatprotocol.AddGroupRequestH\000"
-  "\022<\n\022group_chat_message\030\010 \001(\0132\036.chatproto"
-  "col.GroupChatMessageH\000\0225\n\016logout_request"
-  "\030\t \001(\0132\033.chatprotocol.LogoutRequestH\000\0225\n"
-  "\016login_response\030\n \001(\0132\033.chatprotocol.Log"
-  "inResponseH\000\0226\n\014reg_response\030\013 \001(\0132\036.cha"
-  "tprotocol.RegisterResponseH\000\"\311\001\n\005MsgId\022\013"
-  "\n\007UNKNOWN\020\000\022\r\n\tLOGIN_MSG\020\001\022\021\n\rLOGIN_MSG_"
-  "ACK\020\002\022\013\n\007REG_MSG\020\003\022\017\n\013REG_MSG_ACK\020\004\022\020\n\014O"
-  "NE_CHAT_MSG\020\005\022\022\n\016ADD_FRIEND_MSG\020\006\022\024\n\020CRE"
-  "ATE_GROUP_MSG\020\007\022\021\n\rADD_GROUP_MSG\020\010\022\022\n\016GR"
-  "OUP_CHAT_MSG\020\t\022\020\n\014LOGINOUT_MSG\020\nB\t\n\007payl"
-  "oad2\371\003\n\013Chatservice\022@\n\005login\022\032.chatproto"
-  "col.LoginRequest\032\033.chatprotocol.LoginRes"
-  "ponse\022D\n\003reg\022\035.chatprotocol.RegisterRequ"
-  "est\032\036.chatprotocol.RegisterResponse\022=\n\006L"
-  "ogout\022\033.chatprotocol.LogoutRequest\032\026.goo"
-  "gle.protobuf.Empty\022R\n\nChatStream\022\037.chatp"
-  "rotocol.ChatStreamMessage\032\037.chatprotocol"
-  ".ChatStreamMessage(\0010\001\022C\n\tAddFriend\022\036.ch"
-  "atprotocol.AddFriendRequest\032\026.google.pro"
-  "tobuf.Empty\022G\n\013CreateGroup\022 .chatprotoco"
-  "l.CreateGroupRequest\032\026.google.protobuf.E"
-  "mpty\022A\n\010AddGroup\022\035.chatprotocol.AddGroup"
-  "Request\032\026.google.protobuf.Emptyb\006proto3"
+  "tocol.GroupInfo\0223\n\nofflinemsg\030\006 \003(\0132\037.ch"
+  "atprotocol.ChatStreamMessage\"H\n\020Register"
+  "Response\022(\n\010response\030\001 \001(\0132\026.chatprotoco"
+  "l.Response\022\n\n\002id\030\002 \001(\005\"\323\006\n\010Envelope\022+\n\005m"
+  "sgid\030\001 \001(\0162\034.chatprotocol.Envelope.MsgId"
+  "\0223\n\rlogin_request\030\002 \001(\0132\032.chatprotocol.L"
+  "oginRequestH\000\0224\n\013reg_request\030\003 \001(\0132\035.cha"
+  "tprotocol.RegisterRequestH\000\0228\n\020one_chat_"
+  "message\030\004 \001(\0132\034.chatprotocol.OneChatMess"
+  "ageH\000\022<\n\022add_friend_request\030\005 \001(\0132\036.chat"
+  "protocol.AddFriendRequestH\000\022@\n\024create_gr"
+  "oup_request\030\006 \001(\0132 .chatprotocol.CreateG"
+  "roupRequestH\000\022:\n\021add_group_request\030\007 \001(\013"
+  "2\035.chatprotocol.AddGroupRequestH\000\022<\n\022gro"
+  "up_chat_message\030\010 \001(\0132\036.chatprotocol.Gro"
+  "upChatMessageH\000\0225\n\016logout_request\030\t \001(\0132"
+  "\033.chatprotocol.LogoutRequestH\000\0225\n\016login_"
+  "response\030\n \001(\0132\033.chatprotocol.LoginRespo"
+  "nseH\000\0226\n\014reg_response\030\013 \001(\0132\036.chatprotoc"
+  "ol.RegisterResponseH\000\"\311\001\n\005MsgId\022\013\n\007UNKNO"
+  "WN\020\000\022\r\n\tLOGIN_MSG\020\001\022\021\n\rLOGIN_MSG_ACK\020\002\022\013"
+  "\n\007REG_MSG\020\003\022\017\n\013REG_MSG_ACK\020\004\022\020\n\014ONE_CHAT"
+  "_MSG\020\005\022\022\n\016ADD_FRIEND_MSG\020\006\022\024\n\020CREATE_GRO"
+  "UP_MSG\020\007\022\021\n\rADD_GROUP_MSG\020\010\022\022\n\016GROUP_CHA"
+  "T_MSG\020\t\022\020\n\014LOGINOUT_MSG\020\nB\t\n\007payload2\371\003\n"
+  "\013Chatservice\022@\n\005login\022\032.chatprotocol.Log"
+  "inRequest\032\033.chatprotocol.LoginResponse\022D"
+  "\n\003reg\022\035.chatprotocol.RegisterRequest\032\036.c"
+  "hatprotocol.RegisterResponse\022=\n\006Logout\022\033"
+  ".chatprotocol.LogoutRequest\032\026.google.pro"
+  "tobuf.Empty\022R\n\nChatStream\022\037.chatprotocol"
+  ".ChatStreamMessage\032\037.chatprotocol.ChatSt"
+  "reamMessage(\0010\001\022C\n\tAddFriend\022\036.chatproto"
+  "col.AddFriendRequest\032\026.google.protobuf.E"
+  "mpty\022G\n\013CreateGroup\022 .chatprotocol.Creat"
+  "eGroupRequest\032\026.google.protobuf.Empty\022A\n"
+  "\010AddGroup\022\035.chatprotocol.AddGroupRequest"
+  "\032\026.google.protobuf.Emptyb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_chatproto_2eproto_deps[1] = {
   &::descriptor_table_google_2fprotobuf_2fempty_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_chatproto_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_chatproto_2eproto = {
-    false, false, 2599, descriptor_table_protodef_chatproto_2eproto,
+    false, false, 2632, descriptor_table_protodef_chatproto_2eproto,
     "chatproto.proto",
     &descriptor_table_chatproto_2eproto_once, descriptor_table_chatproto_2eproto_deps, 1, 16,
     schemas, file_default_instances, TableStruct_chatproto_2eproto::offsets,
@@ -4296,16 +4297,14 @@ const char* LoginResponse::_InternalParse(const char* ptr, ::_pbi::ParseContext*
         } else
           goto handle_unusual;
         continue;
-      // repeated string offlinemsg = 6;
+      // repeated .chatprotocol.ChatStreamMessage offlinemsg = 6;
       case 6:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 50)) {
           ptr -= 1;
           do {
             ptr += 1;
-            auto str = _internal_add_offlinemsg();
-            ptr = ::_pbi::InlineGreedyStringParser(str, ptr, ctx);
+            ptr = ctx->ParseMessage(_internal_add_offlinemsg(), ptr);
             CHK_(ptr);
-            CHK_(::_pbi::VerifyUTF8(str, "chatprotocol.LoginResponse.offlinemsg"));
             if (!ctx->DataAvailable(ptr)) break;
           } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<50>(ptr));
         } else
@@ -4379,14 +4378,12 @@ uint8_t* LoginResponse::_InternalSerialize(
         InternalWriteMessage(5, repfield, repfield.GetCachedSize(), target, stream);
   }
 
-  // repeated string offlinemsg = 6;
-  for (int i = 0, n = this->_internal_offlinemsg_size(); i < n; i++) {
-    const auto& s = this->_internal_offlinemsg(i);
-    ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::VerifyUtf8String(
-      s.data(), static_cast<int>(s.length()),
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::SERIALIZE,
-      "chatprotocol.LoginResponse.offlinemsg");
-    target = stream->WriteString(6, s, target);
+  // repeated .chatprotocol.ChatStreamMessage offlinemsg = 6;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_offlinemsg_size()); i < n; i++) {
+    const auto& repfield = this->_internal_offlinemsg(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(6, repfield, repfield.GetCachedSize(), target, stream);
   }
 
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
@@ -4419,12 +4416,11 @@ size_t LoginResponse::ByteSizeLong() const {
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
-  // repeated string offlinemsg = 6;
-  total_size += 1 *
-      ::PROTOBUF_NAMESPACE_ID::internal::FromIntSize(_impl_.offlinemsg_.size());
-  for (int i = 0, n = _impl_.offlinemsg_.size(); i < n; i++) {
-    total_size += ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::StringSize(
-      _impl_.offlinemsg_.Get(i));
+  // repeated .chatprotocol.ChatStreamMessage offlinemsg = 6;
+  total_size += 1UL * this->_internal_offlinemsg_size();
+  for (const auto& msg : this->_impl_.offlinemsg_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
 
   // string name = 3;

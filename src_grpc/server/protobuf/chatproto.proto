@@ -85,7 +85,7 @@ message RegisterRequest {
   string password = 2;
 }
 
-// 一对一聊天消息
+// 一对一聊天消息--- ChatStreamMessage 里用不到它
 message OneChatMessage {
   int32 fromid = 1;
   string name = 2;
@@ -113,7 +113,7 @@ message AddGroupRequest {
   int32 groupid = 2;
 }
 
-// 群组聊天消息
+// 群组聊天消息   -- ChatStreamMessage 里用不到它
 message GroupChatMessage {
   int32 userid = 1;
   string name = 2;
@@ -135,6 +135,8 @@ message Response {
   string errmsg = 2;
 }
 
+
+
 // 登录响应
 message LoginResponse {
   Response response = 1;
@@ -144,7 +146,7 @@ message LoginResponse {
   repeated GroupInfo groups = 5;
   // 每个离线消息是序列化后的 Envelope 字符串
   // 因为离线消息可能是 OneChatMessage 或 GroupChatMessage，类型不同
-  repeated string offlinemsg = 6;
+  repeated ChatStreamMessage offlinemsg = 6;
 }
 
 // 注册响应

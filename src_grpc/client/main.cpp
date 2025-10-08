@@ -49,7 +49,9 @@ int main(int argc, char** argv)
 
         int choice;
         std::cin >> choice;
+        std::cin.clear();  // 清除错误标志   -----  必须清除, 否则输入非整数会死循环
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');   // 清除输入缓冲区
+
 
         switch (choice)
         {
@@ -66,7 +68,7 @@ int main(int argc, char** argv)
             if (g_client->login(id, password))
             {
                 g_is_logged_in = true;
-                
+
                 // --- 关键步骤：立即启动聊天流 ---
                 std::cout << "Login successful. Initializing real-time chat stream..." << std::endl;
                 g_client->StartChatStream(id);
@@ -135,7 +137,8 @@ void mainMenu()
 {
     std::cout << "\n--- Main Menu (Logged In as user " << g_client->GetCurrentUser().id() << ") ---" << std::endl;
     // 打印帮助信息
-    for (const auto& cmd : commandList) {
+    for (const auto& cmd : commandList)
+    {
         std::cout << "  " << cmd.first << " : " << cmd.second << std::endl;
     }
     std::cout << "------------------------------------------" << std::endl;
@@ -144,7 +147,8 @@ void mainMenu()
     {
         std::cout << "> ";
         std::string command_line;
-        if (!std::getline(std::cin, command_line) || command_line.empty()) {
+        if (!std::getline(std::cin, command_line) || command_line.empty())
+        {
             continue; // 处理空输入或输入错误
         }
 
@@ -153,28 +157,37 @@ void mainMenu()
         std::string args;
         size_t idx = command_line.find(":");
 
-        if (idx == std::string::npos) {
+        if (idx == std::string::npos)
+        {
             command = command_line;
-        } else {
+        }
+        else
+        {
             command = command_line.substr(0, idx);
             args = command_line.substr(idx + 1);
         }
-        
+
         // --- 将命令映射到 g_client 的方法调用 ---
-        if (command == "help") {
-            for (const auto& cmd : commandList) {
+        if (command == "help")
+        {
+            for (const auto& cmd : commandList)
+            {
                 std::cout << "  " << cmd.first << " : " << cmd.second << std::endl;
             }
-        } else if (command == "chat") {
+        }
+        else if (command == "chat")
+        {
             size_t sep = args.find(":");
-            if (sep == std::string::npos) {
+            if (sep == std::string::npos)
+            {
                 std::cerr << "Invalid chat format. Use: chat:friend_id:message" << std::endl;
                 continue;
             }
-            try {
+            try
+            {
                 int friend_id = std::stoi(args.substr(0, sep));
                 std::string message = args.substr(sep + 1);
-                
+
                 // 准备要发送的消息
                 ChatStreamMessage msg;
                 OneChatMessage* one_chat = msg.mutable_one_chat();
@@ -183,23 +196,32 @@ void mainMenu()
                 one_chat->set_toid(friend_id);
                 one_chat->set_msg(message);
                 // one_chat->set_time(...); // 时间戳可以在客户端或服务器端生成
-                
+
                 g_client->SendChatMessage(msg);
-            } catch (const std::invalid_argument& e) {
+            }
+            catch (const std::invalid_argument& e)
+            {
                 std::cerr << "Invalid friend ID." << std::endl;
             }
 
-        } 
-        else if (command == "addfriend") {
-            try {
+        }
+        else if (command == "addfriend")
+        {
+            try
+            {
                 int friend_id = std::stoi(args);
                 g_client->AddFriend(g_client->GetCurrentUser().id(), friend_id);
-            } catch (const std::invalid_argument& e) {
+            }
+            catch (const std::invalid_argument& e)
+            {
                 std::cerr << "Invalid friend ID." << std::endl;
             }
-        } else if (command == "creategroup") {
+        }
+        else if (command == "creategroup")
+        {
             size_t sep = args.find(":");
-            if (sep == std::string::npos) {
+            if (sep == std::string::npos)
+            {
                 std::cerr << "Invalid creategroup format. Use: creategroup:group_name:group_desc" << std::endl;
                 continue;
             }
@@ -207,22 +229,30 @@ void mainMenu()
             std::string group_desc = args.substr(sep + 1);
             g_client->CreateGroup(g_client->GetCurrentUser().id(), group_name, group_desc);
 
-        } else if (command == "addgroup") {
-            try {
+        }
+        else if (command == "addgroup")
+        {
+            try
+            {
                 int group_id = std::stoi(args);
                 g_client->AddGroup(g_client->GetCurrentUser().id(), group_id);
-            } catch (const std::invalid_argument& e) {
+            }
+            catch (const std::invalid_argument& e)
+            {
                 std::cerr << "Invalid group ID." << std::endl;
             }
-        } 
-        
-        else if (command == "groupchat") {
+        }
+
+        else if (command == "groupchat")
+        {
             size_t sep = args.find(":");
-            if (sep == std::string::npos) {
+            if (sep == std::string::npos)
+            {
                 std::cerr << "Invalid groupchat format. Use: groupchat:group_id:message" << std::endl;
                 continue;
             }
-            try {
+            try
+            {
                 int group_id = std::stoi(args.substr(0, sep));
                 std::string message = args.substr(sep + 1);
 
@@ -234,13 +264,19 @@ void mainMenu()
                 group_chat->set_msg(message);
 
                 g_client->SendChatMessage(msg);
-            } catch (const std::invalid_argument& e) {
+            }
+            catch (const std::invalid_argument& e)
+            {
                 std::cerr << "Invalid group ID." << std::endl;
             }
-        } else if (command == "logout" || command == "quit") {
+        }
+        else if (command == "logout" || command == "quit")
+        {
             g_client->Logout(g_client->GetCurrentUser().id());
             g_is_logged_in = false; // 这会使 while 循环退出
-        } else {
+        }
+        else
+        {
             std::cerr << "Unknown command: '" << command << "'. Type 'help' for a list of commands." << std::endl;
         }
     }

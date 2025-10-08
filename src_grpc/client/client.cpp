@@ -170,6 +170,27 @@ bool ChatClient::login(int id, const std::string& password)
             //     std::cout << "offlinemsg list is empty" << std::endl;
             // }
 
+            if (response.offlinemsg_size() > 0)
+            {
+                for (const auto& offline_msg : response.offlinemsg())
+                {
+                    if (offline_msg.has_one_chat())
+                    {
+                        const auto& msg = offline_msg.one_chat();
+                        std::cout << msg.time() << "[" << msg.fromid() << "] " << msg.name() << " said: " << msg.msg() << std::endl;
+                    }
+                    else if (offline_msg.has_group_chat())
+                    {
+                        const auto& msg = offline_msg.group_chat();
+                        std::cout << "群消息-->[" << msg.groupid() << "] " << msg.time() << "[" << msg.userid() << "] " << msg.name() << " said: " << msg.msg() << std::endl;
+                    }
+                }
+            }
+            else
+            {
+                std::cout << "offlinemsg list is empty" << std::endl;
+            }
+
 
             return true;
         }

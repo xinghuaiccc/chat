@@ -2645,29 +2645,23 @@ class LoginResponse final :
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::GroupInfo >&
       groups() const;
 
-  // repeated string offlinemsg = 6;
+  // repeated .chatprotocol.ChatStreamMessage offlinemsg = 6;
   int offlinemsg_size() const;
   private:
   int _internal_offlinemsg_size() const;
   public:
   void clear_offlinemsg();
-  const std::string& offlinemsg(int index) const;
-  std::string* mutable_offlinemsg(int index);
-  void set_offlinemsg(int index, const std::string& value);
-  void set_offlinemsg(int index, std::string&& value);
-  void set_offlinemsg(int index, const char* value);
-  void set_offlinemsg(int index, const char* value, size_t size);
-  std::string* add_offlinemsg();
-  void add_offlinemsg(const std::string& value);
-  void add_offlinemsg(std::string&& value);
-  void add_offlinemsg(const char* value);
-  void add_offlinemsg(const char* value, size_t size);
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>& offlinemsg() const;
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>* mutable_offlinemsg();
+  ::chatprotocol::ChatStreamMessage* mutable_offlinemsg(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::ChatStreamMessage >*
+      mutable_offlinemsg();
   private:
-  const std::string& _internal_offlinemsg(int index) const;
-  std::string* _internal_add_offlinemsg();
+  const ::chatprotocol::ChatStreamMessage& _internal_offlinemsg(int index) const;
+  ::chatprotocol::ChatStreamMessage* _internal_add_offlinemsg();
   public:
+  const ::chatprotocol::ChatStreamMessage& offlinemsg(int index) const;
+  ::chatprotocol::ChatStreamMessage* add_offlinemsg();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::ChatStreamMessage >&
+      offlinemsg() const;
 
   // string name = 3;
   void clear_name();
@@ -2720,7 +2714,7 @@ class LoginResponse final :
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::UserInfo > friends_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::GroupInfo > groups_;
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string> offlinemsg_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::ChatStreamMessage > offlinemsg_;
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr name_;
     ::chatprotocol::Response* response_;
     int32_t id_;
@@ -5078,7 +5072,7 @@ LoginResponse::groups() const {
   return _impl_.groups_;
 }
 
-// repeated string offlinemsg = 6;
+// repeated .chatprotocol.ChatStreamMessage offlinemsg = 6;
 inline int LoginResponse::_internal_offlinemsg_size() const {
   return _impl_.offlinemsg_.size();
 }
@@ -5088,69 +5082,34 @@ inline int LoginResponse::offlinemsg_size() const {
 inline void LoginResponse::clear_offlinemsg() {
   _impl_.offlinemsg_.Clear();
 }
-inline std::string* LoginResponse::add_offlinemsg() {
-  std::string* _s = _internal_add_offlinemsg();
-  // @@protoc_insertion_point(field_add_mutable:chatprotocol.LoginResponse.offlinemsg)
-  return _s;
-}
-inline const std::string& LoginResponse::_internal_offlinemsg(int index) const {
-  return _impl_.offlinemsg_.Get(index);
-}
-inline const std::string& LoginResponse::offlinemsg(int index) const {
-  // @@protoc_insertion_point(field_get:chatprotocol.LoginResponse.offlinemsg)
-  return _internal_offlinemsg(index);
-}
-inline std::string* LoginResponse::mutable_offlinemsg(int index) {
+inline ::chatprotocol::ChatStreamMessage* LoginResponse::mutable_offlinemsg(int index) {
   // @@protoc_insertion_point(field_mutable:chatprotocol.LoginResponse.offlinemsg)
   return _impl_.offlinemsg_.Mutable(index);
 }
-inline void LoginResponse::set_offlinemsg(int index, const std::string& value) {
-  _impl_.offlinemsg_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::set_offlinemsg(int index, std::string&& value) {
-  _impl_.offlinemsg_.Mutable(index)->assign(std::move(value));
-  // @@protoc_insertion_point(field_set:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::set_offlinemsg(int index, const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.offlinemsg_.Mutable(index)->assign(value);
-  // @@protoc_insertion_point(field_set_char:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::set_offlinemsg(int index, const char* value, size_t size) {
-  _impl_.offlinemsg_.Mutable(index)->assign(
-    reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_set_pointer:chatprotocol.LoginResponse.offlinemsg)
-}
-inline std::string* LoginResponse::_internal_add_offlinemsg() {
-  return _impl_.offlinemsg_.Add();
-}
-inline void LoginResponse::add_offlinemsg(const std::string& value) {
-  _impl_.offlinemsg_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::add_offlinemsg(std::string&& value) {
-  _impl_.offlinemsg_.Add(std::move(value));
-  // @@protoc_insertion_point(field_add:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::add_offlinemsg(const char* value) {
-  GOOGLE_DCHECK(value != nullptr);
-  _impl_.offlinemsg_.Add()->assign(value);
-  // @@protoc_insertion_point(field_add_char:chatprotocol.LoginResponse.offlinemsg)
-}
-inline void LoginResponse::add_offlinemsg(const char* value, size_t size) {
-  _impl_.offlinemsg_.Add()->assign(reinterpret_cast<const char*>(value), size);
-  // @@protoc_insertion_point(field_add_pointer:chatprotocol.LoginResponse.offlinemsg)
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>&
-LoginResponse::offlinemsg() const {
-  // @@protoc_insertion_point(field_list:chatprotocol.LoginResponse.offlinemsg)
-  return _impl_.offlinemsg_;
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField<std::string>*
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::ChatStreamMessage >*
 LoginResponse::mutable_offlinemsg() {
   // @@protoc_insertion_point(field_mutable_list:chatprotocol.LoginResponse.offlinemsg)
   return &_impl_.offlinemsg_;
+}
+inline const ::chatprotocol::ChatStreamMessage& LoginResponse::_internal_offlinemsg(int index) const {
+  return _impl_.offlinemsg_.Get(index);
+}
+inline const ::chatprotocol::ChatStreamMessage& LoginResponse::offlinemsg(int index) const {
+  // @@protoc_insertion_point(field_get:chatprotocol.LoginResponse.offlinemsg)
+  return _internal_offlinemsg(index);
+}
+inline ::chatprotocol::ChatStreamMessage* LoginResponse::_internal_add_offlinemsg() {
+  return _impl_.offlinemsg_.Add();
+}
+inline ::chatprotocol::ChatStreamMessage* LoginResponse::add_offlinemsg() {
+  ::chatprotocol::ChatStreamMessage* _add = _internal_add_offlinemsg();
+  // @@protoc_insertion_point(field_add:chatprotocol.LoginResponse.offlinemsg)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::chatprotocol::ChatStreamMessage >&
+LoginResponse::offlinemsg() const {
+  // @@protoc_insertion_point(field_list:chatprotocol.LoginResponse.offlinemsg)
+  return _impl_.offlinemsg_;
 }
 
 // -------------------------------------------------------------------

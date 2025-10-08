@@ -129,7 +129,16 @@ Status ChatServiceImpl::login(ServerContext* context, const LoginRequest* reques
                 // response["offlinemsg"] = vec; // 离线消息  js可以直接序列化容器
                 for (auto& msg : vec)
                 {
-                    response->add_offlinemsg(msg);
+                    // 要确保是 ChatStreamMessage 类型
+                    // 这个方法会为 repeated 字段在内部创建一个新的、空的 ChatStreamMessage 对象， 并返回一个指向它的指针。
+                    ChatStreamMessage* new_msg = response->add_offlinemsg();
+
+                    // msg (string) → 反序列化 → ChatStreamMessage 对象
+                    if (!new_msg->ParseFromString(msg))
+                    {
+                        std::cerr << "Failed to parse offline message for user " << id << std::endl;
+                    }
+                    // response->add_offlinemsg(msg);
                 }
                 // 离线消息发送完毕, 删除离线消息
                 _offlineMsg.remove(id);
@@ -456,4 +465,5 @@ Status ChatServiceImpl::AddGroup(ServerContext* context, const AddGroupRequest* 
 
     return Status::OK;
 }
+
 
