@@ -1,0 +1,36 @@
+\doxysection{Redis Class Reference}
+\hypertarget{classRedis}{}\label{classRedis}\index{Redis@{Redis}}
+
+
+Collaboration diagram for Redis\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=224pt]{classRedis__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRedis_a9d5e53327b57233f77dfb733d25fdd7d}\label{classRedis_a9d5e53327b57233f77dfb733d25fdd7d} 
+bool {\bfseries connect} ()
+\item 
+\Hypertarget{classRedis_a259c7e330a0bf4b64110232207cb6777}\label{classRedis_a259c7e330a0bf4b64110232207cb6777} 
+void {\bfseries publish} (int channel, string message)
+\item 
+\Hypertarget{classRedis_a6afd09eb1fca7df6e13f6929ba5a23cf}\label{classRedis_a6afd09eb1fca7df6e13f6929ba5a23cf} 
+void {\bfseries subscribe} (int channel)
+\item 
+\Hypertarget{classRedis_a63ba50dba07298292f6b790b65ad5077}\label{classRedis_a63ba50dba07298292f6b790b65ad5077} 
+void {\bfseries unsubscribe} (int channel)
+\item 
+\Hypertarget{classRedis_a7cc49d00d65f5479133f54a28d1f84ba}\label{classRedis_a7cc49d00d65f5479133f54a28d1f84ba} 
+void {\bfseries init\+\_\+notify\+\_\+message\+\_\+handler} (function$<$ void(int, string)$>$ fn)
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include\+\_\+split\+\_\+grpc/server/redis/redis.\+hpp\item 
+src\+\_\+split\+\_\+grpc/common\+\_\+libs/redis/redis.\+cpp\end{DoxyCompactItemize}

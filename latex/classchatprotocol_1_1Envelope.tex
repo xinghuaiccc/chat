@@ -1,0 +1,668 @@
+\doxysection{chatprotocol\+::Envelope Class Reference}
+\hypertarget{classchatprotocol_1_1Envelope}{}\label{classchatprotocol_1_1Envelope}\index{chatprotocol::Envelope@{chatprotocol::Envelope}}
+
+
+Inheritance diagram for chatprotocol\+::Envelope\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classchatprotocol_1_1Envelope__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for chatprotocol\+::Envelope\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classchatprotocol_1_1Envelope__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Envelope_1_1__Internal}{\+\_\+\+Internal}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a5e92b52ab3ef384f396e9b7aa87cb162}\label{classchatprotocol_1_1Envelope_a5e92b52ab3ef384f396e9b7aa87cb162} 
+enum {\bfseries Payload\+Case} \{ \newline
+{\bfseries k\+Login\+Request} = 2
+, {\bfseries k\+Reg\+Request} = 3
+, {\bfseries k\+One\+Chat\+Message} = 4
+, {\bfseries k\+Add\+Friend\+Request} = 5
+, \newline
+{\bfseries k\+Create\+Group\+Request} = 6
+, {\bfseries k\+Add\+Group\+Request} = 7
+, {\bfseries k\+Group\+Chat\+Message} = 8
+, {\bfseries k\+Logout\+Request} = 9
+, \newline
+{\bfseries k\+Login\+Response} = 10
+, {\bfseries k\+Reg\+Response} = 11
+, {\bfseries PAYLOAD\+\_\+\+NOT\+\_\+\+SET} = 0
+ \}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aef347536b904971923d86821f978944a}\label{classchatprotocol_1_1Envelope_aef347536b904971923d86821f978944a} 
+enum \+: int \{ \newline
+{\bfseries k\+Msgid\+Field\+Number} = 1
+, {\bfseries k\+Login\+Request\+Field\+Number} = 2
+, {\bfseries k\+Reg\+Request\+Field\+Number} = 3
+, {\bfseries k\+One\+Chat\+Message\+Field\+Number} = 4
+, \newline
+{\bfseries k\+Add\+Friend\+Request\+Field\+Number} = 5
+, {\bfseries k\+Create\+Group\+Request\+Field\+Number} = 6
+, {\bfseries k\+Add\+Group\+Request\+Field\+Number} = 7
+, {\bfseries k\+Group\+Chat\+Message\+Field\+Number} = 8
+, \newline
+{\bfseries k\+Logout\+Request\+Field\+Number} = 9
+, {\bfseries k\+Login\+Response\+Field\+Number} = 10
+, {\bfseries k\+Reg\+Response\+Field\+Number} = 11
+ \}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a71fdc069cb8fc4088ecbb8d6de126055}\label{classchatprotocol_1_1Envelope_a71fdc069cb8fc4088ecbb8d6de126055} 
+typedef Envelope\+\_\+\+Msg\+Id {\bfseries Msg\+Id}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a5cb6536a7045e1502dcb4693f01d5e30}\label{classchatprotocol_1_1Envelope_a5cb6536a7045e1502dcb4693f01d5e30} 
+PROTOBUF\+\_\+\+CONSTEXPR {\bfseries Envelope} (\+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::internal\+::\+Constant\+Initialized)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1664022d6be6647077c021695cf2e7ae}\label{classchatprotocol_1_1Envelope_a1664022d6be6647077c021695cf2e7ae} 
+{\bfseries Envelope} (const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&from)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a75d959c0bb59d4dc565d679ba04131ea}\label{classchatprotocol_1_1Envelope_a75d959c0bb59d4dc565d679ba04131ea} 
+{\bfseries Envelope} (\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&\&from) noexcept
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a33c914980993bc0b0ee81590bab4c4a8}\label{classchatprotocol_1_1Envelope_a33c914980993bc0b0ee81590bab4c4a8} 
+\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \& {\bfseries operator=} (const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&from)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a8c6907c47e1a5feea428362549dd36b3}\label{classchatprotocol_1_1Envelope_a8c6907c47e1a5feea428362549dd36b3} 
+\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \& {\bfseries operator=} (\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&\&from) noexcept
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aedbc1c73365177b75bd1f3797613cd06}\label{classchatprotocol_1_1Envelope_aedbc1c73365177b75bd1f3797613cd06} 
+void {\bfseries Swap} (\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \texorpdfstring{$\ast$}{*}other)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_adcf2b4772c0158430f6080552be9faaa}\label{classchatprotocol_1_1Envelope_adcf2b4772c0158430f6080552be9faaa} 
+void {\bfseries Unsafe\+Arena\+Swap} (\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \texorpdfstring{$\ast$}{*}other)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aef9d64448ff01f33a30ef25883434199}\label{classchatprotocol_1_1Envelope_aef9d64448ff01f33a30ef25883434199} 
+\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \texorpdfstring{$\ast$}{*} {\bfseries New} (\+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Arena \texorpdfstring{$\ast$}{*}arena=nullptr) const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_af5448e4f093435e595319bcf33839c74}\label{classchatprotocol_1_1Envelope_af5448e4f093435e595319bcf33839c74} 
+void {\bfseries Copy\+From} (const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&from)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a4899a9d5285bcb8627baeb802ba5839b}\label{classchatprotocol_1_1Envelope_a4899a9d5285bcb8627baeb802ba5839b} 
+void {\bfseries Merge\+From} (const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&from)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab64136cc44b07d7c9dd8196abb5fd171}\label{classchatprotocol_1_1Envelope_ab64136cc44b07d7c9dd8196abb5fd171} 
+PROTOBUF\+\_\+\+ATTRIBUTE\+\_\+\+REINITIALIZES void {\bfseries Clear} () final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a293d7fc4241dab95ef3d97f9836901ae}\label{classchatprotocol_1_1Envelope_a293d7fc4241dab95ef3d97f9836901ae} 
+bool {\bfseries Is\+Initialized} () const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a5b43c685077ce3d1a30f49a4672abbb9}\label{classchatprotocol_1_1Envelope_a5b43c685077ce3d1a30f49a4672abbb9} 
+size\+\_\+t {\bfseries Byte\+Size\+Long} () const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab8ec37f5896b62147d24c8817f3f55b4}\label{classchatprotocol_1_1Envelope_ab8ec37f5896b62147d24c8817f3f55b4} 
+const char \texorpdfstring{$\ast$}{*} {\bfseries \+\_\+\+Internal\+Parse} (const char \texorpdfstring{$\ast$}{*}ptr, \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::internal\+::\+Parse\+Context \texorpdfstring{$\ast$}{*}ctx) final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1213a49298b92202d3fcfad9d8523bc6}\label{classchatprotocol_1_1Envelope_a1213a49298b92202d3fcfad9d8523bc6} 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} {\bfseries \+\_\+\+Internal\+Serialize} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}target, \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::io\+::\+Eps\+Copy\+Output\+Stream \texorpdfstring{$\ast$}{*}stream) const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ade763f85b7090058e56d3efe7465d47f}\label{classchatprotocol_1_1Envelope_ade763f85b7090058e56d3efe7465d47f} 
+int {\bfseries Get\+Cached\+Size} () const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6fd4ef176b4b354e3a1d125587eadf45}\label{classchatprotocol_1_1Envelope_a6fd4ef176b4b354e3a1d125587eadf45} 
+const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Message\+::\+Class\+Data \texorpdfstring{$\ast$}{*} {\bfseries Get\+Class\+Data} () const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a665fd548585f3ddd94dababac0f94ecd}\label{classchatprotocol_1_1Envelope_a665fd548585f3ddd94dababac0f94ecd} 
+\+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Metadata {\bfseries Get\+Metadata} () const final
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a0ef26bfc6f0052f94905ef517adb1d3d}\label{classchatprotocol_1_1Envelope_a0ef26bfc6f0052f94905ef517adb1d3d} 
+void {\bfseries clear\+\_\+msgid} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_af48771f59cbd287a5299f50ddf7ecdf5}\label{classchatprotocol_1_1Envelope_af48771f59cbd287a5299f50ddf7ecdf5} 
+\+::chatprotocol\+::\+Envelope\+\_\+\+Msg\+Id {\bfseries msgid} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a029ba5cd5ee67bfd5a72a3c0b67aa434}\label{classchatprotocol_1_1Envelope_a029ba5cd5ee67bfd5a72a3c0b67aa434} 
+void {\bfseries set\+\_\+msgid} (\+::chatprotocol\+::\+Envelope\+\_\+\+Msg\+Id value)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ae2eebff4f1be837e251f784a37f7949f}\label{classchatprotocol_1_1Envelope_ae2eebff4f1be837e251f784a37f7949f} 
+bool {\bfseries has\+\_\+login\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6167cf0e398d832c8f0bd01380d59b96}\label{classchatprotocol_1_1Envelope_a6167cf0e398d832c8f0bd01380d59b96} 
+void {\bfseries clear\+\_\+login\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6d7bcf03998b61b2e1b19cae88c5d977}\label{classchatprotocol_1_1Envelope_a6d7bcf03998b61b2e1b19cae88c5d977} 
+const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \& {\bfseries login\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ae1f75cdad1cf36df4cc608d68b27862f}\label{classchatprotocol_1_1Envelope_ae1f75cdad1cf36df4cc608d68b27862f} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Login\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+login\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a94bb2b201b8b559c2aa56ad8ffe24b69}\label{classchatprotocol_1_1Envelope_a94bb2b201b8b559c2aa56ad8ffe24b69} 
+\mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+login\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a7eea4a4caa31194912072a95a6ceb204}\label{classchatprotocol_1_1Envelope_a7eea4a4caa31194912072a95a6ceb204} 
+void {\bfseries set\+\_\+allocated\+\_\+login\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \texorpdfstring{$\ast$}{*}login\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aaa96980e2770bddb8613f8927fdfb464}\label{classchatprotocol_1_1Envelope_aaa96980e2770bddb8613f8927fdfb464} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+login\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \texorpdfstring{$\ast$}{*}login\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a8375dbfdc17ca5e9c84aa7db0e5f4f5a}\label{classchatprotocol_1_1Envelope_a8375dbfdc17ca5e9c84aa7db0e5f4f5a} 
+\mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+login\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1419c1a0e722d376fa27a5458781e449}\label{classchatprotocol_1_1Envelope_a1419c1a0e722d376fa27a5458781e449} 
+bool {\bfseries has\+\_\+reg\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a7923c6e4007c5b05525f5c4d0f50026e}\label{classchatprotocol_1_1Envelope_a7923c6e4007c5b05525f5c4d0f50026e} 
+void {\bfseries clear\+\_\+reg\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1afe28a0b9aa3d3e756eeb049c8530ba}\label{classchatprotocol_1_1Envelope_a1afe28a0b9aa3d3e756eeb049c8530ba} 
+const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \& {\bfseries reg\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aaf3b919055363a9a7fc5daca71827d49}\label{classchatprotocol_1_1Envelope_aaf3b919055363a9a7fc5daca71827d49} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Register\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+reg\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a13b911c7372eafcd50a7f7646010110e}\label{classchatprotocol_1_1Envelope_a13b911c7372eafcd50a7f7646010110e} 
+\mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+reg\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a014fa27fae02873ef98af458b3352131}\label{classchatprotocol_1_1Envelope_a014fa27fae02873ef98af458b3352131} 
+void {\bfseries set\+\_\+allocated\+\_\+reg\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \texorpdfstring{$\ast$}{*}reg\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aff3cabd671de8bd91540e544ad1035b3}\label{classchatprotocol_1_1Envelope_aff3cabd671de8bd91540e544ad1035b3} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+reg\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \texorpdfstring{$\ast$}{*}reg\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a440481a111440d9082a224a6c3d38056}\label{classchatprotocol_1_1Envelope_a440481a111440d9082a224a6c3d38056} 
+\mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+reg\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a19df0d1404b1e507ec8bca31c03c5cf5}\label{classchatprotocol_1_1Envelope_a19df0d1404b1e507ec8bca31c03c5cf5} 
+bool {\bfseries has\+\_\+one\+\_\+chat\+\_\+message} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6981a22ba3fab0b5143d781fb6d19a56}\label{classchatprotocol_1_1Envelope_a6981a22ba3fab0b5143d781fb6d19a56} 
+void {\bfseries clear\+\_\+one\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ae74a922fb9de97416d9b3a4b38a993f7}\label{classchatprotocol_1_1Envelope_ae74a922fb9de97416d9b3a4b38a993f7} 
+const \mbox{\hyperlink{classchatprotocol_1_1OneChatMessage}{\+::chatprotocol\+::\+One\+Chat\+Message}} \& {\bfseries one\+\_\+chat\+\_\+message} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a8d115cd4e4d5159efe660108bea19c1f}\label{classchatprotocol_1_1Envelope_a8d115cd4e4d5159efe660108bea19c1f} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+One\+Chat\+Message \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+one\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ae0830c5058333bd6348af6b9c086934b}\label{classchatprotocol_1_1Envelope_ae0830c5058333bd6348af6b9c086934b} 
+\mbox{\hyperlink{classchatprotocol_1_1OneChatMessage}{\+::chatprotocol\+::\+One\+Chat\+Message}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+one\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a80b970389db5cc6bedb1009392cbdcc6}\label{classchatprotocol_1_1Envelope_a80b970389db5cc6bedb1009392cbdcc6} 
+void {\bfseries set\+\_\+allocated\+\_\+one\+\_\+chat\+\_\+message} (\mbox{\hyperlink{classchatprotocol_1_1OneChatMessage}{\+::chatprotocol\+::\+One\+Chat\+Message}} \texorpdfstring{$\ast$}{*}one\+\_\+chat\+\_\+message)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a36d95d7888c49a940a7ff0a2f10f78b3}\label{classchatprotocol_1_1Envelope_a36d95d7888c49a940a7ff0a2f10f78b3} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+one\+\_\+chat\+\_\+message} (\mbox{\hyperlink{classchatprotocol_1_1OneChatMessage}{\+::chatprotocol\+::\+One\+Chat\+Message}} \texorpdfstring{$\ast$}{*}one\+\_\+chat\+\_\+message)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a71aeafca8f5691a2fc6faf3273327215}\label{classchatprotocol_1_1Envelope_a71aeafca8f5691a2fc6faf3273327215} 
+\mbox{\hyperlink{classchatprotocol_1_1OneChatMessage}{\+::chatprotocol\+::\+One\+Chat\+Message}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+one\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ac7b5f093a05629854bbf1629ca064b7b}\label{classchatprotocol_1_1Envelope_ac7b5f093a05629854bbf1629ca064b7b} 
+bool {\bfseries has\+\_\+add\+\_\+friend\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ac813b63fc9d9de6be73f4dc7991eb2b1}\label{classchatprotocol_1_1Envelope_ac813b63fc9d9de6be73f4dc7991eb2b1} 
+void {\bfseries clear\+\_\+add\+\_\+friend\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ad2a7a97a4ec38c9dd868843c3508acfa}\label{classchatprotocol_1_1Envelope_ad2a7a97a4ec38c9dd868843c3508acfa} 
+const \mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{\+::chatprotocol\+::\+Add\+Friend\+Request}} \& {\bfseries add\+\_\+friend\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_abb07423c86b7c8805bad27a7f69fbd3b}\label{classchatprotocol_1_1Envelope_abb07423c86b7c8805bad27a7f69fbd3b} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Add\+Friend\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+add\+\_\+friend\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_af3c63b48899eb2c4385c9aa3de5e9d88}\label{classchatprotocol_1_1Envelope_af3c63b48899eb2c4385c9aa3de5e9d88} 
+\mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{\+::chatprotocol\+::\+Add\+Friend\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+add\+\_\+friend\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a53945a72caa4703dbb59cbe4d4388895}\label{classchatprotocol_1_1Envelope_a53945a72caa4703dbb59cbe4d4388895} 
+void {\bfseries set\+\_\+allocated\+\_\+add\+\_\+friend\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{\+::chatprotocol\+::\+Add\+Friend\+Request}} \texorpdfstring{$\ast$}{*}add\+\_\+friend\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a12fd9825564cc0193cf8e777af8570b7}\label{classchatprotocol_1_1Envelope_a12fd9825564cc0193cf8e777af8570b7} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+add\+\_\+friend\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{\+::chatprotocol\+::\+Add\+Friend\+Request}} \texorpdfstring{$\ast$}{*}add\+\_\+friend\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aeade87c8a7d6425d46e05d06e3480a99}\label{classchatprotocol_1_1Envelope_aeade87c8a7d6425d46e05d06e3480a99} 
+\mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{\+::chatprotocol\+::\+Add\+Friend\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+add\+\_\+friend\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_abc3a3fcb278a2bda8545d6c2b768330c}\label{classchatprotocol_1_1Envelope_abc3a3fcb278a2bda8545d6c2b768330c} 
+bool {\bfseries has\+\_\+create\+\_\+group\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a979f278b41a240f4158d9be673b87511}\label{classchatprotocol_1_1Envelope_a979f278b41a240f4158d9be673b87511} 
+void {\bfseries clear\+\_\+create\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a076fbe7df4de4e79040e38420bc6014e}\label{classchatprotocol_1_1Envelope_a076fbe7df4de4e79040e38420bc6014e} 
+const \mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{\+::chatprotocol\+::\+Create\+Group\+Request}} \& {\bfseries create\+\_\+group\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_abef3e1fbe2e51b03c26a814b20ed97c3}\label{classchatprotocol_1_1Envelope_abef3e1fbe2e51b03c26a814b20ed97c3} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Create\+Group\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+create\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab60bcbb212a3aec6db3f52b597ea7775}\label{classchatprotocol_1_1Envelope_ab60bcbb212a3aec6db3f52b597ea7775} 
+\mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{\+::chatprotocol\+::\+Create\+Group\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+create\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ad3aa6cf21b44be020da8fe53e2fd48e0}\label{classchatprotocol_1_1Envelope_ad3aa6cf21b44be020da8fe53e2fd48e0} 
+void {\bfseries set\+\_\+allocated\+\_\+create\+\_\+group\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{\+::chatprotocol\+::\+Create\+Group\+Request}} \texorpdfstring{$\ast$}{*}create\+\_\+group\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a570e5422afb35f283afaa9439ce43382}\label{classchatprotocol_1_1Envelope_a570e5422afb35f283afaa9439ce43382} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+create\+\_\+group\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{\+::chatprotocol\+::\+Create\+Group\+Request}} \texorpdfstring{$\ast$}{*}create\+\_\+group\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6bbbcac0321dd2cb5eb40f79bc6e226d}\label{classchatprotocol_1_1Envelope_a6bbbcac0321dd2cb5eb40f79bc6e226d} 
+\mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{\+::chatprotocol\+::\+Create\+Group\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+create\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a75b1be348f3680830439a43d9ba424d9}\label{classchatprotocol_1_1Envelope_a75b1be348f3680830439a43d9ba424d9} 
+bool {\bfseries has\+\_\+add\+\_\+group\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1e7db2763beda220bfebed7c85a2d145}\label{classchatprotocol_1_1Envelope_a1e7db2763beda220bfebed7c85a2d145} 
+void {\bfseries clear\+\_\+add\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_acf6e17aa5f3f04e184c4f7f1b2e11c48}\label{classchatprotocol_1_1Envelope_acf6e17aa5f3f04e184c4f7f1b2e11c48} 
+const \mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{\+::chatprotocol\+::\+Add\+Group\+Request}} \& {\bfseries add\+\_\+group\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a87ab25689a649f3cca753368ddee2dcb}\label{classchatprotocol_1_1Envelope_a87ab25689a649f3cca753368ddee2dcb} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Add\+Group\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+add\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab1ebda112e8f5e2829995d7430708e57}\label{classchatprotocol_1_1Envelope_ab1ebda112e8f5e2829995d7430708e57} 
+\mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{\+::chatprotocol\+::\+Add\+Group\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+add\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a138bf04cb6a3d0e8cc41c827ed23d633}\label{classchatprotocol_1_1Envelope_a138bf04cb6a3d0e8cc41c827ed23d633} 
+void {\bfseries set\+\_\+allocated\+\_\+add\+\_\+group\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{\+::chatprotocol\+::\+Add\+Group\+Request}} \texorpdfstring{$\ast$}{*}add\+\_\+group\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aca0e6aeff8dceac67240ffd34c3b85f8}\label{classchatprotocol_1_1Envelope_aca0e6aeff8dceac67240ffd34c3b85f8} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+add\+\_\+group\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{\+::chatprotocol\+::\+Add\+Group\+Request}} \texorpdfstring{$\ast$}{*}add\+\_\+group\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a77bd50d09f55978f123e2f6c9264cf93}\label{classchatprotocol_1_1Envelope_a77bd50d09f55978f123e2f6c9264cf93} 
+\mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{\+::chatprotocol\+::\+Add\+Group\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+add\+\_\+group\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a449637d7012408bdd509a71164a7e1e5}\label{classchatprotocol_1_1Envelope_a449637d7012408bdd509a71164a7e1e5} 
+bool {\bfseries has\+\_\+group\+\_\+chat\+\_\+message} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a54d2e5ed7c423ab753841142bfb6f2d9}\label{classchatprotocol_1_1Envelope_a54d2e5ed7c423ab753841142bfb6f2d9} 
+void {\bfseries clear\+\_\+group\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_af672f461d316fa21704eac423c1fa99b}\label{classchatprotocol_1_1Envelope_af672f461d316fa21704eac423c1fa99b} 
+const \mbox{\hyperlink{classchatprotocol_1_1GroupChatMessage}{\+::chatprotocol\+::\+Group\+Chat\+Message}} \& {\bfseries group\+\_\+chat\+\_\+message} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a30c53279d070b3da7772c0da593f3179}\label{classchatprotocol_1_1Envelope_a30c53279d070b3da7772c0da593f3179} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Group\+Chat\+Message \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+group\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a2f4b76804578c9c5c689226a15a2fca9}\label{classchatprotocol_1_1Envelope_a2f4b76804578c9c5c689226a15a2fca9} 
+\mbox{\hyperlink{classchatprotocol_1_1GroupChatMessage}{\+::chatprotocol\+::\+Group\+Chat\+Message}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+group\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a951ce0945a3b7d6aa01ed639b4658b65}\label{classchatprotocol_1_1Envelope_a951ce0945a3b7d6aa01ed639b4658b65} 
+void {\bfseries set\+\_\+allocated\+\_\+group\+\_\+chat\+\_\+message} (\mbox{\hyperlink{classchatprotocol_1_1GroupChatMessage}{\+::chatprotocol\+::\+Group\+Chat\+Message}} \texorpdfstring{$\ast$}{*}group\+\_\+chat\+\_\+message)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a48a04c166e6a0028c2eba974618e2816}\label{classchatprotocol_1_1Envelope_a48a04c166e6a0028c2eba974618e2816} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+group\+\_\+chat\+\_\+message} (\mbox{\hyperlink{classchatprotocol_1_1GroupChatMessage}{\+::chatprotocol\+::\+Group\+Chat\+Message}} \texorpdfstring{$\ast$}{*}group\+\_\+chat\+\_\+message)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a2aaceac1fa172a8d0d84feb98e16fae4}\label{classchatprotocol_1_1Envelope_a2aaceac1fa172a8d0d84feb98e16fae4} 
+\mbox{\hyperlink{classchatprotocol_1_1GroupChatMessage}{\+::chatprotocol\+::\+Group\+Chat\+Message}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+group\+\_\+chat\+\_\+message} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1c893dcf94dd7093a34136c10e771b03}\label{classchatprotocol_1_1Envelope_a1c893dcf94dd7093a34136c10e771b03} 
+bool {\bfseries has\+\_\+logout\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a2eda90903ffffd2615436a2a65671741}\label{classchatprotocol_1_1Envelope_a2eda90903ffffd2615436a2a65671741} 
+void {\bfseries clear\+\_\+logout\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a3ad52ae44e290ec9e005b9177dea09d9}\label{classchatprotocol_1_1Envelope_a3ad52ae44e290ec9e005b9177dea09d9} 
+const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \& {\bfseries logout\+\_\+request} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ac2f10f3f25e057e744d4b765db4c1be6}\label{classchatprotocol_1_1Envelope_ac2f10f3f25e057e744d4b765db4c1be6} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Logout\+Request \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+logout\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_afbf9d1c8dcf8a7ac650e93094f54e291}\label{classchatprotocol_1_1Envelope_afbf9d1c8dcf8a7ac650e93094f54e291} 
+\mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+logout\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a827684c939a44ae2975e2edaa8c0815b}\label{classchatprotocol_1_1Envelope_a827684c939a44ae2975e2edaa8c0815b} 
+void {\bfseries set\+\_\+allocated\+\_\+logout\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \texorpdfstring{$\ast$}{*}logout\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a61e0e7f586ddfb307c559af25da3da49}\label{classchatprotocol_1_1Envelope_a61e0e7f586ddfb307c559af25da3da49} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+logout\+\_\+request} (\mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \texorpdfstring{$\ast$}{*}logout\+\_\+request)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab0c029ad2ee7d5061b152325bb05bbb5}\label{classchatprotocol_1_1Envelope_ab0c029ad2ee7d5061b152325bb05bbb5} 
+\mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+logout\+\_\+request} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a8c01afe0d5ce8af747f7b85d35dfdf1f}\label{classchatprotocol_1_1Envelope_a8c01afe0d5ce8af747f7b85d35dfdf1f} 
+bool {\bfseries has\+\_\+login\+\_\+response} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a2eb53fd0b3f4f53f490e37ecd41a27ef}\label{classchatprotocol_1_1Envelope_a2eb53fd0b3f4f53f490e37ecd41a27ef} 
+void {\bfseries clear\+\_\+login\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a39993f30cb26eb81197a8cd110e32260}\label{classchatprotocol_1_1Envelope_a39993f30cb26eb81197a8cd110e32260} 
+const \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \& {\bfseries login\+\_\+response} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab883ff83ab4a31845fbfd0ff0e91ed82}\label{classchatprotocol_1_1Envelope_ab883ff83ab4a31845fbfd0ff0e91ed82} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Login\+Response \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+login\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a9906f19d46f02dc272d8628320886d3f}\label{classchatprotocol_1_1Envelope_a9906f19d46f02dc272d8628320886d3f} 
+\mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+login\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a66133cf969eb93814259c28858755f4a}\label{classchatprotocol_1_1Envelope_a66133cf969eb93814259c28858755f4a} 
+void {\bfseries set\+\_\+allocated\+\_\+login\+\_\+response} (\mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*}login\+\_\+response)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aa5df06d74b140b920b7122f28ea3f45f}\label{classchatprotocol_1_1Envelope_aa5df06d74b140b920b7122f28ea3f45f} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+login\+\_\+response} (\mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*}login\+\_\+response)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a63515e5aa1583d9a3408a0f1477c542c}\label{classchatprotocol_1_1Envelope_a63515e5aa1583d9a3408a0f1477c542c} 
+\mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+login\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aa1f20b97ce9f817ad6087e8fbba97e65}\label{classchatprotocol_1_1Envelope_aa1f20b97ce9f817ad6087e8fbba97e65} 
+bool {\bfseries has\+\_\+reg\+\_\+response} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ac8439ade3c3f5be168afd068f869e22c}\label{classchatprotocol_1_1Envelope_ac8439ade3c3f5be168afd068f869e22c} 
+void {\bfseries clear\+\_\+reg\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6d0fb74f19e1b864f6ed093779c2d08f}\label{classchatprotocol_1_1Envelope_a6d0fb74f19e1b864f6ed093779c2d08f} 
+const \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \& {\bfseries reg\+\_\+response} () const
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a22b797740d6c014ec11fdbe16b09d7a3}\label{classchatprotocol_1_1Envelope_a22b797740d6c014ec11fdbe16b09d7a3} 
+PROTOBUF\+\_\+\+NODISCARD\+::chatprotocol\+::\+Register\+Response \texorpdfstring{$\ast$}{*} {\bfseries release\+\_\+reg\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a83dc9f528c6dd801cd1967e08e789452}\label{classchatprotocol_1_1Envelope_a83dc9f528c6dd801cd1967e08e789452} 
+\mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*} {\bfseries mutable\+\_\+reg\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab76b7699e7b3c19ec532399e5d03e7e1}\label{classchatprotocol_1_1Envelope_ab76b7699e7b3c19ec532399e5d03e7e1} 
+void {\bfseries set\+\_\+allocated\+\_\+reg\+\_\+response} (\mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*}reg\+\_\+response)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a7a7ea805ebf52f9cda086e545bf359e2}\label{classchatprotocol_1_1Envelope_a7a7ea805ebf52f9cda086e545bf359e2} 
+void {\bfseries unsafe\+\_\+arena\+\_\+set\+\_\+allocated\+\_\+reg\+\_\+response} (\mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*}reg\+\_\+response)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_adbd2e0bbe87d9368247320d68de84e61}\label{classchatprotocol_1_1Envelope_adbd2e0bbe87d9368247320d68de84e61} 
+\mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*} {\bfseries unsafe\+\_\+arena\+\_\+release\+\_\+reg\+\_\+response} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a1b9d1805eabb347d456203a0fe531396}\label{classchatprotocol_1_1Envelope_a1b9d1805eabb347d456203a0fe531396} 
+void {\bfseries clear\+\_\+payload} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a6fb952e6c5ac83075c5dbfa545f32097}\label{classchatprotocol_1_1Envelope_a6fb952e6c5ac83075c5dbfa545f32097} 
+Payload\+Case {\bfseries payload\+\_\+case} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a4734cce073ff48a0778fe3ea7c7121b8}\label{classchatprotocol_1_1Envelope_a4734cce073ff48a0778fe3ea7c7121b8} 
+static const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Descriptor \texorpdfstring{$\ast$}{*} {\bfseries descriptor} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aef5bbdc2b889d5b2bff2224e00be4c98}\label{classchatprotocol_1_1Envelope_aef5bbdc2b889d5b2bff2224e00be4c98} 
+static const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Descriptor \texorpdfstring{$\ast$}{*} {\bfseries Get\+Descriptor} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a8afbe989ec622efe737aae4b13ee16d6}\label{classchatprotocol_1_1Envelope_a8afbe989ec622efe737aae4b13ee16d6} 
+static const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Reflection \texorpdfstring{$\ast$}{*} {\bfseries Get\+Reflection} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_abba2e4e01d4c254829f9a74ae05babce}\label{classchatprotocol_1_1Envelope_abba2e4e01d4c254829f9a74ae05babce} 
+static const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \& {\bfseries default\+\_\+instance} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a802b493fdf0829e9b1f5fb75bba23965}\label{classchatprotocol_1_1Envelope_a802b493fdf0829e9b1f5fb75bba23965} 
+static const \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \texorpdfstring{$\ast$}{*} {\bfseries internal\+\_\+default\+\_\+instance} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a90bbd8d944329f66baf22296cd8575c7}\label{classchatprotocol_1_1Envelope_a90bbd8d944329f66baf22296cd8575c7} 
+static bool {\bfseries Msg\+Id\+\_\+\+Is\+Valid} (int value)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a32c532025a5d84a1015fee164767714e}\label{classchatprotocol_1_1Envelope_a32c532025a5d84a1015fee164767714e} 
+static const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Enum\+Descriptor \texorpdfstring{$\ast$}{*} {\bfseries Msg\+Id\+\_\+descriptor} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_acd8ab26b6751993ec530cb3607629346}\label{classchatprotocol_1_1Envelope_acd8ab26b6751993ec530cb3607629346} 
+{\footnotesize template$<$typename T $>$ }\\static const std\+::string \& {\bfseries Msg\+Id\+\_\+\+Name} (T enum\+\_\+t\+\_\+value)
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aebc1c50279ff4d45399f8152f2fbb8a8}\label{classchatprotocol_1_1Envelope_aebc1c50279ff4d45399f8152f2fbb8a8} 
+static bool {\bfseries Msg\+Id\+\_\+\+Parse} (\+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Const\+String\+Param name, Msg\+Id \texorpdfstring{$\ast$}{*}value)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr int \mbox{\hyperlink{classchatprotocol_1_1Envelope_a58ad2267c7ed6d4098b6c104733b569d}{k\+Index\+In\+File\+Messages}}
+\item 
+static const Class\+Data \mbox{\hyperlink{classchatprotocol_1_1Envelope_ada160e7231944c7867f0c45cde981db5}{\+\_\+class\+\_\+data\+\_\+}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_ada1248bed07d172131c91723e0bc86fb}{UNKNOWN}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_ad6053fcd8fcfbfd7a95cd06d19b30836}{LOGIN\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_af659c09845c76809b57765b5201307c5}{LOGIN\+\_\+\+MSG\+\_\+\+ACK}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_add33d89e0172d256ffbb1884dba0171c}{REG\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a5da0679efcd04b64e2ef9f57ac82ea87}{REG\+\_\+\+MSG\+\_\+\+ACK}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_affd5c20f1490b0d3bf09deb6f9032e00}{ONE\+\_\+\+CHAT\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a2c4377cc5a5f3cce7c30c28a16f07598}{ADD\+\_\+\+FRIEND\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a1242f45d241ea0e562be5c2ac15d3951}{CREATE\+\_\+\+GROUP\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a49aef3ee10bc1abb0b393c8dcfbfda29}{ADD\+\_\+\+GROUP\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a4142be48b96cd45381b8b1e6dac6b480}{GROUP\+\_\+\+CHAT\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a4b5124fa6d73ebabf121bf1025a9660f}{LOGINOUT\+\_\+\+MSG}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a0191ea9cf18f46efb525cb459d8dc4b7}{Msg\+Id\+\_\+\+MIN}}
+\item 
+static constexpr Msg\+Id \mbox{\hyperlink{classchatprotocol_1_1Envelope_a0c2cdc62d812257937777fcb5aa3af26}{Msg\+Id\+\_\+\+MAX}}
+\item 
+static constexpr int \mbox{\hyperlink{classchatprotocol_1_1Envelope_a1e1b099082f8baf933803969d1eb3195}{Msg\+Id\+\_\+\+ARRAYSIZE}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a197e9388dbef7d4d75a59d750ff6a976}\label{classchatprotocol_1_1Envelope_a197e9388dbef7d4d75a59d750ff6a976} 
+{\bfseries Envelope} (\+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Arena \texorpdfstring{$\ast$}{*}arena, bool is\+\_\+message\+\_\+owned=false)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a9b35d94da3444084fc3673b7717b6cfe}\label{classchatprotocol_1_1Envelope_a9b35d94da3444084fc3673b7717b6cfe} 
+class {\bfseries \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::internal\+::\+Any\+Metadata}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_ab618dbbac4a8d749da0d85c32932df36}\label{classchatprotocol_1_1Envelope_ab618dbbac4a8d749da0d85c32932df36} 
+{\footnotesize template$<$typename T $>$ }\\class {\bfseries \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Arena\+::\+Internal\+Helper}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_a2fdd2beae0c4a6a9dce98aecad6de32f}\label{classchatprotocol_1_1Envelope_a2fdd2beae0c4a6a9dce98aecad6de32f} 
+struct {\bfseries \+::\+Table\+Struct\+\_\+common\+\_\+2eproto}
+\item 
+\Hypertarget{classchatprotocol_1_1Envelope_aeab6a0b064478a8334c88f8491db420a}\label{classchatprotocol_1_1Envelope_aeab6a0b064478a8334c88f8491db420a} 
+void {\bfseries swap} (\mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&a, \mbox{\hyperlink{classchatprotocol_1_1Envelope}{Envelope}} \&b)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{classchatprotocol_1_1Envelope_ada160e7231944c7867f0c45cde981db5}\label{classchatprotocol_1_1Envelope_ada160e7231944c7867f0c45cde981db5} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!\_class\_data\_@{\_class\_data\_}}
+\index{\_class\_data\_@{\_class\_data\_}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{\_class\_data\_}{\_class\_data\_}}
+{\footnotesize\ttfamily const \+::\+PROTOBUF\+\_\+\+NAMESPACE\+\_\+\+ID\+::\+Message\+::\+Class\+Data chatprotocol\+::\+Envelope\+::\+\_\+class\+\_\+data\+\_\+\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ ::PROTOBUF\_NAMESPACE\_ID::Message::CopyWithSourceCheck,}
+\DoxyCodeLine{\ \ \ \ Envelope::MergeImpl}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a2c4377cc5a5f3cce7c30c28a16f07598}\label{classchatprotocol_1_1Envelope_a2c4377cc5a5f3cce7c30c28a16f07598} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!ADD\_FRIEND\_MSG@{ADD\_FRIEND\_MSG}}
+\index{ADD\_FRIEND\_MSG@{ADD\_FRIEND\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{ADD\_FRIEND\_MSG}{ADD\_FRIEND\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+ADD\+\_\+\+FRIEND\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_ADD\_FRIEND\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a49aef3ee10bc1abb0b393c8dcfbfda29}\label{classchatprotocol_1_1Envelope_a49aef3ee10bc1abb0b393c8dcfbfda29} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!ADD\_GROUP\_MSG@{ADD\_GROUP\_MSG}}
+\index{ADD\_GROUP\_MSG@{ADD\_GROUP\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{ADD\_GROUP\_MSG}{ADD\_GROUP\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+ADD\+\_\+\+GROUP\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_ADD\_GROUP\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a1242f45d241ea0e562be5c2ac15d3951}\label{classchatprotocol_1_1Envelope_a1242f45d241ea0e562be5c2ac15d3951} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!CREATE\_GROUP\_MSG@{CREATE\_GROUP\_MSG}}
+\index{CREATE\_GROUP\_MSG@{CREATE\_GROUP\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{CREATE\_GROUP\_MSG}{CREATE\_GROUP\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+CREATE\+\_\+\+GROUP\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_CREATE\_GROUP\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a4142be48b96cd45381b8b1e6dac6b480}\label{classchatprotocol_1_1Envelope_a4142be48b96cd45381b8b1e6dac6b480} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!GROUP\_CHAT\_MSG@{GROUP\_CHAT\_MSG}}
+\index{GROUP\_CHAT\_MSG@{GROUP\_CHAT\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{GROUP\_CHAT\_MSG}{GROUP\_CHAT\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+GROUP\+\_\+\+CHAT\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_GROUP\_CHAT\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a58ad2267c7ed6d4098b6c104733b569d}\label{classchatprotocol_1_1Envelope_a58ad2267c7ed6d4098b6c104733b569d} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!kIndexInFileMessages@{kIndexInFileMessages}}
+\index{kIndexInFileMessages@{kIndexInFileMessages}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{kIndexInFileMessages}{kIndexInFileMessages}}
+{\footnotesize\ttfamily constexpr int chatprotocol\+::\+Envelope\+::k\+Index\+In\+File\+Messages\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ 15}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_ad6053fcd8fcfbfd7a95cd06d19b30836}\label{classchatprotocol_1_1Envelope_ad6053fcd8fcfbfd7a95cd06d19b30836} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!LOGIN\_MSG@{LOGIN\_MSG}}
+\index{LOGIN\_MSG@{LOGIN\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{LOGIN\_MSG}{LOGIN\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+LOGIN\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_LOGIN\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_af659c09845c76809b57765b5201307c5}\label{classchatprotocol_1_1Envelope_af659c09845c76809b57765b5201307c5} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!LOGIN\_MSG\_ACK@{LOGIN\_MSG\_ACK}}
+\index{LOGIN\_MSG\_ACK@{LOGIN\_MSG\_ACK}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{LOGIN\_MSG\_ACK}{LOGIN\_MSG\_ACK}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+LOGIN\+\_\+\+MSG\+\_\+\+ACK\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_LOGIN\_MSG\_ACK}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a4b5124fa6d73ebabf121bf1025a9660f}\label{classchatprotocol_1_1Envelope_a4b5124fa6d73ebabf121bf1025a9660f} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!LOGINOUT\_MSG@{LOGINOUT\_MSG}}
+\index{LOGINOUT\_MSG@{LOGINOUT\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{LOGINOUT\_MSG}{LOGINOUT\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+LOGINOUT\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_LOGINOUT\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a1e1b099082f8baf933803969d1eb3195}\label{classchatprotocol_1_1Envelope_a1e1b099082f8baf933803969d1eb3195} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!MsgId\_ARRAYSIZE@{MsgId\_ARRAYSIZE}}
+\index{MsgId\_ARRAYSIZE@{MsgId\_ARRAYSIZE}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{MsgId\_ARRAYSIZE}{MsgId\_ARRAYSIZE}}
+{\footnotesize\ttfamily constexpr int chatprotocol\+::\+Envelope\+::\+Msg\+Id\+\_\+\+ARRAYSIZE\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_MsgId\_ARRAYSIZE}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a0c2cdc62d812257937777fcb5aa3af26}\label{classchatprotocol_1_1Envelope_a0c2cdc62d812257937777fcb5aa3af26} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!MsgId\_MAX@{MsgId\_MAX}}
+\index{MsgId\_MAX@{MsgId\_MAX}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{MsgId\_MAX}{MsgId\_MAX}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+Msg\+Id\+\_\+\+MAX\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_MsgId\_MAX}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a0191ea9cf18f46efb525cb459d8dc4b7}\label{classchatprotocol_1_1Envelope_a0191ea9cf18f46efb525cb459d8dc4b7} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!MsgId\_MIN@{MsgId\_MIN}}
+\index{MsgId\_MIN@{MsgId\_MIN}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{MsgId\_MIN}{MsgId\_MIN}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+Msg\+Id\+\_\+\+MIN\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_MsgId\_MIN}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_affd5c20f1490b0d3bf09deb6f9032e00}\label{classchatprotocol_1_1Envelope_affd5c20f1490b0d3bf09deb6f9032e00} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!ONE\_CHAT\_MSG@{ONE\_CHAT\_MSG}}
+\index{ONE\_CHAT\_MSG@{ONE\_CHAT\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{ONE\_CHAT\_MSG}{ONE\_CHAT\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+ONE\+\_\+\+CHAT\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_ONE\_CHAT\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_add33d89e0172d256ffbb1884dba0171c}\label{classchatprotocol_1_1Envelope_add33d89e0172d256ffbb1884dba0171c} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!REG\_MSG@{REG\_MSG}}
+\index{REG\_MSG@{REG\_MSG}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{REG\_MSG}{REG\_MSG}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+REG\+\_\+\+MSG\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_REG\_MSG}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_a5da0679efcd04b64e2ef9f57ac82ea87}\label{classchatprotocol_1_1Envelope_a5da0679efcd04b64e2ef9f57ac82ea87} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!REG\_MSG\_ACK@{REG\_MSG\_ACK}}
+\index{REG\_MSG\_ACK@{REG\_MSG\_ACK}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{REG\_MSG\_ACK}{REG\_MSG\_ACK}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+REG\+\_\+\+MSG\+\_\+\+ACK\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_REG\_MSG\_ACK}
+
+\end{DoxyCode}
+\Hypertarget{classchatprotocol_1_1Envelope_ada1248bed07d172131c91723e0bc86fb}\label{classchatprotocol_1_1Envelope_ada1248bed07d172131c91723e0bc86fb} 
+\index{chatprotocol::Envelope@{chatprotocol::Envelope}!UNKNOWN@{UNKNOWN}}
+\index{UNKNOWN@{UNKNOWN}!chatprotocol::Envelope@{chatprotocol::Envelope}}
+\doxysubsubsection{\texorpdfstring{UNKNOWN}{UNKNOWN}}
+{\footnotesize\ttfamily constexpr Envelope\+\_\+\+Msg\+Id chatprotocol\+::\+Envelope\+::\+UNKNOWN\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{\ \ \ \ Envelope\_MsgId\_UNKNOWN}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src\+\_\+split\+\_\+grpc/protobuf/common.\+pb.\+h\item 
+src\+\_\+split\+\_\+grpc/protobuf/common.\+pb.\+cc\end{DoxyCompactItemize}

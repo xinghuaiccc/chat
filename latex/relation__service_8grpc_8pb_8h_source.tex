@@ -1,0 +1,570 @@
+\doxysection{relation\+\_\+service.\+grpc.\+pb.\+h}
+\hypertarget{relation__service_8grpc_8pb_8h_source}{}\label{relation__service_8grpc_8pb_8h_source}\index{src\_split\_grpc/protobuf/relation\_service.grpc.pb.h@{src\_split\_grpc/protobuf/relation\_service.grpc.pb.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Generated\ by\ the\ gRPC\ C++\ plugin.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ If\ you\ make\ any\ local\ change,\ they\ will\ be\ lost.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ source:\ relation\_service.proto}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#ifndef\ GRPC\_relation\_5fservice\_2eproto\_\_INCLUDED}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ GRPC\_relation\_5fservice\_2eproto\_\_INCLUDED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}relation\_service.pb.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <grpcpp/generic/async\_generic\_service.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <grpcpp/support/async\_stream.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <grpcpp/support/async\_unary\_call.h>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <grpcpp/support/client\_callback.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <grpcpp/client\_context.h>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <grpcpp/completion\_queue.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <grpcpp/support/message\_allocator.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <grpcpp/support/method\_handler.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/proto\_utils.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/rpc\_method.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <grpcpp/support/server\_callback.h>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/server\_callback\_handlers.h>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <grpcpp/server\_context.h>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/service\_type.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <grpcpp/support/status.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <grpcpp/support/stub\_options.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <grpcpp/support/sync\_stream.h>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{namespace\ }chatprotocol\ \{}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ rpc核心,\ 服务定义}}
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice}{Relationservice}}\ final\ \{}
+\DoxyCodeLine{00032\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*\ service\_full\_name()\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}chatprotocol.Relationservice"{}};}
+\DoxyCodeLine{00035\ \ \ \}}
+\DoxyCodeLine{00036\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface}{StubInterface}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface}{\string~StubInterface}}()\ \{\}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ 添加好友}}
+\DoxyCodeLine{00040\ \ \ \ \ virtual\ ::grpc::Status\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ =\ 0;}
+\DoxyCodeLine{00041\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ AsyncAddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(AsyncAddFriendRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ PrepareAsyncAddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(PrepareAsyncAddFriendRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00046\ \ \ \ \ \}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ 创建群组}}
+\DoxyCodeLine{00048\ \ \ \ \ virtual\ ::grpc::Status\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ =\ 0;}
+\DoxyCodeLine{00049\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ AsyncCreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(AsyncCreateGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ PrepareAsyncCreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(PrepareAsyncCreateGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00054\ \ \ \ \ \}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ 加入群组}}
+\DoxyCodeLine{00056\ \ \ \ \ virtual\ ::grpc::Status\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ =\ 0;}
+\DoxyCodeLine{00057\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ AsyncAddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(AsyncAddGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>\ PrepareAsyncAddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>>(PrepareAsyncAddGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00062\ \ \ \ \ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface_1_1async__interface}{async\_interface}}\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface_1_1async__interface}{\string~async\_interface}}()\ \{\}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \textcolor{comment}{//\ 添加好友}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ =\ 0;}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ =\ 0;}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \textcolor{comment}{//\ 创建群组}}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ =\ 0;}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ =\ 0;}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \textcolor{comment}{//\ 加入群组}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ =\ 0;}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ =\ 0;}
+\DoxyCodeLine{00075\ \ \ \ \ \};}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface_1_1async__interface}{async\_interface}}\ experimental\_async\_interface;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface_1_1async__interface}{async\_interface}}*\ async()\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{class\ }async\_interface*\ experimental\_async()\ \{\ \textcolor{keywordflow}{return}\ async();\ \}}
+\DoxyCodeLine{00079\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00080\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ AsyncAddFriendRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00081\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ PrepareAsyncAddFriendRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00082\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ AsyncCreateGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00083\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ PrepareAsyncCreateGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00084\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ AsyncAddGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00085\ \ \ \ \ virtual\ ::grpc::ClientAsyncResponseReaderInterface<\ ::google::protobuf::Empty>*\ PrepareAsyncAddGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00086\ \ \ \};}
+\DoxyCodeLine{00087\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}}\ final\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface}{StubInterface}}\ \{}
+\DoxyCodeLine{00088\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00089\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}}(\textcolor{keyword}{const}\ std::shared\_ptr<\ ::grpc::ChannelInterface>\&\ channel,\ const\ ::grpc::StubOptions\&\ options\ =\ ::grpc::StubOptions());}
+\DoxyCodeLine{00090\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00091\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ AsyncAddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(AsyncAddFriendRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00093\ \ \ \ \ \}}
+\DoxyCodeLine{00094\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ PrepareAsyncAddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(PrepareAsyncAddFriendRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00096\ \ \ \ \ \}}
+\DoxyCodeLine{00097\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00098\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ AsyncCreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(AsyncCreateGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00100\ \ \ \ \ \}}
+\DoxyCodeLine{00101\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ PrepareAsyncCreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(PrepareAsyncCreateGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00103\ \ \ \ \ \}}
+\DoxyCodeLine{00104\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00105\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ AsyncAddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(AsyncAddGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00107\ \ \ \ \ \}}
+\DoxyCodeLine{00108\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>\ PrepareAsyncAddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>>(PrepareAsyncAddGroupRaw(context,\ request,\ cq));}
+\DoxyCodeLine{00110\ \ \ \ \ \}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub_1_1async}{async}}\ final\ :}
+\DoxyCodeLine{00112\ \ \ \ \ \ \ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1StubInterface_1_1async__interface}{StubInterface::async\_interface}}\ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ AddFriend(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ CreateGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ std::function<\textcolor{keywordtype}{void}(::grpc::Status)>)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ AddGroup(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response,\ ::grpc::ClientUnaryReactor*\ reactor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00120\ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}};}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub_1_1async}{async}}(\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}}*\ stub):\ stub\_(stub)\ \{\ \}}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}}*\ stub()\ \{\ \textcolor{keywordflow}{return}\ stub\_;\ \}}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub}{Stub}}*\ stub\_;}
+\DoxyCodeLine{00125\ \ \ \ \ \};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub_1_1async}{async}}*\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Stub_1_1async}{async}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \&async\_stub\_;\ \}}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00129\ \ \ \ \ std::shared\_ptr<\ ::grpc::ChannelInterface>\ channel\_;}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keyword}{class\ }async\ async\_stub\_\{\textcolor{keyword}{this}\};}
+\DoxyCodeLine{00131\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ AsyncAddFriendRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00132\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ PrepareAsyncAddFriendRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddFriendRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00133\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ AsyncCreateGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00134\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ PrepareAsyncCreateGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00135\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ AsyncAddGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00136\ \ \ \ \ ::grpc::ClientAsyncResponseReader<\ ::google::protobuf::Empty>*\ PrepareAsyncAddGroupRaw(::grpc::ClientContext*\ context,\ const\ ::chatprotocol::AddGroupRequest\&\ request,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00137\ \ \ \ \ const\ ::grpc::internal::RpcMethod\ rpcmethod\_AddFriend\_;}
+\DoxyCodeLine{00138\ \ \ \ \ const\ ::grpc::internal::RpcMethod\ rpcmethod\_CreateGroup\_;}
+\DoxyCodeLine{00139\ \ \ \ \ const\ ::grpc::internal::RpcMethod\ rpcmethod\_AddGroup\_;}
+\DoxyCodeLine{00140\ \ \ \};}
+\DoxyCodeLine{00141\ \ \ \textcolor{keyword}{static}\ std::unique\_ptr<Stub>\ NewStub(\textcolor{keyword}{const}\ std::shared\_ptr<\ ::grpc::ChannelInterface>\&\ channel,\ const\ ::grpc::StubOptions\&\ options\ =\ ::grpc::StubOptions());}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}\ :\ \textcolor{keyword}{public}\ ::grpc::Service\ \{}
+\DoxyCodeLine{00144\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}();}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{\string~Service}}();}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ 添加好友}}
+\DoxyCodeLine{00148\ \ \ \ \ virtual\ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response);}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ 创建群组}}
+\DoxyCodeLine{00150\ \ \ \ \ virtual\ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response);}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ 加入群组}}
+\DoxyCodeLine{00152\ \ \ \ \ virtual\ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response);}
+\DoxyCodeLine{00153\ \ \ \};}
+\DoxyCodeLine{00154\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00155\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddFriend}{WithAsyncMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00156\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00158\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00159\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddFriend}{WithAsyncMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ ::grpc::Service::MarkMethodAsync(0);}
+\DoxyCodeLine{00161\ \ \ \ \ \}}
+\DoxyCodeLine{00162\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddFriend}{\string~WithAsyncMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00164\ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00166\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00169\ \ \ \ \ \}}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestAddFriend(::grpc::ServerContext*\ context,\ \mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{::chatprotocol::AddFriendRequest}}*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::google::protobuf::Empty>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(0,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00172\ \ \ \ \ \}}
+\DoxyCodeLine{00173\ \ \ \};}
+\DoxyCodeLine{00174\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00175\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__CreateGroup}{WithAsyncMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00176\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00178\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00179\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__CreateGroup}{WithAsyncMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ ::grpc::Service::MarkMethodAsync(1);}
+\DoxyCodeLine{00181\ \ \ \ \ \}}
+\DoxyCodeLine{00182\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__CreateGroup}{\string~WithAsyncMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00184\ \ \ \ \ \}}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00186\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00189\ \ \ \ \ \}}
+\DoxyCodeLine{00190\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestCreateGroup(::grpc::ServerContext*\ context,\ \mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{::chatprotocol::CreateGroupRequest}}*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::google::protobuf::Empty>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(1,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00192\ \ \ \ \ \}}
+\DoxyCodeLine{00193\ \ \ \};}
+\DoxyCodeLine{00194\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00195\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddGroup}{WithAsyncMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00196\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00198\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00199\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddGroup}{WithAsyncMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00200\ \ \ \ \ \ \ ::grpc::Service::MarkMethodAsync(2);}
+\DoxyCodeLine{00201\ \ \ \ \ \}}
+\DoxyCodeLine{00202\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddGroup}{\string~WithAsyncMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00204\ \ \ \ \ \}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00206\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00209\ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestAddGroup(::grpc::ServerContext*\ context,\ \mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{::chatprotocol::AddGroupRequest}}*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::google::protobuf::Empty>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(2,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00212\ \ \ \ \ \}}
+\DoxyCodeLine{00213\ \ \ \};}
+\DoxyCodeLine{00214\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithAsyncMethod__AddFriend}{WithAsyncMethod\_AddFriend<WithAsyncMethod\_CreateGroup<WithAsyncMethod\_AddGroup<Service\ >}}\ >\ >\ AsyncService;}
+\DoxyCodeLine{00215\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00216\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddFriend}{WithCallbackMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00217\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00219\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00220\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddFriend}{WithCallbackMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ ::grpc::Service::MarkMethodCallback(0,}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::AddFriendRequest,\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::chatprotocol::AddFriendRequest*\ request,\ ::google::protobuf::Empty*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>AddFriend(context,\ request,\ response);\ \}));\}}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{keywordtype}{void}\ SetMessageAllocatorFor\_AddFriend(}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ ::grpc::MessageAllocator<\ ::chatprotocol::AddFriendRequest,\ ::google::protobuf::Empty>*\ allocator)\ \{}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ ::grpc::internal::MethodHandler*\ \textcolor{keyword}{const}\ handler\ =\ ::grpc::Service::GetHandler(0);}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::AddFriendRequest,\ ::google::protobuf::Empty>*\textcolor{keyword}{>}(handler)}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>SetMessageAllocator(allocator);}
+\DoxyCodeLine{00230\ \ \ \ \ \}}
+\DoxyCodeLine{00231\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddFriend}{\string~WithCallbackMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00232\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00233\ \ \ \ \ \}}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00235\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00237\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00238\ \ \ \ \ \}}
+\DoxyCodeLine{00239\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ AddFriend(}
+\DoxyCodeLine{00240\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00241\ \ \ \};}
+\DoxyCodeLine{00242\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00243\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__CreateGroup}{WithCallbackMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00244\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00246\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00247\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__CreateGroup}{WithCallbackMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00248\ \ \ \ \ \ \ ::grpc::Service::MarkMethodCallback(1,}
+\DoxyCodeLine{00249\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::CreateGroupRequest,\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00250\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::chatprotocol::CreateGroupRequest*\ request,\ ::google::protobuf::Empty*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>CreateGroup(context,\ request,\ response);\ \}));\}}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keywordtype}{void}\ SetMessageAllocatorFor\_CreateGroup(}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ ::grpc::MessageAllocator<\ ::chatprotocol::CreateGroupRequest,\ ::google::protobuf::Empty>*\ allocator)\ \{}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ ::grpc::internal::MethodHandler*\ \textcolor{keyword}{const}\ handler\ =\ ::grpc::Service::GetHandler(1);}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::CreateGroupRequest,\ ::google::protobuf::Empty>*\textcolor{keyword}{>}(handler)}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>SetMessageAllocator(allocator);}
+\DoxyCodeLine{00257\ \ \ \ \ \}}
+\DoxyCodeLine{00258\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__CreateGroup}{\string~WithCallbackMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00259\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00260\ \ \ \ \ \}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00262\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00264\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00265\ \ \ \ \ \}}
+\DoxyCodeLine{00266\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ CreateGroup(}
+\DoxyCodeLine{00267\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00268\ \ \ \};}
+\DoxyCodeLine{00269\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00270\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddGroup}{WithCallbackMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00271\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00273\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00274\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddGroup}{WithCallbackMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00275\ \ \ \ \ \ \ ::grpc::Service::MarkMethodCallback(2,}
+\DoxyCodeLine{00276\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::AddGroupRequest,\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00277\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::chatprotocol::AddGroupRequest*\ request,\ ::google::protobuf::Empty*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>AddGroup(context,\ request,\ response);\ \}));\}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{void}\ SetMessageAllocatorFor\_AddGroup(}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ ::grpc::MessageAllocator<\ ::chatprotocol::AddGroupRequest,\ ::google::protobuf::Empty>*\ allocator)\ \{}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ ::grpc::internal::MethodHandler*\ \textcolor{keyword}{const}\ handler\ =\ ::grpc::Service::GetHandler(2);}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \textcolor{keyword}{static\_cast<}::grpc::internal::CallbackUnaryHandler<\ ::chatprotocol::AddGroupRequest,\ ::google::protobuf::Empty>*\textcolor{keyword}{>}(handler)}
+\DoxyCodeLine{00283\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>SetMessageAllocator(allocator);}
+\DoxyCodeLine{00284\ \ \ \ \ \}}
+\DoxyCodeLine{00285\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddGroup}{\string~WithCallbackMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00286\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00287\ \ \ \ \ \}}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00289\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00290\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00291\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00292\ \ \ \ \ \}}
+\DoxyCodeLine{00293\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ AddGroup(}
+\DoxyCodeLine{00294\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00295\ \ \ \};}
+\DoxyCodeLine{00296\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithCallbackMethod__AddFriend}{WithCallbackMethod\_AddFriend<WithCallbackMethod\_CreateGroup<WithCallbackMethod\_AddGroup<Service\ >}}\ >\ >\ CallbackService;}
+\DoxyCodeLine{00297\ \ \ \textcolor{keyword}{typedef}\ CallbackService\ ExperimentalCallbackService;}
+\DoxyCodeLine{00298\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00299\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddFriend}{WithGenericMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00300\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00302\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00303\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddFriend}{WithGenericMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00304\ \ \ \ \ \ \ ::grpc::Service::MarkMethodGeneric(0);}
+\DoxyCodeLine{00305\ \ \ \ \ \}}
+\DoxyCodeLine{00306\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddFriend}{\string~WithGenericMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00307\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00308\ \ \ \ \ \}}
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00310\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00312\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00313\ \ \ \ \ \}}
+\DoxyCodeLine{00314\ \ \ \};}
+\DoxyCodeLine{00315\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00316\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__CreateGroup}{WithGenericMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00317\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00319\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00320\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__CreateGroup}{WithGenericMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00321\ \ \ \ \ \ \ ::grpc::Service::MarkMethodGeneric(1);}
+\DoxyCodeLine{00322\ \ \ \ \ \}}
+\DoxyCodeLine{00323\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__CreateGroup}{\string~WithGenericMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00324\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00325\ \ \ \ \ \}}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00327\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00328\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00329\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00330\ \ \ \ \ \}}
+\DoxyCodeLine{00331\ \ \ \};}
+\DoxyCodeLine{00332\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00333\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddGroup}{WithGenericMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00334\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00336\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00337\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddGroup}{WithGenericMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00338\ \ \ \ \ \ \ ::grpc::Service::MarkMethodGeneric(2);}
+\DoxyCodeLine{00339\ \ \ \ \ \}}
+\DoxyCodeLine{00340\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithGenericMethod__AddGroup}{\string~WithGenericMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00342\ \ \ \ \ \}}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00344\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00346\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00347\ \ \ \ \ \}}
+\DoxyCodeLine{00348\ \ \ \};}
+\DoxyCodeLine{00349\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00350\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddFriend}{WithRawMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00351\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00352\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00353\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00354\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddFriend}{WithRawMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00355\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRaw(0);}
+\DoxyCodeLine{00356\ \ \ \ \ \}}
+\DoxyCodeLine{00357\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddFriend}{\string~WithRawMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00359\ \ \ \ \ \}}
+\DoxyCodeLine{00360\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00361\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00364\ \ \ \ \ \}}
+\DoxyCodeLine{00365\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestAddFriend(::grpc::ServerContext*\ context,\ ::grpc::ByteBuffer*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::grpc::ByteBuffer>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00366\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(0,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00367\ \ \ \ \ \}}
+\DoxyCodeLine{00368\ \ \ \};}
+\DoxyCodeLine{00369\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00370\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__CreateGroup}{WithRawMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00371\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00373\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00374\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__CreateGroup}{WithRawMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00375\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRaw(1);}
+\DoxyCodeLine{00376\ \ \ \ \ \}}
+\DoxyCodeLine{00377\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__CreateGroup}{\string~WithRawMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00378\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00379\ \ \ \ \ \}}
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00381\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00382\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00384\ \ \ \ \ \}}
+\DoxyCodeLine{00385\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestCreateGroup(::grpc::ServerContext*\ context,\ ::grpc::ByteBuffer*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::grpc::ByteBuffer>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00386\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(1,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00387\ \ \ \ \ \}}
+\DoxyCodeLine{00388\ \ \ \};}
+\DoxyCodeLine{00389\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00390\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddGroup}{WithRawMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00391\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00392\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00393\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00394\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddGroup}{WithRawMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00395\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRaw(2);}
+\DoxyCodeLine{00396\ \ \ \ \ \}}
+\DoxyCodeLine{00397\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawMethod__AddGroup}{\string~WithRawMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00398\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00399\ \ \ \ \ \}}
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00401\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00402\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00403\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00404\ \ \ \ \ \}}
+\DoxyCodeLine{00405\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestAddGroup(::grpc::ServerContext*\ context,\ ::grpc::ByteBuffer*\ request,\ ::grpc::ServerAsyncResponseWriter<\ ::grpc::ByteBuffer>*\ response,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00406\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncUnary(2,\ context,\ request,\ response,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00407\ \ \ \ \ \}}
+\DoxyCodeLine{00408\ \ \ \};}
+\DoxyCodeLine{00409\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00410\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddFriend}{WithRawCallbackMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00411\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00412\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00413\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00414\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddFriend}{WithRawCallbackMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00415\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRawCallback(0,}
+\DoxyCodeLine{00416\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>(}
+\DoxyCodeLine{00417\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00418\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::grpc::ByteBuffer*\ request,\ ::grpc::ByteBuffer*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>AddFriend(context,\ request,\ response);\ \}));}
+\DoxyCodeLine{00419\ \ \ \ \ \}}
+\DoxyCodeLine{00420\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddFriend}{\string~WithRawCallbackMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00421\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00422\ \ \ \ \ \}}
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00424\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00425\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00426\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00427\ \ \ \ \ \}}
+\DoxyCodeLine{00428\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ AddFriend(}
+\DoxyCodeLine{00429\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*request*/},\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00430\ \ \ \};}
+\DoxyCodeLine{00431\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00432\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__CreateGroup}{WithRawCallbackMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00433\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00434\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00435\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00436\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__CreateGroup}{WithRawCallbackMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00437\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRawCallback(1,}
+\DoxyCodeLine{00438\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>(}
+\DoxyCodeLine{00439\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00440\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::grpc::ByteBuffer*\ request,\ ::grpc::ByteBuffer*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>CreateGroup(context,\ request,\ response);\ \}));}
+\DoxyCodeLine{00441\ \ \ \ \ \}}
+\DoxyCodeLine{00442\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__CreateGroup}{\string~WithRawCallbackMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00443\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00444\ \ \ \ \ \}}
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00446\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00447\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00448\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00449\ \ \ \ \ \}}
+\DoxyCodeLine{00450\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ CreateGroup(}
+\DoxyCodeLine{00451\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*request*/},\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00452\ \ \ \};}
+\DoxyCodeLine{00453\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00454\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddGroup}{WithRawCallbackMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00455\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00457\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00458\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddGroup}{WithRawCallbackMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00459\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRawCallback(2,}
+\DoxyCodeLine{00460\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackUnaryHandler<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>(}
+\DoxyCodeLine{00461\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00462\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context,\ const\ ::grpc::ByteBuffer*\ request,\ ::grpc::ByteBuffer*\ response)\ \{\ \textcolor{keywordflow}{return}\ this-\/>AddGroup(context,\ request,\ response);\ \}));}
+\DoxyCodeLine{00463\ \ \ \ \ \}}
+\DoxyCodeLine{00464\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithRawCallbackMethod__AddGroup}{\string~WithRawCallbackMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00466\ \ \ \ \ \}}
+\DoxyCodeLine{00467\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00468\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00469\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00470\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00471\ \ \ \ \ \}}
+\DoxyCodeLine{00472\ \ \ \ \ virtual\ ::grpc::ServerUnaryReactor*\ AddGroup(}
+\DoxyCodeLine{00473\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*request*/},\ ::grpc::ByteBuffer*\ \textcolor{comment}{/*response*/})\ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00474\ \ \ \};}
+\DoxyCodeLine{00475\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00476\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddFriend}{WithStreamedUnaryMethod\_AddFriend}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00477\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00478\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00479\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00480\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddFriend}{WithStreamedUnaryMethod\_AddFriend}}()\ \{}
+\DoxyCodeLine{00481\ \ \ \ \ \ \ ::grpc::Service::MarkMethodStreamed(0,}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ new\ ::grpc::internal::StreamedUnaryHandler<}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{::chatprotocol::AddFriendRequest}},\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](::grpc::ServerContext*\ context,}
+\DoxyCodeLine{00485\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::ServerUnaryStreamer<}
+\DoxyCodeLine{00486\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{::chatprotocol::AddFriendRequest}},\ ::google::protobuf::Empty>*\ streamer)\ \{}
+\DoxyCodeLine{00487\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>StreamedAddFriend(context,}
+\DoxyCodeLine{00488\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ streamer);}
+\DoxyCodeLine{00489\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}));}
+\DoxyCodeLine{00490\ \ \ \ \ \}}
+\DoxyCodeLine{00491\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddFriend}{\string~WithStreamedUnaryMethod\_AddFriend}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00493\ \ \ \ \ \}}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{comment}{//\ disable\ regular\ version\ of\ this\ method}}
+\DoxyCodeLine{00495\ \ \ \ \ ::grpc::Status\ AddFriend(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddFriendRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00496\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00497\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00498\ \ \ \ \ \}}
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{comment}{//\ replace\ default\ version\ of\ method\ with\ streamed\ unary}}
+\DoxyCodeLine{00500\ \ \ \ \ virtual\ ::grpc::Status\ StreamedAddFriend(::grpc::ServerContext*\ context,\ ::grpc::ServerUnaryStreamer<\ ::chatprotocol::AddFriendRequest,::google::protobuf::Empty>*\ server\_unary\_streamer)\ =\ 0;}
+\DoxyCodeLine{00501\ \ \ \};}
+\DoxyCodeLine{00502\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00503\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__CreateGroup}{WithStreamedUnaryMethod\_CreateGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00504\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00505\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00506\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00507\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__CreateGroup}{WithStreamedUnaryMethod\_CreateGroup}}()\ \{}
+\DoxyCodeLine{00508\ \ \ \ \ \ \ ::grpc::Service::MarkMethodStreamed(1,}
+\DoxyCodeLine{00509\ \ \ \ \ \ \ \ \ new\ ::grpc::internal::StreamedUnaryHandler<}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{::chatprotocol::CreateGroupRequest}},\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00511\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](::grpc::ServerContext*\ context,}
+\DoxyCodeLine{00512\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::ServerUnaryStreamer<}
+\DoxyCodeLine{00513\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{::chatprotocol::CreateGroupRequest}},\ ::google::protobuf::Empty>*\ streamer)\ \{}
+\DoxyCodeLine{00514\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>StreamedCreateGroup(context,}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ streamer);}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}));}
+\DoxyCodeLine{00517\ \ \ \ \ \}}
+\DoxyCodeLine{00518\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__CreateGroup}{\string~WithStreamedUnaryMethod\_CreateGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00519\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00520\ \ \ \ \ \}}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{comment}{//\ disable\ regular\ version\ of\ this\ method}}
+\DoxyCodeLine{00522\ \ \ \ \ ::grpc::Status\ CreateGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::CreateGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00525\ \ \ \ \ \}}
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{comment}{//\ replace\ default\ version\ of\ method\ with\ streamed\ unary}}
+\DoxyCodeLine{00527\ \ \ \ \ virtual\ ::grpc::Status\ StreamedCreateGroup(::grpc::ServerContext*\ context,\ ::grpc::ServerUnaryStreamer<\ ::chatprotocol::CreateGroupRequest,::google::protobuf::Empty>*\ server\_unary\_streamer)\ =\ 0;}
+\DoxyCodeLine{00528\ \ \ \};}
+\DoxyCodeLine{00529\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00530\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddGroup}{WithStreamedUnaryMethod\_AddGroup}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00531\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00532\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00533\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00534\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddGroup}{WithStreamedUnaryMethod\_AddGroup}}()\ \{}
+\DoxyCodeLine{00535\ \ \ \ \ \ \ ::grpc::Service::MarkMethodStreamed(2,}
+\DoxyCodeLine{00536\ \ \ \ \ \ \ \ \ new\ ::grpc::internal::StreamedUnaryHandler<}
+\DoxyCodeLine{00537\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{::chatprotocol::AddGroupRequest}},\ ::google::protobuf::Empty>(}
+\DoxyCodeLine{00538\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](::grpc::ServerContext*\ context,}
+\DoxyCodeLine{00539\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::ServerUnaryStreamer<}
+\DoxyCodeLine{00540\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{::chatprotocol::AddGroupRequest}},\ ::google::protobuf::Empty>*\ streamer)\ \{}
+\DoxyCodeLine{00541\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>StreamedAddGroup(context,}
+\DoxyCodeLine{00542\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ streamer);}
+\DoxyCodeLine{00543\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}));}
+\DoxyCodeLine{00544\ \ \ \ \ \}}
+\DoxyCodeLine{00545\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddGroup}{\string~WithStreamedUnaryMethod\_AddGroup}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00546\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00547\ \ \ \ \ \}}
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{comment}{//\ disable\ regular\ version\ of\ this\ method}}
+\DoxyCodeLine{00549\ \ \ \ \ ::grpc::Status\ AddGroup(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ const\ ::chatprotocol::AddGroupRequest*\ \textcolor{comment}{/*request*/},\ ::google::protobuf::Empty*\ \textcolor{comment}{/*response*/})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00550\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00551\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00552\ \ \ \ \ \}}
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{comment}{//\ replace\ default\ version\ of\ method\ with\ streamed\ unary}}
+\DoxyCodeLine{00554\ \ \ \ \ virtual\ ::grpc::Status\ StreamedAddGroup(::grpc::ServerContext*\ context,\ ::grpc::ServerUnaryStreamer<\ ::chatprotocol::AddGroupRequest,::google::protobuf::Empty>*\ server\_unary\_streamer)\ =\ 0;}
+\DoxyCodeLine{00555\ \ \ \};}
+\DoxyCodeLine{00556\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddFriend}{WithStreamedUnaryMethod\_AddFriend<WithStreamedUnaryMethod\_CreateGroup<WithStreamedUnaryMethod\_AddGroup<Service\ >}}\ >\ >\ StreamedUnaryService;}
+\DoxyCodeLine{00557\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{Service}}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{SplitStreamedService}};}
+\DoxyCodeLine{00558\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1WithStreamedUnaryMethod__AddFriend}{WithStreamedUnaryMethod\_AddFriend<WithStreamedUnaryMethod\_CreateGroup<WithStreamedUnaryMethod\_AddGroup<Service\ >}}\ >\ >\ StreamedService;}
+\DoxyCodeLine{00559\ \};}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \}\ \ \textcolor{comment}{//\ namespace\ chatprotocol}}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ }
+\DoxyCodeLine{00564\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GRPC\_relation\_5fservice\_2eproto\_\_INCLUDED}}
+
+\end{DoxyCode}

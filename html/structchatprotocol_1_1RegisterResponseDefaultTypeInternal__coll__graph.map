@@ -1,0 +1,14 @@
+<map id="chatprotocol::RegisterResponseDefaultTypeInternal" name="chatprotocol::RegisterResponseDefaultTypeInternal">
+<area shape="rect" id="Node000001" title=" " alt="" coords="19,2137,251,2311"/>
+<area shape="rect" id="Node000002" href="$classchatprotocol_1_1RegisterResponse.html" title=" " alt="" coords="5,1259,265,2075"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,2075,138,2121,133,2121,133,2075"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,55,201,135"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,148,132,1258,127,1258,112,148"/>
+<area shape="rect" id="Node000005" href="$classchatprotocol_1_1Response.html" title=" " alt="" coords="159,247,391,1004"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="132,147,163,246,157,247,127,149"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="151,1067,400,1196"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="261,1197,249,1243,244,1242,256,1196"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="278,1004,278,1050,273,1050,273,1004"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="225,5,475,184"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="340,185,334,231,328,230,335,184"/>
+</map>

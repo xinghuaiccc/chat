@@ -1,0 +1,128 @@
+\doxysection{Thread\+Safe\+Queue\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{classThreadSafeQueue}{}\label{classThreadSafeQueue}\index{ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}}
+
+
+一个简单的、线程安全的队列实现。  
+
+
+
+
+{\ttfamily \#include $<$thread\+\_\+safe\+\_\+queue.\+hpp$>$}
+
+
+
+Collaboration diagram for Thread\+Safe\+Queue\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=245pt]{classThreadSafeQueue__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classThreadSafeQueue_aa5a792b7a5e8128de32d24e03ed7b56c}\label{classThreadSafeQueue_aa5a792b7a5e8128de32d24e03ed7b56c} 
+{\bfseries Thread\+Safe\+Queue} (const \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}} \&)=delete
+\item 
+\Hypertarget{classThreadSafeQueue_a7973611acfd314645a3fe05cd5e1a1a6}\label{classThreadSafeQueue_a7973611acfd314645a3fe05cd5e1a1a6} 
+\mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}} \& {\bfseries operator=} (const \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}} \&)=delete
+\item 
+void \mbox{\hyperlink{classThreadSafeQueue_a3577c6ce241a6d20895ca7c53e19159c}{push}} (T value)
+\begin{DoxyCompactList}\small\item\em 向队列中推入一个元素。 这是一个线程安全的操作。 \end{DoxyCompactList}\item 
+T \mbox{\hyperlink{classThreadSafeQueue_a253f89e71a648e192336bd3ab35840f6}{pop}} ()
+\begin{DoxyCompactList}\small\item\em 从队列中弹出一个元素（阻塞式）。 如果队列为空，当前线程将被阻塞，直到有新元素被推入。 这是一个线程安全的操作。 \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classThreadSafeQueue_abf67a1a035955b64189c2ae3ae8d8ef9}{try\+\_\+pop}} (T \&value)
+\begin{DoxyCompactList}\small\item\em 尝试从队列中弹出一个元素（非阻塞式）。 如果队列为空，立即返回 false。 如果队列不为空，弹出元素并返回 true。 这是一个线程安全的操作。 \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{classThreadSafeQueue_a58b5532baa6110071f697ad1f9bfbf58}{empty}} () const
+\begin{DoxyCompactList}\small\item\em 检查队列是否为空。 这是一个线程安全的操作。 \end{DoxyCompactList}\item 
+\Hypertarget{classThreadSafeQueue_a76e77a106d831a53328aa2a3cab9f619}\label{classThreadSafeQueue_a76e77a106d831a53328aa2a3cab9f619} 
+void {\bfseries notify\+\_\+all} ()
+\begin{DoxyCompactList}\small\item\em 唤醒所有等待的线程，通常用于程序退出时。 在调用此函数后，应该确保不再有线程会调用 \doxylink{classThreadSafeQueue_a253f89e71a648e192336bd3ab35840f6}{pop()}。 \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\subsubsection*{template$<$typename T$>$\newline
+class Thread\+Safe\+Queue$<$ T $>$}
+一个简单的、线程安全的队列实现。 
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em T} & 队列中存储的元素类型。 \\
+\hline
+\end{DoxyTemplParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classThreadSafeQueue_a58b5532baa6110071f697ad1f9bfbf58}\label{classThreadSafeQueue_a58b5532baa6110071f697ad1f9bfbf58} 
+\index{ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}!empty@{empty}}
+\index{empty@{empty}!ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{empty()}{empty()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+bool \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}}$<$ T $>$\+::empty (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+检查队列是否为空。 这是一个线程安全的操作。 
+
+\begin{DoxyReturn}{Returns}
+true 如果队列为空。 
+
+false 如果队列不为空。 
+\end{DoxyReturn}
+\Hypertarget{classThreadSafeQueue_a253f89e71a648e192336bd3ab35840f6}\label{classThreadSafeQueue_a253f89e71a648e192336bd3ab35840f6} 
+\index{ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}!pop@{pop}}
+\index{pop@{pop}!ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{pop()}{pop()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+T \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}}$<$ T $>$\+::pop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+从队列中弹出一个元素（阻塞式）。 如果队列为空，当前线程将被阻塞，直到有新元素被推入。 这是一个线程安全的操作。 
+
+\begin{DoxyReturn}{Returns}
+T 弹出的元素。 
+\end{DoxyReturn}
+\Hypertarget{classThreadSafeQueue_a3577c6ce241a6d20895ca7c53e19159c}\label{classThreadSafeQueue_a3577c6ce241a6d20895ca7c53e19159c} 
+\index{ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}!push@{push}}
+\index{push@{push}!ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{push()}{push()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+void \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}}$<$ T $>$\+::push (\begin{DoxyParamCaption}\item[{T}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+向队列中推入一个元素。 这是一个线程安全的操作。 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & 要推入的元素。 \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classThreadSafeQueue_abf67a1a035955b64189c2ae3ae8d8ef9}\label{classThreadSafeQueue_abf67a1a035955b64189c2ae3ae8d8ef9} 
+\index{ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}!try\_pop@{try\_pop}}
+\index{try\_pop@{try\_pop}!ThreadSafeQueue$<$ T $>$@{ThreadSafeQueue$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{try\_pop()}{try\_pop()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+bool \mbox{\hyperlink{classThreadSafeQueue}{Thread\+Safe\+Queue}}$<$ T $>$\+::try\+\_\+pop (\begin{DoxyParamCaption}\item[{T \&}]{value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+尝试从队列中弹出一个元素（非阻塞式）。 如果队列为空，立即返回 false。 如果队列不为空，弹出元素并返回 true。 这是一个线程安全的操作。 
+
+
+\begin{DoxyParams}{Parameters}
+{\em value} & \mbox{[}out\mbox{]} 用于接收弹出元素的引用。 \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true 如果成功弹出一个元素。 
+
+false 如果队列为空。 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+include\+\_\+split\+\_\+grpc/server/redis/thread\+\_\+safe\+\_\+queue.\+hpp\end{DoxyCompactItemize}

@@ -1,0 +1,66 @@
+\doxysection{commconnectpool.\+h}
+\hypertarget{commconnectpool_8h_source}{}\label{commconnectpool_8h_source}\index{include\_split\_grpc/server/dbpool/commconnectpool.h@{include\_split\_grpc/server/dbpool/commconnectpool.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <atomic>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <condition\_variable>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}connection.h"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00015\ \textcolor{comment}{实现连接池功能模块}}
+\DoxyCodeLine{00016\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classConnectionPool}{ConnectionPool}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ 获取连接池对象实例}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{classConnectionPool}{ConnectionPool}}*\ getConnectionPool();}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ 给外部提供接口，从连接池中获取一个可用的空闲连接}}
+\DoxyCodeLine{00023\ \ \ \ \ shared\_ptr<Connection>\ getConnection();}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ Close();}
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ 单例\ \ 构造函数私有化}}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{classConnectionPool}{ConnectionPool}}();}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ 单例\ \ 析构函数，用于回收资源\ <<<<<<<<<<<<<<\ 新增：析构函数}}
+\DoxyCodeLine{00031\ \ \ \ \ \mbox{\hyperlink{classConnectionPool}{\string~ConnectionPool}}();}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ 从配置文件中加载配置项}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ loadConfigFile();\ }
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ 运行在独立的线程中，专门负责生产新连接}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ produceConnectionTask();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ 扫描超过maxIdleTime时间的空闲连接，进行对于的连接回收}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ scannerConnectionTask();}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{string}\ \_ip;\ \textcolor{comment}{//\ mysql的ip地址}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ \_port;\ \textcolor{comment}{//\ mysql的端口号\ 3306}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{string}\ \_username;\ \textcolor{comment}{//\ mysql登录用户名}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{string}\ \_password;\ \textcolor{comment}{//\ mysql登录密码}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{string}\ \_dbname;\ \textcolor{comment}{//\ 连接的数据库名称}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{int}\ \_initSize;\ \textcolor{comment}{//\ 连接池的初始连接量}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{int}\ \_maxSize;\ \textcolor{comment}{//\ 连接池的最大连接量}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{int}\ \_maxIdleTime;\ \textcolor{comment}{//\ 连接池最大空闲时间}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{int}\ \_connectionTimeout;\ \textcolor{comment}{//\ 连接池获取连接的超时时间}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ queue<Connection*>\ \_connectionQue;\ \textcolor{comment}{//\ 存储mysql连接的队列}}
+\DoxyCodeLine{00053\ \ \ \ \ mutex\ \_queueMutex;\ \textcolor{comment}{//\ 维护连接队列的线程安全互斥锁}}
+\DoxyCodeLine{00054\ \ \ \ \ atomic\_int\ \_connectionCnt;\ \textcolor{comment}{//\ 记录连接所创建的connection连接的总数量\ }}
+\DoxyCodeLine{00055\ \ \ \ \ condition\_variable\ cv;\ \textcolor{comment}{//\ 设置条件变量，用于连接生产线程和连接消费线程的通信}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ std::atomic<bool>\ \_is\_running;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 连接池是否仍在运行的标志}}
+\DoxyCodeLine{00058\ \ \ \ \ std::thread\ \_produceThread;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 生产者线程}}
+\DoxyCodeLine{00059\ \ \ \ \ std::thread\ \_scannerThread;\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 回收/扫描线程}}
+\DoxyCodeLine{00060\ \};}
+
+\end{DoxyCode}

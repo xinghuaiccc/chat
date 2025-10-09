@@ -1,0 +1,74 @@
+\doxysection{chatprotocol\+::Userservice\+::Stub\+Interface Class Reference}
+\hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface}{}\label{classchatprotocol_1_1Userservice_1_1StubInterface}\index{chatprotocol::Userservice::StubInterface@{chatprotocol::Userservice::StubInterface}}
+
+
+Inheritance diagram for chatprotocol\+::Userservice\+::Stub\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classchatprotocol_1_1Userservice_1_1StubInterface__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for chatprotocol\+::Userservice\+::Stub\+Interface\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classchatprotocol_1_1Userservice_1_1StubInterface__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Userservice_1_1StubInterface_1_1async__interface}{async\+\_\+interface}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a71bff3cc3b7e5400fb3d48ea4a3aa0d6}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a71bff3cc3b7e5400fb3d48ea4a3aa0d6} 
+typedef class \mbox{\hyperlink{classchatprotocol_1_1Userservice_1_1StubInterface_1_1async__interface}{async\+\_\+interface}} {\bfseries experimental\+\_\+async\+\_\+interface}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a5900eca2146018a46067605ba0c98765}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a5900eca2146018a46067605ba0c98765} 
+virtual \+::grpc\+::\+Status {\bfseries login} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \&request, \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*}response)=0
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_ab9d9a379d1807da60a9fa79b8ec2124c}\label{classchatprotocol_1_1Userservice_1_1StubInterface_ab9d9a379d1807da60a9fa79b8ec2124c} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} $>$ $>$ {\bfseries Asynclogin} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a532172d6274367328883996a15b95420}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a532172d6274367328883996a15b95420} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} $>$ $>$ {\bfseries Prepare\+Asynclogin} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_aa3ba461d2d0a6948c35a3dd4785f77e6}\label{classchatprotocol_1_1Userservice_1_1StubInterface_aa3ba461d2d0a6948c35a3dd4785f77e6} 
+virtual \+::grpc\+::\+Status {\bfseries reg} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \&request, \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*}response)=0
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_aac090e1159724494a920f1dda3a24ba5}\label{classchatprotocol_1_1Userservice_1_1StubInterface_aac090e1159724494a920f1dda3a24ba5} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} $>$ $>$ {\bfseries Asyncreg} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a21d70671dca417630031c658dc00e804}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a21d70671dca417630031c658dc00e804} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} $>$ $>$ {\bfseries Prepare\+Asyncreg} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a9a32fefbf785da797c71c3f4f18e7d5c}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a9a32fefbf785da797c71c3f4f18e7d5c} 
+virtual \+::grpc\+::\+Status {\bfseries Logout} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \&request, \+::google\+::protobuf\+::\+Empty \texorpdfstring{$\ast$}{*}response)=0
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a38f721db4089dd66cb1aeafd4d4b9b16}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a38f721db4089dd66cb1aeafd4d4b9b16} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \+::google\+::protobuf\+::\+Empty $>$ $>$ {\bfseries Async\+Logout} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a144d58238473985d85c0e6b81903153d}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a144d58238473985d85c0e6b81903153d} 
+std\+::unique\+\_\+ptr$<$ \+::grpc\+::\+Client\+Async\+Response\+Reader\+Interface$<$ \+::google\+::protobuf\+::\+Empty $>$ $>$ {\bfseries Prepare\+Async\+Logout} (\+::grpc\+::\+Client\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \&request, \+::grpc\+::\+Completion\+Queue \texorpdfstring{$\ast$}{*}cq)
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_ad2acadf57e623a868b997bcf238f1140}\label{classchatprotocol_1_1Userservice_1_1StubInterface_ad2acadf57e623a868b997bcf238f1140} 
+virtual class \mbox{\hyperlink{classchatprotocol_1_1Userservice_1_1StubInterface_1_1async__interface}{async\+\_\+interface}} \texorpdfstring{$\ast$}{*} {\bfseries async} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Userservice_1_1StubInterface_a0f8f0a1ff383be6766d48e3fc17402a0}\label{classchatprotocol_1_1Userservice_1_1StubInterface_a0f8f0a1ff383be6766d48e3fc17402a0} 
+class \mbox{\hyperlink{classchatprotocol_1_1Userservice_1_1StubInterface_1_1async__interface}{async\+\_\+interface}} \texorpdfstring{$\ast$}{*} {\bfseries experimental\+\_\+async} ()
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src\+\_\+split\+\_\+grpc/protobuf/user\+\_\+service.\+grpc.\+pb.\+h\end{DoxyCompactItemize}

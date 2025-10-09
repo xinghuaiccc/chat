@@ -1,0 +1,26 @@
+\doxysection{groupmodel.\+hpp}
+\hypertarget{groupmodel_8hpp_source}{}\label{groupmodel_8hpp_source}\index{include\_split\_grpc/server/model/groupmodel.hpp@{include\_split\_grpc/server/model/groupmodel.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ GROUPMODEL\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ GROUPMODEL\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}group.hpp"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGroupModel}{GroupModel}}}
+\DoxyCodeLine{00007\ \{}
+\DoxyCodeLine{00008\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{keywordtype}{bool}\ createGroup(\mbox{\hyperlink{classGroup}{Group}}\ \&group);\ \textcolor{comment}{//\ 创建群组}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{comment}{//\ 加入群组}}
+\DoxyCodeLine{00012\ \ \ \ \ \textcolor{keywordtype}{bool}\ addGroup(\textcolor{keywordtype}{int}\ groupid,\ \textcolor{keywordtype}{int}\ userid,\ \textcolor{keywordtype}{string}\ role);}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ 查询用户所在群组}}
+\DoxyCodeLine{00015\ \ \ \ \ vector<Group>\ queryGroups(\textcolor{keywordtype}{int}\ userid);}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ 根据指定群组id查询群组用户id列表,\ 除了自己,\ 主要用户群聊业务}}
+\DoxyCodeLine{00018\ \ \ \ \ vector<int>\ queryGroupUsers(\textcolor{keywordtype}{int}\ userid,\ \textcolor{keywordtype}{int}\ groupid);}
+\DoxyCodeLine{00019\ \};}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

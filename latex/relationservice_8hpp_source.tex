@@ -1,0 +1,65 @@
+\doxysection{relationservice.\+hpp}
+\hypertarget{relationservice_8hpp_source}{}\label{relationservice_8hpp_source}\index{include\_split\_grpc/server/relationservice.hpp@{include\_split\_grpc/server/relationservice.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ RELSERVICE\_IMPL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ RELSERVICE\_IMPL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <grpcpp/grpcpp.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ 1.\ 包含\ gRPC\ 生成的服务头文件}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}common.grpc.pb.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}relation\_service.grpc.pb.h"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ 2.\ 包含所有的业务\ model\ 头文件}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}usermodel.hpp"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}friendmodel.hpp"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}groupmodel.hpp"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}redis.hpp"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ 使用\ gRPC\ 和\ 定义的\ protobuf\ 的命名空间}}
+\DoxyCodeLine{00024\ \textcolor{keyword}{using\ }grpc::ServerContext;}
+\DoxyCodeLine{00025\ \textcolor{keyword}{using\ }grpc::ServerReaderWriter;}
+\DoxyCodeLine{00026\ \textcolor{keyword}{using\ }grpc::Status;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{using\ namespace\ }chatprotocol;}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ 3.\ 定义服务实现类}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ 必须\ 'public'\ 继承自\ gRPC\ 生成的\ Chatservice::Service}}
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classRelationServiceImpl}{RelationServiceImpl}}\ final\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Relationservice_1_1Service}{chatprotocol::Relationservice::Service}}}
+\DoxyCodeLine{00034\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ 构造函数，可以在这里初始化\ model\ 对象}}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classRelationServiceImpl}{RelationServiceImpl}}();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ }
+\DoxyCodeLine{00040\ \ \ \ \ Status\ AddFriend(ServerContext*\ context,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1AddFriendRequest}{AddFriendRequest}}*\ request,\ google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00041\ \ \ \ \ Status\ CreateGroup(ServerContext*\ context,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1CreateGroupRequest}{CreateGroupRequest}}*\ request,\ google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00042\ \ \ \ \ Status\ AddGroup(ServerContext*\ context,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1AddGroupRequest}{AddGroupRequest}}*\ request,\ google::protobuf::Empty*\ response)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ 好友操作对象}}
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{classFriendModel}{FriendModel}}\ \_friendModel;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ 处理群组业务}}
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{classGroupModel}{GroupModel}}\ \_groupModel;}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ }}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ }
+
+\end{DoxyCode}

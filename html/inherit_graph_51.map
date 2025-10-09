@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,77,112,102"/>
+<area shape="rect" id="Node000001" href="$classchatprotocol_1_1Messageservice_1_1Service.html" title=" " alt="" coords="160,5,376,45"/>
+<area shape="poly" id="edge48_Node000000_Node000001" title=" " alt="" coords="112,70,159,55,198,43,200,48,161,60,113,75"/>
+<area shape="rect" id="Node000003" href="$classchatprotocol_1_1Relationservice_1_1Service.html" title=" " alt="" coords="162,69,374,109"/>
+<area shape="poly" id="edge50_Node000000_Node000003" title=" " alt="" coords="126,87,162,87,162,92,126,92"/>
+<area shape="rect" id="Node000005" href="$classchatprotocol_1_1Userservice_1_1Service.html" title=" " alt="" coords="174,133,362,173"/>
+<area shape="poly" id="edge52_Node000000_Node000005" title=" " alt="" coords="113,104,161,119,200,131,198,136,159,124,112,109"/>
+<area shape="rect" id="Node000002" href="$classMessageServiceImpl.html" title=" " alt="" coords="424,13,581,38"/>
+<area shape="poly" id="edge49_Node000001_Node000002" title=" " alt="" coords="390,23,424,23,424,28,390,28"/>
+<area shape="rect" id="Node000004" href="$classRelationServiceImpl.html" title=" " alt="" coords="426,77,579,102"/>
+<area shape="poly" id="edge51_Node000003_Node000004" title=" " alt="" coords="388,87,426,87,426,92,388,92"/>
+<area shape="rect" id="Node000006" href="$classUserServiceImpl.html" title=" " alt="" coords="438,141,567,166"/>
+<area shape="poly" id="edge53_Node000005_Node000006" title=" " alt="" coords="376,151,438,151,438,156,376,156"/>
+</map>

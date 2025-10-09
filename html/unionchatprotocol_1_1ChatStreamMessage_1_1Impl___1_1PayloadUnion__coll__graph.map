@@ -1,0 +1,14 @@
+<map id="chatprotocol::ChatStreamMessage::Impl_::PayloadUnion" name="chatprotocol::ChatStreamMessage::Impl_::PayloadUnion">
+<area shape="rect" id="Node000001" title=" " alt="" coords="302,1200,539,1309"/>
+<area shape="rect" id="Node000002" href="$classchatprotocol_1_1OneChatMessage.html" title=" " alt="" coords="154,336,415,1123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="389,1122,405,1183,400,1185,384,1123"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="287,92,461,172"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="369,186,346,336,341,335,363,185"/>
+<area shape="rect" id="Node000005" href="$classchatprotocol_1_1GroupChatMessage.html" title=" " alt="" coords="439,321,674,1137"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="393,185,442,345,437,347,387,186"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,5,263,259"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="168,258,184,319,179,321,163,259"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="501,1138,486,1177,481,1187,476,1185,481,1175,496,1136"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="485,5,743,259"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="605,259,600,305,595,304,599,258"/>
+</map>

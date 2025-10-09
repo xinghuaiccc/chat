@@ -1,0 +1,35 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,399,187,439"/>
+<area shape="rect" id="Node000001" href="$classchatprotocol_1_1AddFriendRequest.html" title=" " alt="" coords="239,5,469,31"/>
+<area shape="poly" id="edge54_Node000000_Node000001" title=" " alt="" coords="96,385,105,313,127,219,144,170,167,122,197,78,233,40,250,29,253,33,236,44,201,81,172,125,149,172,132,221,110,314,102,386"/>
+<area shape="rect" id="Node000002" href="$classchatprotocol_1_1AddGroupRequest.html" title=" " alt="" coords="240,55,468,80"/>
+<area shape="poly" id="edge55_Node000000_Node000002" title=" " alt="" coords="99,385,111,322,134,242,152,200,174,160,201,123,233,91,254,78,256,82,236,95,205,126,178,163,157,203,139,244,116,323,104,386"/>
+<area shape="rect" id="Node000003" href="$classchatprotocol_1_1ChatStreamMessage.html" title=" " alt="" coords="260,105,448,145"/>
+<area shape="poly" id="edge56_Node000000_Node000003" title=" " alt="" coords="103,385,119,334,145,272,183,209,206,180,233,155,258,140,261,144,236,159,210,183,187,212,150,274,124,336,108,387"/>
+<area shape="rect" id="Node000004" href="$classchatprotocol_1_1CreateGroupRequest.html" title=" " alt="" coords="257,169,451,209"/>
+<area shape="poly" id="edge57_Node000000_Node000004" title=" " alt="" coords="109,385,128,346,156,301,191,257,233,218,256,206,259,210,236,223,195,260,160,304,133,349,114,387"/>
+<area shape="rect" id="Node000005" href="$classchatprotocol_1_1Envelope.html" title=" " alt="" coords="269,233,439,259"/>
+<area shape="poly" id="edge58_Node000000_Node000005" title=" " alt="" coords="115,386,164,325,196,294,233,268,267,254,269,259,236,272,200,298,168,329,119,389"/>
+<area shape="rect" id="Node000006" href="$classchatprotocol_1_1GroupChatMessage.html" title=" " alt="" coords="235,283,473,308"/>
+<area shape="poly" id="edge59_Node000000_Node000006" title=" " alt="" coords="127,388,175,351,234,317,267,306,268,311,236,322,178,355,131,392"/>
+<area shape="rect" id="Node000007" href="$classchatprotocol_1_1GroupInfo.html" title=" " alt="" coords="267,332,441,357"/>
+<area shape="poly" id="edge60_Node000000_Node000007" title=" " alt="" coords="158,392,234,366,280,355,282,360,235,371,160,397"/>
+<area shape="rect" id="Node000008" href="$classchatprotocol_1_1GroupUserInfo.html" title=" " alt="" coords="251,381,457,407"/>
+<area shape="poly" id="edge61_Node000000_Node000008" title=" " alt="" coords="200,406,251,401,251,407,201,412"/>
+<area shape="rect" id="Node000009" href="$classchatprotocol_1_1LoginRequest.html" title=" " alt="" coords="255,431,453,456"/>
+<area shape="poly" id="edge62_Node000000_Node000009" title=" " alt="" coords="201,426,255,431,254,437,200,432"/>
+<area shape="rect" id="Node000010" href="$classchatprotocol_1_1LoginResponse.html" title=" " alt="" coords="249,480,459,505"/>
+<area shape="poly" id="edge63_Node000000_Node000010" title=" " alt="" coords="163,441,235,465,287,477,286,482,234,470,162,447"/>
+<area shape="rect" id="Node000011" href="$classchatprotocol_1_1LogoutRequest.html" title=" " alt="" coords="250,529,458,555"/>
+<area shape="poly" id="edge64_Node000000_Node000011" title=" " alt="" coords="132,447,179,482,236,514,273,527,271,532,234,519,176,487,129,451"/>
+<area shape="rect" id="Node000012" href="$classchatprotocol_1_1OneChatMessage.html" title=" " alt="" coords="241,579,467,604"/>
+<area shape="poly" id="edge65_Node000000_Node000012" title=" " alt="" coords="120,449,168,509,200,539,236,564,265,576,263,581,233,568,197,543,164,512,116,452"/>
+<area shape="rect" id="Node000013" href="$classchatprotocol_1_1RegisterRequest.html" title=" " alt="" coords="245,628,463,653"/>
+<area shape="poly" id="edge66_Node000000_Node000013" title=" " alt="" coords="113,451,133,490,160,534,194,577,236,613,261,625,259,630,233,618,190,581,155,537,128,492,109,454"/>
+<area shape="rect" id="Node000014" href="$classchatprotocol_1_1RegisterResponse.html" title=" " alt="" coords="240,677,468,703"/>
+<area shape="poly" id="edge67_Node000000_Node000014" title=" " alt="" coords="109,452,125,500,152,557,188,615,211,640,236,662,259,675,256,680,233,667,207,644,184,618,147,560,120,502,104,454"/>
+<area shape="rect" id="Node000015" href="$classchatprotocol_1_1Response.html" title=" " alt="" coords="267,727,441,752"/>
+<area shape="poly" id="edge68_Node000000_Node000015" title=" " alt="" coords="106,452,119,510,144,580,161,617,182,652,207,684,236,712,268,728,265,733,233,716,203,688,178,655,157,619,139,582,114,511,100,454"/>
+<area shape="rect" id="Node000016" href="$classchatprotocol_1_1UserInfo.html" title=" " alt="" coords="271,776,437,801"/>
+<area shape="poly" id="edge69_Node000000_Node000016" title=" " alt="" coords="103,452,114,518,137,603,154,646,176,689,204,728,236,761,253,772,271,779,269,784,250,777,233,765,199,731,172,691,149,649,132,604,109,520,98,453"/>
+</map>

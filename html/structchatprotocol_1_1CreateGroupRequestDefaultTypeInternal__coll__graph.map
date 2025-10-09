@@ -1,0 +1,9 @@
+<map id="chatprotocol::CreateGroupRequestDefaultTypeInternal" name="chatprotocol::CreateGroupRequestDefaultTypeInternal">
+<area shape="rect" id="Node000001" title=" " alt="" coords="98,1233,321,1407"/>
+<area shape="rect" id="Node000002" href="$classchatprotocol_1_1CreateGroupRequest.html" title=" " alt="" coords="83,296,336,1171"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,1171,212,1217,207,1217,207,1171"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,79,179,159"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="105,172,128,295,123,296,99,173"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="203,5,453,233"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="309,234,300,280,295,279,303,233"/>
+</map>

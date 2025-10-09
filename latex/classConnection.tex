@@ -1,0 +1,39 @@
+\doxysection{Connection Class Reference}
+\hypertarget{classConnection}{}\label{classConnection}\index{Connection@{Connection}}
+
+
+Collaboration diagram for Connection\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=251pt]{classConnection__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classConnection_a9b9830eea8f036c5a6869e655aade30e}\label{classConnection_a9b9830eea8f036c5a6869e655aade30e} 
+bool {\bfseries connect} (string ip, unsigned short port, string user, string password, string dbname)
+\item 
+\Hypertarget{classConnection_a446fb869da34203d59e441a2fb07bb60}\label{classConnection_a446fb869da34203d59e441a2fb07bb60} 
+bool {\bfseries update} (string sql)
+\item 
+\Hypertarget{classConnection_a160644619839a0e19f39b60289e1317a}\label{classConnection_a160644619839a0e19f39b60289e1317a} 
+MYSQL\+\_\+\+RES \texorpdfstring{$\ast$}{*} {\bfseries query} (string sql)
+\item 
+\Hypertarget{classConnection_a058de22ff6fc13bdd601c29ccddc2007}\label{classConnection_a058de22ff6fc13bdd601c29ccddc2007} 
+MYSQL \texorpdfstring{$\ast$}{*} {\bfseries get\+Connection} ()
+\item 
+\Hypertarget{classConnection_ac97185cfd359d0e5c743da2eab2723b3}\label{classConnection_ac97185cfd359d0e5c743da2eab2723b3} 
+void {\bfseries refresh\+Alive\+Time} ()
+\item 
+\Hypertarget{classConnection_aae1381e81a9f3df311b6288d1beeae7a}\label{classConnection_aae1381e81a9f3df311b6288d1beeae7a} 
+clock\+\_\+t {\bfseries get\+Alivee\+Time} () const
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include\+\_\+split\+\_\+grpc/server/dbpool/connection.\+h\item 
+src\+\_\+split\+\_\+grpc/common\+\_\+libs/dbpool/connection.\+cpp\end{DoxyCompactItemize}

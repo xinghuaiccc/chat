@@ -1,0 +1,76 @@
+\doxysection{thread\+\_\+safe\+\_\+queue.\+hpp}
+\hypertarget{thread__safe__queue_8hpp_source}{}\label{thread__safe__queue_8hpp_source}\index{include\_split\_grpc/server/redis/thread\_safe\_queue.hpp@{include\_split\_grpc/server/redis/thread\_safe\_queue.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ THREADSAFE\_QUEUE\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ THREADSAFE\_QUEUE\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <mutex>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <condition\_variable>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <utility>}\ \textcolor{comment}{//\ for\ std::move}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00018\ \ \ \ \ \mbox{\hyperlink{classThreadSafeQueue}{\string~ThreadSafeQueue}}()\ =\ \textcolor{keywordflow}{default};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ 禁止拷贝和赋值，因为队列状态（mutex,\ cond\_var）不应被复制}}
+\DoxyCodeLine{00021\ \ \ \ \ \mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}\&\ operator=(\textcolor{keyword}{const}\ \mbox{\hyperlink{classThreadSafeQueue}{ThreadSafeQueue}}\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classThreadSafeQueue_a3577c6ce241a6d20895ca7c53e19159c}{push}}(T\ value)\ \{}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 使用\ std::lock\_guard\ 自动管理锁的生命周期}}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(mutex\_);}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 使用\ std::move\ 提高效率，特别是对于复杂对象}}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ queue\_.push(std::move(value));}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 通知一个正在等待的线程，队列中已有新元素}}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ cond\_.notify\_one();}
+\DoxyCodeLine{00037\ \ \ \ \ \}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00046\ \ \ \ \ T\ \mbox{\hyperlink{classThreadSafeQueue_a253f89e71a648e192336bd3ab35840f6}{pop}}()\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 使用\ std::unique\_lock，因为它需要与\ condition\_variable\ 配合使用}}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ std::unique\_lock<std::mutex>\ lock(mutex\_);}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 等待条件：队列不为空。}}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ wait\ 会原子地释放锁并阻塞线程。当被唤醒时，它会重新获取锁并检查条件。}}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ cond\_.wait(lock,\ [\textcolor{keyword}{this}]\ \{\ \textcolor{keywordflow}{return}\ !queue\_.empty();\ \});}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 移动元素以提高效率}}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ T\ value\ =\ std::move(queue\_.front());}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ queue\_.pop();}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ value;}
+\DoxyCodeLine{00058\ \ \ \ \ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classThreadSafeQueue_abf67a1a035955b64189c2ae3ae8d8ef9}{try\_pop}}(T\&\ value)\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(mutex\_);}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (queue\_.empty())\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ value\ =\ std::move(queue\_.front());}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ queue\_.pop();}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classThreadSafeQueue_a58b5532baa6110071f697ad1f9bfbf58}{empty}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ std::lock\_guard<std::mutex>\ lock(mutex\_);}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ queue\_.empty();}
+\DoxyCodeLine{00092\ \ \ \ \ \}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classThreadSafeQueue_a76e77a106d831a53328aa2a3cab9f619}{notify\_all}}()\ \{}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ cond\_.notify\_all();}
+\DoxyCodeLine{00100\ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ 使用\ mutable\ 关键字，以便在\ const\ 成员函数\ empty()\ 中也能锁住互斥量}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keyword}{mutable}\ std::mutex\ mutex\_;}
+\DoxyCodeLine{00105\ \ \ \ \ std::queue<T>\ queue\_;}
+\DoxyCodeLine{00106\ \ \ \ \ std::condition\_variable\ cond\_;}
+\DoxyCodeLine{00107\ \};}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ THREADSAFE\_QUEUE\_HPP}}
+
+\end{DoxyCode}

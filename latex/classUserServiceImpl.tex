@@ -1,0 +1,49 @@
+\doxysection{User\+Service\+Impl Class Reference}
+\hypertarget{classUserServiceImpl}{}\label{classUserServiceImpl}\index{UserServiceImpl@{UserServiceImpl}}
+
+
+Inheritance diagram for User\+Service\+Impl\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classUserServiceImpl__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for User\+Service\+Impl\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=550pt]{classUserServiceImpl__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classUserServiceImpl_a75b56b784287a7ca4059d987d07e4a01}\label{classUserServiceImpl_a75b56b784287a7ca4059d987d07e4a01} 
+Status {\bfseries login} (Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{Login\+Request}} \texorpdfstring{$\ast$}{*}request, \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{Login\+Response}} \texorpdfstring{$\ast$}{*}response) override
+\item 
+\Hypertarget{classUserServiceImpl_acb6d0454e245d543f4f67690f05eb69d}\label{classUserServiceImpl_acb6d0454e245d543f4f67690f05eb69d} 
+Status {\bfseries reg} (Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{Register\+Request}} \texorpdfstring{$\ast$}{*}request, \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{Register\+Response}} \texorpdfstring{$\ast$}{*}response) override
+\item 
+\Hypertarget{classUserServiceImpl_a5362d5d50e7d82ec8663ab8bbde6ed63}\label{classUserServiceImpl_a5362d5d50e7d82ec8663ab8bbde6ed63} 
+Status {\bfseries Logout} (Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{Logout\+Request}} \texorpdfstring{$\ast$}{*}request, google\+::protobuf\+::\+Empty \texorpdfstring{$\ast$}{*}response) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classchatprotocol_1_1Userservice_1_1Service}{chatprotocol\+::\+Userservice\+::\+Service}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \+::grpc\+::\+Status {\bfseries login} (\+::grpc\+::\+Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LoginRequest}{\+::chatprotocol\+::\+Login\+Request}} \texorpdfstring{$\ast$}{*}request, \mbox{\hyperlink{classchatprotocol_1_1LoginResponse}{\+::chatprotocol\+::\+Login\+Response}} \texorpdfstring{$\ast$}{*}response)
+\item 
+virtual \+::grpc\+::\+Status {\bfseries reg} (\+::grpc\+::\+Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1RegisterRequest}{\+::chatprotocol\+::\+Register\+Request}} \texorpdfstring{$\ast$}{*}request, \mbox{\hyperlink{classchatprotocol_1_1RegisterResponse}{\+::chatprotocol\+::\+Register\+Response}} \texorpdfstring{$\ast$}{*}response)
+\item 
+virtual \+::grpc\+::\+Status {\bfseries Logout} (\+::grpc\+::\+Server\+Context \texorpdfstring{$\ast$}{*}context, const \mbox{\hyperlink{classchatprotocol_1_1LogoutRequest}{\+::chatprotocol\+::\+Logout\+Request}} \texorpdfstring{$\ast$}{*}request, \+::google\+::protobuf\+::\+Empty \texorpdfstring{$\ast$}{*}response)
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include\+\_\+split\+\_\+grpc/server/userservice.\+hpp\item 
+src\+\_\+split\+\_\+grpc/server/userservice/userservice.\+cpp\end{DoxyCompactItemize}

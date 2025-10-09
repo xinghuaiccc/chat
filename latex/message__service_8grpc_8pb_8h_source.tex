@@ -1,0 +1,233 @@
+\doxysection{message\+\_\+service.\+grpc.\+pb.\+h}
+\hypertarget{message__service_8grpc_8pb_8h_source}{}\label{message__service_8grpc_8pb_8h_source}\index{src\_split\_grpc/protobuf/message\_service.grpc.pb.h@{src\_split\_grpc/protobuf/message\_service.grpc.pb.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{//\ Generated\ by\ the\ gRPC\ C++\ plugin.}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ If\ you\ make\ any\ local\ change,\ they\ will\ be\ lost.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ source:\ message\_service.proto}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#ifndef\ GRPC\_message\_5fservice\_2eproto\_\_INCLUDED}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ GRPC\_message\_5fservice\_2eproto\_\_INCLUDED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}message\_service.pb.h"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <grpcpp/generic/async\_generic\_service.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <grpcpp/support/async\_stream.h>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <grpcpp/support/async\_unary\_call.h>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <grpcpp/support/client\_callback.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <grpcpp/client\_context.h>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <grpcpp/completion\_queue.h>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <grpcpp/support/message\_allocator.h>}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ <grpcpp/support/method\_handler.h>}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/proto\_utils.h>}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/rpc\_method.h>}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ <grpcpp/support/server\_callback.h>}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/server\_callback\_handlers.h>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <grpcpp/server\_context.h>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <grpcpp/impl/service\_type.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <grpcpp/support/status.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <grpcpp/support/stub\_options.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <grpcpp/support/sync\_stream.h>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{namespace\ }chatprotocol\ \{}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ rpc核心,\ 服务定义}}
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice}{Messageservice}}\ final\ \{}
+\DoxyCodeLine{00032\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00033\ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keywordtype}{char}\ \textcolor{keyword}{const}*\ service\_full\_name()\ \{}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}chatprotocol.Messageservice"{}};}
+\DoxyCodeLine{00035\ \ \ \}}
+\DoxyCodeLine{00036\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface}{StubInterface}}\ \{}
+\DoxyCodeLine{00037\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface}{\string~StubInterface}}()\ \{\}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ 使用双向流\ (推荐的最佳实践)\ \ 一对一聊天与群聊}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ 这个\ RPC\ 方法一旦建立，就会形成一个持久的双向通信管道。}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ 客户端和服务端都可以随时向这个管道写入\ ChatMessage，实现真正的实时收发。}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ 它能同时处理私聊和群聊消息。}}
+\DoxyCodeLine{00043\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ ChatStream(::grpc::ClientContext*\ context)\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(ChatStreamRaw(context));}
+\DoxyCodeLine{00045\ \ \ \ \ \}}
+\DoxyCodeLine{00046\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ AsyncChatStream(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq,\ \textcolor{keywordtype}{void}*\ tag)\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(AsyncChatStreamRaw(context,\ cq,\ tag));}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ PrepareAsyncChatStream(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(PrepareAsyncChatStreamRaw(context,\ cq));}
+\DoxyCodeLine{00051\ \ \ \ \ \}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface_1_1async__interface}{async\_interface}}\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface_1_1async__interface}{\string~async\_interface}}()\ \{\}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \textcolor{comment}{//\ 使用双向流\ (推荐的最佳实践)\ \ 一对一聊天与群聊}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \textcolor{comment}{//\ 这个\ RPC\ 方法一旦建立，就会形成一个持久的双向通信管道。}}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \textcolor{comment}{//\ 客户端和服务端都可以随时向这个管道写入\ ChatMessage，实现真正的实时收发。}}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \textcolor{comment}{//\ 它能同时处理私聊和群聊消息。}}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ ChatStream(::grpc::ClientContext*\ context,\ ::grpc::ClientBidiReactor<\ ::chatprotocol::ChatStreamMessage,::chatprotocol::ChatStreamMessage>*\ reactor)\ =\ 0;}
+\DoxyCodeLine{00060\ \ \ \ \ \};}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface_1_1async__interface}{async\_interface}}\ experimental\_async\_interface;}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface_1_1async__interface}{async\_interface}}*\ async()\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keyword}{class\ }async\_interface*\ experimental\_async()\ \{\ \textcolor{keywordflow}{return}\ async();\ \}}
+\DoxyCodeLine{00064\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00065\ \ \ \ \ virtual\ ::grpc::ClientReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ ChatStreamRaw(::grpc::ClientContext*\ context)\ =\ 0;}
+\DoxyCodeLine{00066\ \ \ \ \ virtual\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ AsyncChatStreamRaw(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq,\ \textcolor{keywordtype}{void}*\ tag)\ =\ 0;}
+\DoxyCodeLine{00067\ \ \ \ \ virtual\ ::grpc::ClientAsyncReaderWriterInterface<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ PrepareAsyncChatStreamRaw(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq)\ =\ 0;}
+\DoxyCodeLine{00068\ \ \ \};}
+\DoxyCodeLine{00069\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}\ final\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface}{StubInterface}}\ \{}
+\DoxyCodeLine{00070\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00071\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}(\textcolor{keyword}{const}\ std::shared\_ptr<\ ::grpc::ChannelInterface>\&\ channel,\ const\ ::grpc::StubOptions\&\ options\ =\ ::grpc::StubOptions());}
+\DoxyCodeLine{00072\ \ \ \ \ std::unique\_ptr<\ ::grpc::ClientReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ ChatStream(::grpc::ClientContext*\ context)\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(ChatStreamRaw(context));}
+\DoxyCodeLine{00074\ \ \ \ \ \}}
+\DoxyCodeLine{00075\ \ \ \ \ std::unique\_ptr<\ \ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ AsyncChatStream(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq,\ \textcolor{keywordtype}{void}*\ tag)\ \{}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(AsyncChatStreamRaw(context,\ cq,\ tag));}
+\DoxyCodeLine{00077\ \ \ \ \ \}}
+\DoxyCodeLine{00078\ \ \ \ \ std::unique\_ptr<\ \ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>\ PrepareAsyncChatStream(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq)\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ std::unique\_ptr<\ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>>(PrepareAsyncChatStreamRaw(context,\ cq));}
+\DoxyCodeLine{00080\ \ \ \ \ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub_1_1async}{async}}\ final\ :}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface_1_1async__interface}{StubInterface::async\_interface}}\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ ChatStream(::grpc::ClientContext*\ context,\ ::grpc::ClientBidiReactor<\ ::chatprotocol::ChatStreamMessage,::chatprotocol::ChatStreamMessage>*\ reactor)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00085\ \ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}};}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub_1_1async}{async}}(\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}*\ stub):\ stub\_(stub)\ \{\ \}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}*\ stub()\ \{\ \textcolor{keywordflow}{return}\ stub\_;\ \}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}*\ stub\_;}
+\DoxyCodeLine{00090\ \ \ \ \ \};}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub_1_1async}{async}}*\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub_1_1async}{async}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \&async\_stub\_;\ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00094\ \ \ \ \ std::shared\_ptr<\ ::grpc::ChannelInterface>\ channel\_;}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keyword}{class\ }async\ async\_stub\_\{\textcolor{keyword}{this}\};}
+\DoxyCodeLine{00096\ \ \ \ \ ::grpc::ClientReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ ChatStreamRaw(::grpc::ClientContext*\ context)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00097\ \ \ \ \ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ AsyncChatStreamRaw(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq,\ \textcolor{keywordtype}{void}*\ tag)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00098\ \ \ \ \ ::grpc::ClientAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ PrepareAsyncChatStreamRaw(::grpc::ClientContext*\ context,\ ::grpc::CompletionQueue*\ cq)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00099\ \ \ \ \ const\ ::grpc::internal::RpcMethod\ rpcmethod\_ChatStream\_;}
+\DoxyCodeLine{00100\ \ \ \};}
+\DoxyCodeLine{00101\ \ \ \textcolor{keyword}{static}\ std::unique\_ptr<Stub>\ NewStub(\textcolor{keyword}{const}\ std::shared\_ptr<\ ::grpc::ChannelInterface>\&\ channel,\ const\ ::grpc::StubOptions\&\ options\ =\ ::grpc::StubOptions());}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}\ :\ \textcolor{keyword}{public}\ ::grpc::Service\ \{}
+\DoxyCodeLine{00104\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}();}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{\string~Service}}();}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ 使用双向流\ (推荐的最佳实践)\ \ 一对一聊天与群聊}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ 这个\ RPC\ 方法一旦建立，就会形成一个持久的双向通信管道。}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ 客户端和服务端都可以随时向这个管道写入\ ChatMessage，实现真正的实时收发。}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{//\ 它能同时处理私聊和群聊消息。}}
+\DoxyCodeLine{00111\ \ \ \ \ virtual\ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ context,\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ stream);}
+\DoxyCodeLine{00112\ \ \ \};}
+\DoxyCodeLine{00113\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00114\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{WithAsyncMethod\_ChatStream}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00115\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00117\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00118\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{WithAsyncMethod\_ChatStream}}()\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ ::grpc::Service::MarkMethodAsync(0);}
+\DoxyCodeLine{00120\ \ \ \ \ \}}
+\DoxyCodeLine{00121\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{\string~WithAsyncMethod\_ChatStream}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00123\ \ \ \ \ \}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00125\ \ \ \ \ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ \textcolor{comment}{/*stream*/})\textcolor{keyword}{\ \ override\ }\{}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00128\ \ \ \ \ \}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestChatStream(::grpc::ServerContext*\ context,\ ::grpc::ServerAsyncReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ stream,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00130\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncBidiStreaming(0,\ context,\ stream,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00131\ \ \ \ \ \}}
+\DoxyCodeLine{00132\ \ \ \};}
+\DoxyCodeLine{00133\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{WithAsyncMethod\_ChatStream<Service\ >}}\ AsyncService;}
+\DoxyCodeLine{00134\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00135\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{WithCallbackMethod\_ChatStream}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00136\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00138\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{WithCallbackMethod\_ChatStream}}()\ \{}
+\DoxyCodeLine{00140\ \ \ \ \ \ \ ::grpc::Service::MarkMethodCallback(0,}
+\DoxyCodeLine{00141\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackBidiHandler<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>(}
+\DoxyCodeLine{00142\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00143\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context)\ \{\ \textcolor{keywordflow}{return}\ this-\/>ChatStream(context);\ \}));}
+\DoxyCodeLine{00144\ \ \ \ \ \}}
+\DoxyCodeLine{00145\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{\string~WithCallbackMethod\_ChatStream}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00146\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00147\ \ \ \ \ \}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00149\ \ \ \ \ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ \textcolor{comment}{/*stream*/})\textcolor{keyword}{\ \ override\ }\{}
+\DoxyCodeLine{00150\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00152\ \ \ \ \ \}}
+\DoxyCodeLine{00153\ \ \ \ \ virtual\ ::grpc::ServerBidiReactor<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ ChatStream(}
+\DoxyCodeLine{00154\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/})}
+\DoxyCodeLine{00155\ \ \ \ \ \ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00156\ \ \ \};}
+\DoxyCodeLine{00157\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{WithCallbackMethod\_ChatStream<Service\ >}}\ CallbackService;}
+\DoxyCodeLine{00158\ \ \ \textcolor{keyword}{typedef}\ CallbackService\ ExperimentalCallbackService;}
+\DoxyCodeLine{00159\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00160\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithGenericMethod__ChatStream}{WithGenericMethod\_ChatStream}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00161\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00163\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00164\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithGenericMethod__ChatStream}{WithGenericMethod\_ChatStream}}()\ \{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ ::grpc::Service::MarkMethodGeneric(0);}
+\DoxyCodeLine{00166\ \ \ \ \ \}}
+\DoxyCodeLine{00167\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithGenericMethod__ChatStream}{\string~WithGenericMethod\_ChatStream}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00169\ \ \ \ \ \}}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00171\ \ \ \ \ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ \textcolor{comment}{/*stream*/})\textcolor{keyword}{\ \ override\ }\{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00174\ \ \ \ \ \}}
+\DoxyCodeLine{00175\ \ \ \};}
+\DoxyCodeLine{00176\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00177\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawMethod__ChatStream}{WithRawMethod\_ChatStream}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00178\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00180\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00181\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawMethod__ChatStream}{WithRawMethod\_ChatStream}}()\ \{}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRaw(0);}
+\DoxyCodeLine{00183\ \ \ \ \ \}}
+\DoxyCodeLine{00184\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawMethod__ChatStream}{\string~WithRawMethod\_ChatStream}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00186\ \ \ \ \ \}}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00188\ \ \ \ \ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ \textcolor{comment}{/*stream*/})\textcolor{keyword}{\ \ override\ }\{}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00191\ \ \ \ \ \}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{keywordtype}{void}\ RequestChatStream(::grpc::ServerContext*\ context,\ ::grpc::ServerAsyncReaderWriter<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>*\ stream,\ ::grpc::CompletionQueue*\ new\_call\_cq,\ ::grpc::ServerCompletionQueue*\ notification\_cq,\ \textcolor{keywordtype}{void}\ *tag)\ \{}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ ::grpc::Service::RequestAsyncBidiStreaming(0,\ context,\ stream,\ new\_call\_cq,\ notification\_cq,\ tag);}
+\DoxyCodeLine{00194\ \ \ \ \ \}}
+\DoxyCodeLine{00195\ \ \ \};}
+\DoxyCodeLine{00196\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ BaseClass>}
+\DoxyCodeLine{00197\ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawCallbackMethod__ChatStream}{WithRawCallbackMethod\_ChatStream}}\ :\ \textcolor{keyword}{public}\ BaseClass\ \{}
+\DoxyCodeLine{00198\ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{void}\ BaseClassMustBeDerivedFromService(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}*\ \textcolor{comment}{/*service*/})\ \{\}}
+\DoxyCodeLine{00200\ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00201\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawCallbackMethod__ChatStream}{WithRawCallbackMethod\_ChatStream}}()\ \{}
+\DoxyCodeLine{00202\ \ \ \ \ \ \ ::grpc::Service::MarkMethodRawCallback(0,}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \ \ new\ ::grpc::internal::CallbackBidiHandler<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>(}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this}](}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ context)\ \{\ \textcolor{keywordflow}{return}\ this-\/>ChatStream(context);\ \}));}
+\DoxyCodeLine{00206\ \ \ \ \ \}}
+\DoxyCodeLine{00207\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawCallbackMethod__ChatStream}{\string~WithRawCallbackMethod\_ChatStream}}()\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ BaseClassMustBeDerivedFromService(\textcolor{keyword}{this});}
+\DoxyCodeLine{00209\ \ \ \ \ \}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{comment}{//\ disable\ synchronous\ version\ of\ this\ method}}
+\DoxyCodeLine{00211\ \ \ \ \ ::grpc::Status\ ChatStream(::grpc::ServerContext*\ \textcolor{comment}{/*context*/},\ ::grpc::ServerReaderWriter<\ ::chatprotocol::ChatStreamMessage,\ ::chatprotocol::ChatStreamMessage>*\ \textcolor{comment}{/*stream*/})\textcolor{keyword}{\ \ override\ }\{}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ abort();}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ return\ ::grpc::Status(::grpc::StatusCode::UNIMPLEMENTED,\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00214\ \ \ \ \ \}}
+\DoxyCodeLine{00215\ \ \ \ \ virtual\ ::grpc::ServerBidiReactor<\ ::grpc::ByteBuffer,\ ::grpc::ByteBuffer>*\ ChatStream(}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ ::grpc::CallbackServerContext*\ \textcolor{comment}{/*context*/})}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};\ \}}
+\DoxyCodeLine{00218\ \ \ \};}
+\DoxyCodeLine{00219\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{StreamedUnaryService}};}
+\DoxyCodeLine{00220\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{SplitStreamedService}};}
+\DoxyCodeLine{00221\ \ \ \textcolor{keyword}{typedef}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{StreamedService}};}
+\DoxyCodeLine{00222\ \};}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \}\ \ \textcolor{comment}{//\ namespace\ chatprotocol}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ }
+\DoxyCodeLine{00227\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ GRPC\_message\_5fservice\_2eproto\_\_INCLUDED}}
+
+\end{DoxyCode}

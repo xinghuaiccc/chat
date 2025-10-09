@@ -1,0 +1,9 @@
+<map id="chatprotocol::LoginRequestDefaultTypeInternal" name="chatprotocol::LoginRequestDefaultTypeInternal">
+<area shape="rect" id="Node000001" title=" " alt="" coords="80,1081,339,1240"/>
+<area shape="rect" id="Node000002" href="$classchatprotocol_1_1LoginRequest.html" title=" " alt="" coords="89,247,329,1019"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,1019,212,1065,207,1065,207,1019"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,55,179,135"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="106,148,128,246,122,247,101,149"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="203,5,453,184"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="311,185,301,231,296,230,306,184"/>
+</map>

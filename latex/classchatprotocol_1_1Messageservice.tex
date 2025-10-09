@@ -1,0 +1,67 @@
+\doxysection{chatprotocol\+::Messageservice Class Reference}
+\hypertarget{classchatprotocol_1_1Messageservice}{}\label{classchatprotocol_1_1Messageservice}\index{chatprotocol::Messageservice@{chatprotocol::Messageservice}}
+
+
+Collaboration diagram for chatprotocol\+::Messageservice\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=249pt]{classchatprotocol_1_1Messageservice__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1StubInterface}{Stub\+Interface}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{With\+Async\+Method\+\_\+\+Chat\+Stream}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{With\+Callback\+Method\+\_\+\+Chat\+Stream}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithGenericMethod__ChatStream}{With\+Generic\+Method\+\_\+\+Chat\+Stream}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawCallbackMethod__ChatStream}{With\+Raw\+Callback\+Method\+\_\+\+Chat\+Stream}}
+\item 
+class \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithRawMethod__ChatStream}{With\+Raw\+Method\+\_\+\+Chat\+Stream}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a6f0d348d3ba5137c90931800cda87d95}\label{classchatprotocol_1_1Messageservice_a6f0d348d3ba5137c90931800cda87d95} 
+typedef \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithAsyncMethod__ChatStream}{With\+Async\+Method\+\_\+\+Chat\+Stream}}$<$ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}} $>$ {\bfseries Async\+Service}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_ae91a90aa2023d4f3b694393be57dd610}\label{classchatprotocol_1_1Messageservice_ae91a90aa2023d4f3b694393be57dd610} 
+typedef \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1WithCallbackMethod__ChatStream}{With\+Callback\+Method\+\_\+\+Chat\+Stream}}$<$ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}} $>$ {\bfseries Callback\+Service}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_aa50f40d8e386ebfb7485c8ed9a50bc42}\label{classchatprotocol_1_1Messageservice_aa50f40d8e386ebfb7485c8ed9a50bc42} 
+typedef Callback\+Service {\bfseries Experimental\+Callback\+Service}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a0a22d521074055146e4aab342fabb35b}\label{classchatprotocol_1_1Messageservice_a0a22d521074055146e4aab342fabb35b} 
+typedef \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}} {\bfseries Streamed\+Unary\+Service}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a0d2364819bbb16a1cc2d307435b6404e}\label{classchatprotocol_1_1Messageservice_a0d2364819bbb16a1cc2d307435b6404e} 
+typedef \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}} {\bfseries Split\+Streamed\+Service}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a48aaf0964e35535e6833ab7fbc4224d9}\label{classchatprotocol_1_1Messageservice_a48aaf0964e35535e6833ab7fbc4224d9} 
+typedef \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{Service}} {\bfseries Streamed\+Service}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a953a74b5b1ec06b16bc3d554a82eb436}\label{classchatprotocol_1_1Messageservice_a953a74b5b1ec06b16bc3d554a82eb436} 
+static constexpr char const \texorpdfstring{$\ast$}{*} {\bfseries service\+\_\+full\+\_\+name} ()
+\item 
+\Hypertarget{classchatprotocol_1_1Messageservice_a98bc009ba1f4528c9ccc62f10b97a58c}\label{classchatprotocol_1_1Messageservice_a98bc009ba1f4528c9ccc62f10b97a58c} 
+static std\+::unique\+\_\+ptr$<$ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Stub}{Stub}} $>$ {\bfseries New\+Stub} (const std\+::shared\+\_\+ptr$<$ \+::grpc\+::\+Channel\+Interface $>$ \&channel, const \+::grpc\+::\+Stub\+Options \&options=\+::grpc\+::\+Stub\+Options())
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+src\+\_\+split\+\_\+grpc/protobuf/message\+\_\+service.\+grpc.\+pb.\+h\item 
+src\+\_\+split\+\_\+grpc/protobuf/message\+\_\+service.\+grpc.\+pb.\+cc\end{DoxyCompactItemize}

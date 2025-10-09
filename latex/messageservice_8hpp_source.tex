@@ -1,0 +1,103 @@
+\doxysection{messageservice.\+hpp}
+\hypertarget{messageservice_8hpp_source}{}\label{messageservice_8hpp_source}\index{include\_split\_grpc/server/messageservice.hpp@{include\_split\_grpc/server/messageservice.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MSGSERVICE\_IMPL\_H}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MSGTSERVICE\_IMPL\_H}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <grpcpp/grpcpp.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ 1.\ 包含\ gRPC\ 生成的服务头文件}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}common.grpc.pb.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}message\_service.grpc.pb.h"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ 2.\ 包含所有的业务\ model\ 头文件}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <unordered\_map>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <functional>}}
+\DoxyCodeLine{00016\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}usermodel.hpp"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}offlinemessagemodel.hpp"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}friendmodel.hpp"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}groupmodel.hpp"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}redis.hpp"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ 使用\ gRPC\ 和\ 定义的\ protobuf\ 的命名空间}}
+\DoxyCodeLine{00025\ \textcolor{keyword}{using\ }grpc::ServerContext;}
+\DoxyCodeLine{00026\ \textcolor{keyword}{using\ }grpc::ServerReaderWriter;}
+\DoxyCodeLine{00027\ \textcolor{keyword}{using\ }grpc::Status;}
+\DoxyCodeLine{00028\ \textcolor{keyword}{using\ namespace\ }chatprotocol;}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ 关于rpc双向流的部分}}
+\DoxyCodeLine{00032\ \textcolor{keyword}{using\ }UserStream\ =\ ServerReaderWriter<ChatStreamMessage,\ ChatStreamMessage>;}
+\DoxyCodeLine{00033\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structUserSession}{UserSession}}}
+\DoxyCodeLine{00034\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ UserStream*\ stream;}
+\DoxyCodeLine{00036\ \ \ \ \ ServerContext*\ context;}
+\DoxyCodeLine{00037\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ 3.\ 定义服务实现类}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ 必须\ 'public'\ 继承自\ gRPC\ 生成的\ Chatservice::Service}}
+\DoxyCodeLine{00041\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMessageServiceImpl}{MessageServiceImpl}}\ final\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classchatprotocol_1_1Messageservice_1_1Service}{chatprotocol::Messageservice::Service}}}
+\DoxyCodeLine{00042\ \{}
+\DoxyCodeLine{00043\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ 构造函数，可以在这里初始化\ model\ 对象}}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{classMessageServiceImpl}{MessageServiceImpl}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ 实现核心的双向流\ RPC}}
+\DoxyCodeLine{00049\ \ \ \ \ Status\ ChatStream(ServerContext*\ context,\ UserStream*\ stream)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ 服务器异常退出处理,\ 重置用户状态函数}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ reset();}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ 5.\ 将旧\ ChatService\ 中的业务\ model\ 作为成员变量}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ \ \ \ 这样\ gRPC\ 方法就可以调用它们来处理业务}}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ //\ 存储消息id\ 和\ 其对应的\ 业务处理方法}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ unordered\_map<int,\ MsgHandler>\ \_msghandlermap;\ //\ \#4}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ 注册业务测试}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ 数据操作类对象}}
+\DoxyCodeLine{00064\ \ \ \ \ \mbox{\hyperlink{classUserModel}{UserModel}}\ \_usermodel;}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ //定义互斥锁,\ 保证\_userConnMap安全}}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{//\ mutex\ \_connMutex;}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ //存储在线用户的\ 连接信息}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ unordered\_map<int,\ TcpConnectionPtr>\ \_userConnMap;\ //\ 只有登录成功了,\ 才会存储}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ 离线消息操作对象}}
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{classOfflineMessageModel}{OfflineMessageModel}}\ \_offlineMsg;}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ 处理群组业务}}
+\DoxyCodeLine{00077\ \ \ \ \ \mbox{\hyperlink{classGroupModel}{GroupModel}}\ \_groupModel;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ //\ 定义redis对象}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ Redis\ \_redis;}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ 保护\_user\_streams\ 的互斥锁}}
+\DoxyCodeLine{00083\ \ \ \ \ std::mutex\ \_sessions\_mutex;}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{comment}{//\ 新的“路由表”：从\ user\_id\ 映射到该用户的\ gRPC\ stream\ 指针+context上下文}}
+\DoxyCodeLine{00085\ \ \ \ \ std::unordered\_map<int,\ UserSession>\ \_user\_sessions;}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ 3.\ 辅助方法的声明\ -\/-\/-\/}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ 根据用户id\ 获取用户的\ gRPC\ stream\ 指针}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ addUserSession(\textcolor{keywordtype}{int}\ user\_id,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structUserSession}{UserSession}}\&\ session);}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ removeUserSession(\textcolor{keywordtype}{int}\ user\_id);}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ sendMessageToUser(\textcolor{keywordtype}{int}\ user\_id,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1ChatStreamMessage}{ChatStreamMessage}}\&\ msg);}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ 增加一个专门用于取消会话的方法-\/-\/-\/-\/客户端正常注销时调用}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ cancelUserSession(\textcolor{keywordtype}{int}\ user\_id);}
+\DoxyCodeLine{00094\ \};}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

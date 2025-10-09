@@ -1,0 +1,19 @@
+<map id="chatprotocol::ChatStreamMessage" name="chatprotocol::ChatStreamMessage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,1564,248,2424"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="19,92,192,172"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,186,108,728,108,1438,110,1564,104,1564,103,1438,103,728,103,186"/>
+<area shape="rect" id="Node000005" href="$classchatprotocol_1_1OneChatMessage.html" title=" " alt="" coords="143,336,404,1123"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="123,185,165,335,160,336,117,186"/>
+<area shape="rect" id="Node000007" href="$classchatprotocol_1_1GroupChatMessage.html" title=" " alt="" coords="428,321,663,1137"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="137,182,167,222,206,257,235,273,260,281,322,295,350,299,373,300,395,304,418,319,430,331,426,335,414,323,393,309,372,305,349,305,321,300,259,287,233,278,202,261,163,225,133,185"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="145,1372,394,1501"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="256,1502,244,1548,239,1547,250,1501"/>
+<area shape="rect" id="Node000004" href="$unionchatprotocol_1_1ChatStreamMessage_1_1Impl___1_1PayloadUnion.html" title=" " alt="" coords="155,1200,392,1309"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="275,1310,274,1355,268,1355,269,1310"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="276,1123,276,1183,271,1183,271,1123"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="217,5,474,259"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="333,259,325,320,320,319,328,258"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="430,1120,418,1139,396,1167,370,1192,366,1188,392,1163,414,1136,426,1118"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="498,5,755,259"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="612,259,606,305,601,304,607,258"/>
+</map>

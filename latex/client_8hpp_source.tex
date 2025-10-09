@@ -1,0 +1,89 @@
+\doxysection{client.\+hpp}
+\hypertarget{client_8hpp_source}{}\label{client_8hpp_source}\index{include\_split\_grpc/client.hpp@{include\_split\_grpc/client.hpp}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ CHAT\_CLIENT\_HPP}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ CHAT\_CLIENT\_HPP}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <grpcpp/grpcpp.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <thread>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <memory>}}
+\DoxyCodeLine{00007\ \textcolor{comment}{//\ 包含\ gRPC\ 生成的文件}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}user\_service.grpc.pb.h"{}}\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ "{}message\_service.grpc.pb.h"{}}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}relation\_service.grpc.pb.h"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}common.grpc.pb.h"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}user.hpp"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}group.hpp"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}groupuser.hpp"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ 使用\ gRPC\ 和\ protobuf\ 的命名空间}}
+\DoxyCodeLine{00017\ \textcolor{keyword}{using\ }grpc::Channel;}
+\DoxyCodeLine{00018\ \textcolor{keyword}{using\ }grpc::ClientContext;}
+\DoxyCodeLine{00019\ \textcolor{keyword}{using\ }grpc::Status;}
+\DoxyCodeLine{00020\ \textcolor{keyword}{using\ namespace\ }chatprotocol;}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classChatClient}{ChatClient}}}
+\DoxyCodeLine{00023\ \{}
+\DoxyCodeLine{00024\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ //\ 构造函数，传入服务器地址}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ ChatClient(const\ std::string\&\ target\_address);}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ 构造函数接收一个\ map-\/-\/-\/zooker}}
+\DoxyCodeLine{00028\ \ \ \ \ \mbox{\hyperlink{classChatClient}{ChatClient}}(\textcolor{keyword}{const}\ std::map<std::string,\ std::string>\&\ service\_addrs);}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ 核心业务方法\ -\/-\/-\/}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ 每个方法都对应一个\ RPC\ 调用，返回\ true\ 表示成功}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ login(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ std::string\&\ password);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{bool}\ reg(\textcolor{keyword}{const}\ std::string\&\ name,\ \textcolor{keyword}{const}\ std::string\&\ password,\ \textcolor{keywordtype}{int}*\ new\_user\_id);\ \textcolor{comment}{//\ 通过指针返回新ID}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ Logout(\textcolor{keywordtype}{int}\ user\_id);}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ AddFriend(\textcolor{keywordtype}{int}\ user\_id,\ \textcolor{keywordtype}{int}\ friend\_id);\ \textcolor{comment}{//\ 添加好友}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ CreateGroup(\textcolor{keywordtype}{int}\ user\_id,\ \textcolor{keyword}{const}\ std::string\&\ group\_name,\ \textcolor{keyword}{const}\ std::string\&\ group\_desc);\ \textcolor{comment}{//\ 创建群组}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ AddGroup(\textcolor{keywordtype}{int}\ user\_id,\ \textcolor{keywordtype}{int}\ group\_id);\ \textcolor{comment}{//\ 加入群组}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ -\/-\/-\/\ 聊天相关方法\ -\/-\/-\/}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ StartChatStream(\textcolor{keywordtype}{int}\ user\_id);\ \textcolor{comment}{//\ 登录成功后调用，启动聊天流}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ SendChatMessage(\textcolor{keyword}{const}\ \mbox{\hyperlink{classchatprotocol_1_1ChatStreamMessage}{ChatStreamMessage}}\&\ msg);}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ StopChatStream();}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ 可以在这里存储登录后的用户信息}}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1UserInfo}{UserInfo}}\ GetCurrentUser()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ current\_user\_;\ \}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ 获取响应消息response}}
+\DoxyCodeLine{00049\ \ \ \ \ std::string\ GetResponseMessage(\textcolor{keyword}{const}\ Status\&\ status);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ 显示当前用户信息}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ showCurrentUserInfo();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ }
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ 负责接收服务器推送的聊天消息}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ ReadMessagesThread();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ gRPC\ 相关的核心成员}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ 为每个服务创建独立的\ Channel\ 和\ Stub}}
+\DoxyCodeLine{00062\ \ \ \ \ std::shared\_ptr<Channel>\ user\_channel\_;}
+\DoxyCodeLine{00063\ \ \ \ \ std::shared\_ptr<Channel>\ relation\_channel\_;}
+\DoxyCodeLine{00064\ \ \ \ \ std::shared\_ptr<Channel>\ message\_channel\_;}
+\DoxyCodeLine{00065\ \ \ \ \ std::unique\_ptr<Userservice::Stub>\ userstub\_;}
+\DoxyCodeLine{00066\ \ \ \ \ std::unique\_ptr<Messageservice::Stub>\ messagestub\_;}
+\DoxyCodeLine{00067\ \ \ \ \ std::unique\_ptr<Relationservice::Stub>\ relationstub\_;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ 用于\ ChatStream\ 的成员}}
+\DoxyCodeLine{00070\ \ \ \ \ std::unique\_ptr<grpc::ClientReaderWriter<ChatStreamMessage,\ ChatStreamMessage>>\ stream\_;}
+\DoxyCodeLine{00071\ \ \ \ \ ClientContext\ stream\_context\_;}
+\DoxyCodeLine{00072\ \ \ \ \ std::thread\ reader\_thread\_;}
+\DoxyCodeLine{00073\ \ \ \ \ std::atomic<bool>\ is\_stream\_active\_\{\ \textcolor{keyword}{false}\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ 存储当前登录用户的信息}}
+\DoxyCodeLine{00076\ \ \ \ \ \mbox{\hyperlink{classchatprotocol_1_1UserInfo}{UserInfo}}\ current\_user\_;}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ 存储好友列表和群组列表\ -\/-\/-\/\ \ 上面那个懒得改,\ 先用protobuf的吧}}
+\DoxyCodeLine{00079\ \ \ \ \ std::vector<User>\ g\_currentUserFriendsList;\ \textcolor{comment}{//\ 存储好友列表}}
+\DoxyCodeLine{00080\ \ \ \ \ std::vector<Group>\ g\_currentUserGroupsList;\ \textcolor{comment}{//\ 存储群组列表}}
+\DoxyCodeLine{00081\ \};}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CHAT\_CLIENT\_HPP}}
+
+\end{DoxyCode}

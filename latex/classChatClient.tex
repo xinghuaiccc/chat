@@ -1,0 +1,59 @@
+\doxysection{Chat\+Client Class Reference}
+\hypertarget{classChatClient}{}\label{classChatClient}\index{ChatClient@{ChatClient}}
+
+
+Collaboration diagram for Chat\+Client\+:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=271pt]{classChatClient__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classChatClient_a754f93cc101a32ad66bc77402cf0da51}\label{classChatClient_a754f93cc101a32ad66bc77402cf0da51} 
+{\bfseries Chat\+Client} (const std\+::map$<$ std\+::string, std\+::string $>$ \&service\+\_\+addrs)
+\item 
+\Hypertarget{classChatClient_a4fc7108a6f44c3ace4a3fc75d200166c}\label{classChatClient_a4fc7108a6f44c3ace4a3fc75d200166c} 
+bool {\bfseries login} (int id, const std\+::string \&password)
+\item 
+\Hypertarget{classChatClient_ab272ce1afe589449009e065066de51b1}\label{classChatClient_ab272ce1afe589449009e065066de51b1} 
+bool {\bfseries reg} (const std\+::string \&name, const std\+::string \&password, int \texorpdfstring{$\ast$}{*}new\+\_\+user\+\_\+id)
+\item 
+\Hypertarget{classChatClient_af49d32484c84379b9c41c768e7f7c2e4}\label{classChatClient_af49d32484c84379b9c41c768e7f7c2e4} 
+bool {\bfseries Logout} (int user\+\_\+id)
+\item 
+\Hypertarget{classChatClient_a00c262b40b1e147c716fe5b1adb3fc9b}\label{classChatClient_a00c262b40b1e147c716fe5b1adb3fc9b} 
+bool {\bfseries Add\+Friend} (int user\+\_\+id, int friend\+\_\+id)
+\item 
+\Hypertarget{classChatClient_aa168e1eeabb9cf321ed4b0eedb314c85}\label{classChatClient_aa168e1eeabb9cf321ed4b0eedb314c85} 
+bool {\bfseries Create\+Group} (int user\+\_\+id, const std\+::string \&group\+\_\+name, const std\+::string \&group\+\_\+desc)
+\item 
+\Hypertarget{classChatClient_a93838fe857967e6bdce75c352f4a15c9}\label{classChatClient_a93838fe857967e6bdce75c352f4a15c9} 
+bool {\bfseries Add\+Group} (int user\+\_\+id, int group\+\_\+id)
+\item 
+\Hypertarget{classChatClient_a92e5ff65b52a99e4c77bc02107b3c3fa}\label{classChatClient_a92e5ff65b52a99e4c77bc02107b3c3fa} 
+void {\bfseries Start\+Chat\+Stream} (int user\+\_\+id)
+\item 
+\Hypertarget{classChatClient_a82dff7e7cdc699d288c86bfaf4cbb5be}\label{classChatClient_a82dff7e7cdc699d288c86bfaf4cbb5be} 
+void {\bfseries Send\+Chat\+Message} (const \mbox{\hyperlink{classchatprotocol_1_1ChatStreamMessage}{Chat\+Stream\+Message}} \&msg)
+\item 
+\Hypertarget{classChatClient_a71d1e1fab5fd9dcfecd8d49b64a68b59}\label{classChatClient_a71d1e1fab5fd9dcfecd8d49b64a68b59} 
+void {\bfseries Stop\+Chat\+Stream} ()
+\item 
+\Hypertarget{classChatClient_abe41934b7cdbd3e78d506d1bdf83182e}\label{classChatClient_abe41934b7cdbd3e78d506d1bdf83182e} 
+\mbox{\hyperlink{classchatprotocol_1_1UserInfo}{User\+Info}} {\bfseries Get\+Current\+User} () const
+\item 
+\Hypertarget{classChatClient_a23b61c95d6d4600d78aa21e115b42223}\label{classChatClient_a23b61c95d6d4600d78aa21e115b42223} 
+std\+::string {\bfseries Get\+Response\+Message} (const Status \&status)
+\item 
+\Hypertarget{classChatClient_a9bbecf6c81f9b8ff03a5b6ab10e0e640}\label{classChatClient_a9bbecf6c81f9b8ff03a5b6ab10e0e640} 
+void {\bfseries show\+Current\+User\+Info} ()
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+include\+\_\+split\+\_\+grpc/client.\+hpp\item 
+src\+\_\+split\+\_\+grpc/client/client.\+cpp\end{DoxyCompactItemize}

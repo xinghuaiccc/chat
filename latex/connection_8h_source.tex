@@ -1,0 +1,45 @@
+\doxysection{connection.\+h}
+\hypertarget{connection_8h_source}{}\label{connection_8h_source}\index{include\_split\_grpc/server/dbpool/connection.h@{include\_split\_grpc/server/dbpool/connection.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <mysql/mysql.h>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{00005\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00008\ \textcolor{comment}{实现MySQL数据库的操作}}
+\DoxyCodeLine{00009\ \textcolor{comment}{*/}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classConnection}{Connection}}}
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ 初始化数据库连接}}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{classConnection}{Connection}}();}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ 释放数据库连接资源}}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{classConnection}{\string~Connection}}();}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ 连接数据库}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ connect(\textcolor{keywordtype}{string}\ ip,\ }
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{unsigned}\ \textcolor{keywordtype}{short}\ port,\ }
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ user,\ }
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ password,}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ dbname);}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ 更新操作\ insert、delete、update}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{bool}\ update(\textcolor{keywordtype}{string}\ sql);}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ 查询操作\ select}}
+\DoxyCodeLine{00026\ \ \ \ \ MYSQL\_RES*\ query(\textcolor{keywordtype}{string}\ sql);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ hzh}}
+\DoxyCodeLine{00029\ \ \ \ \ MYSQL*\ getConnection();}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ 刷新一下连接的起始的空闲时间点}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ refreshAliveTime()\ \{\ \_alivetime\ =\ clock();\ \}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ 返回存活的时间}}
+\DoxyCodeLine{00035\ \ \ \ \ clock\_t\ getAliveeTime()\textcolor{keyword}{const\ }\{\ \textcolor{keywordflow}{return}\ clock()\ -\/\ \_alivetime;\ \}}
+\DoxyCodeLine{00036\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00037\ \ \ \ \ MYSQL\ *\_conn;\ \textcolor{comment}{//\ 表示和MySQL\ Server的一条连接}}
+\DoxyCodeLine{00038\ \ \ \ \ clock\_t\ \_alivetime;\ \textcolor{comment}{//\ 记录进入空闲状态后的起始存活时间}}
+\DoxyCodeLine{00039\ \};}
+
+\end{DoxyCode}
