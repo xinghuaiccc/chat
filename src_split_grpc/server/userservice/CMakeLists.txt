@@ -1,6 +1,7 @@
 add_executable(userservice
     main.cpp
     userservice.cpp
+    ../../zookeeperunit.cc
 )
 
 target_link_libraries(userservice
@@ -11,6 +12,7 @@ target_link_libraries(userservice
     gRPC::grpc++
     protobuf::libprotobuf
     Threads::Threads
+    zookeeper_mt
 )
 
 target_include_directories(userservice PUBLIC

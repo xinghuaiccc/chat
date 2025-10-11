@@ -20,6 +20,7 @@ using namespace std;
 #include "friendmodel.hpp"
 #include "groupmodel.hpp"
 #include "redis.hpp"
+#include "zookeeperunit.h"
 
 // 使用 gRPC 和 定义的 protobuf 的命名空间
 using grpc::ServerContext;

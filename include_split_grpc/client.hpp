@@ -12,6 +12,7 @@
 #include "user.hpp"
 #include "group.hpp"
 #include "groupuser.hpp"
+#include "zookeeperunit.h"
 
 // 使用 gRPC 和 protobuf 的命名空间
 using grpc::Channel;
@@ -25,7 +26,7 @@ public:
     // // 构造函数，传入服务器地址
     // ChatClient(const std::string& target_address);
     // 构造函数接收一个 map---zooker
-    ChatClient(const std::map<std::string, std::string>& service_addrs);
+    ChatClient();
 
     // --- 核心业务方法 ---
     // 每个方法都对应一个 RPC 调用，返回 true 表示成功
@@ -78,6 +79,8 @@ private:
     // 存储好友列表和群组列表 ---  上面那个懒得改, 先用protobuf的吧
     std::vector<User> g_currentUserFriendsList; // 存储好友列表
     std::vector<Group> g_currentUserGroupsList; // 存储群组列表
+
+    Hzh::ZkClient zk_client;
 };
 
 #endif // CHAT_CLIENT_HPP

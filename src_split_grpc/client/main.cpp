@@ -37,28 +37,36 @@ int main(int argc, char** argv)
 
     // zooker
      // 1. 加载配置文件
-    Config config;
-    config.Load("server.conf"); 
+    // Config config;
+    // config.Load("server.conf"); 
 
-    // 2. 从配置中读取服务地址
-    std::map<std::string, std::string> service_addrs;
-    service_addrs["user"] = config.Get("user_service_addr");
-    service_addrs["relation"] = config.Get("relation_service_addr");
-    service_addrs["message"] = config.Get("message_service_addr");
+    // // 2. 从配置中读取服务地址
+    // std::map<std::string, std::string> service_addrs;
+    // service_addrs["user"] = config.Get("user_service_addr");
+    // service_addrs["relation"] = config.Get("relation_service_addr");
+    // service_addrs["message"] = config.Get("message_service_addr");
     
-    // 检查地址是否都已加载
-    if (service_addrs["user"].empty() || service_addrs["relation"].empty() || service_addrs["message"].empty()) {
-        std::cerr << "Failed to load all service addresses from config file." << std::endl;
-        return -1;
-    }
+    // // 检查地址是否都已加载
+    // if (service_addrs["user"].empty() || service_addrs["relation"].empty() || service_addrs["message"].empty()) {
+    //     std::cerr << "Failed to load all service addresses from config file." << std::endl;
+    //     return -1;
+    // }
 
-    // 3. 将地址 map 传递给 ChatClient 的构造函数
+    // // 3. 将地址 map 传递给 ChatClient 的构造函数
+    // try {
+    //     g_client = std::make_unique<ChatClient>(service_addrs);
+    // } catch (const std::exception& e) {
+    //     std::cerr << "Client initialization failed: " << e.what() << std::endl;
+    //     return -1;
+    // }
+
     try {
-        g_client = std::make_unique<ChatClient>(service_addrs);
+        g_client = std::make_unique<ChatClient>();
     } catch (const std::exception& e) {
         std::cerr << "Client initialization failed: " << e.what() << std::endl;
         return -1;
     }
+    
 
     for (;;)
     {

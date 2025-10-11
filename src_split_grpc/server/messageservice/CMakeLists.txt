@@ -1,6 +1,7 @@
 add_executable(messageservice
     main.cpp
     messageservice.cpp
+    ../../zookeeperunit.cc
 )
 
 target_link_libraries(messageservice
@@ -11,6 +12,7 @@ target_link_libraries(messageservice
     gRPC::grpc++
     protobuf::libprotobuf
     Threads::Threads
+    zookeeper_mt
 )
 
 target_include_directories(messageservice PUBLIC

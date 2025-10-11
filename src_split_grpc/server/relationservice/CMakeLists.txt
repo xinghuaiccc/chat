@@ -1,6 +1,7 @@
 add_executable(relationservice
     main.cpp
     relationservice.cpp
+    ../../zookeeperunit.cc
 )
 
 target_link_libraries(relationservice
@@ -11,6 +12,7 @@ target_link_libraries(relationservice
     gRPC::grpc++
     protobuf::libprotobuf
     Threads::Threads
+    zookeeper_mt
 )
 
 target_include_directories(relationservice PUBLIC

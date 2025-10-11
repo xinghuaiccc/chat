@@ -2,18 +2,71 @@
 #include <iostream>
 #include <vector>
 
-
-ChatClient::ChatClient(const std::map<std::string, std::string>& service_addrs)
+// ---------- 辅助函数：DiscoverService (简化版，无负载均衡) ----------
+// 这个函数现在只负责找到并返回“一个”可用的服务实例地址
+std::string DiscoverService(Hzh::ZkClient& zk, const std::string& service_name)
 {
-    // 1. 分别为每个服务创建 Channel
-    user_channel_ = grpc::CreateChannel(service_addrs.at("user"), grpc::InsecureChannelCredentials());
-    relation_channel_ = grpc::CreateChannel(service_addrs.at("relation"), grpc::InsecureChannelCredentials());
-    message_channel_ = grpc::CreateChannel(service_addrs.at("message"), grpc::InsecureChannelCredentials());
-    // 通过通道创建一个 stub 对象，这是调用 RPC 的句柄
-    userstub_ = Userservice::NewStub(user_channel_);
-    messagestub_ = Messageservice::NewStub(message_channel_);
+    std::string service_path = "/ChatServices/" + service_name;
+    std::vector<std::string> children;
+    
+    // 1. 获取该服务路径下的所有子节点
+    if (!zk.GetChildren(service_path, children)) {
+        // GetChildren 内部会打印错误，这里只记录更上层的信息
+        std::cerr << "!!! Error: Failed to query children nodes for service '" << service_name << "'." << std::endl;
+        return "";
+    }
+    
+    // 2. 检查是否有任何实例注册了
+    if (children.empty()) {
+        std::cerr << "!!! Error: No instances found for service '" << service_name << "' at path " << service_path << std::endl;
+        return "";
+    }
+    
+    // 3. --- 核心简化点 ---
+    //    既然我们假设每个服务只有一个实例，或者我们不关心负载均衡，
+    //    那么直接取列表中的第一个节点即可。
+    std::string first_node_name = children[0];
+    
+    // 4. 获取该节点的数据，即 IP:Port 地址
+    std::string node_path = service_path + "/" + first_node_name;
+    std::string address;
+    if (!zk.GetData(node_path, address)) {
+        std::cerr << "!!! Error: Failed to get address data for node " << node_path << std::endl;
+        return "";
+    }
+    
+    std::cout << "Discovered service '" << service_name << "' at instance '" << first_node_name << "' -> " << address << std::endl;
+    return address;
+}
+
+
+// ---------- ChatClient 构造函数 (逻辑不变，但现在更清晰) ----------
+ChatClient::ChatClient() 
+{
+    // 1. 连接 ZooKeeper
+    if (!zk_client.Start("0.0.0.0:2181", 30000)) {
+        throw std::runtime_error("Failed to connect to ZooKeeper.");
+    }
+    // 2. 独立地发现每个微服务
+    std::string user_addr     = DiscoverService(zk_client, "UserService");
+    std::string relation_addr = DiscoverService(zk_client, "Relationservice");
+    std::string message_addr  = DiscoverService(zk_client, "Messageservice");
+
+    // 3. 检查是否所有服务都已成功发现
+    if (user_addr.empty() || relation_addr.empty() || message_addr.empty()) {
+        throw std::runtime_error("Failed to discover all required services from ZooKeeper.");
+    }
+    std::cout << "Discovered all service addresses successfully." << std::endl;
+    // 4. 使用各自发现的地址，创建独立的 Channel 和 Stub (逻辑不变)
+    user_channel_     = grpc::CreateChannel(user_addr, grpc::InsecureChannelCredentials());
+    relation_channel_ = grpc::CreateChannel(relation_addr, grpc::InsecureChannelCredentials());
+    message_channel_  = grpc::CreateChannel(message_addr, grpc::InsecureChannelCredentials());
+
+    userstub_     = Userservice::NewStub(user_channel_);
     relationstub_ = Relationservice::NewStub(relation_channel_);
-    std::cout << "Client stubs created for all services." << std::endl;
+    messagestub_  = Messageservice::NewStub(message_channel_);
+
+    std::cout << "Client successfully initialized stubs for all microservices." << std::endl;
 }
 
 void ChatClient::showCurrentUserInfo()
